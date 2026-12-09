@@ -1,0 +1,34 @@
+html,
+body {
+    margin: 0;
+    padding: 0;
+}
+
+main {
+    padding: 0.5rem;
+    font-family: system-ui, sans-serif;
+}
+
+.benchmark-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+#benchmark-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+    gap: 0.25rem;
+}
+
+#benchmark-grid .benchmark-item {
+    min-height: 2rem;
+    height: 2rem;
+    min-width: 0;
+    padding: 0 0.5rem;
+    font-size: 0.8125rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}

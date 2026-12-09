@@ -1,0 +1,29 @@
+@namespace CSteroid.Nebula
+@inherits NebulaStyledComponent
+
+<div @attributes="AdditionalAttributes"
+     class="@RootClasses"
+     style="@Style"
+     hidden="@(!Open)"
+     data-nebula-component="modal"
+     data-nebula-part="root"
+     data-nebula-state="@NebulaStateText.Format(State)">
+    <div class="@BackdropClasses"
+         aria-hidden="true"
+         data-nebula-component="modal"
+         data-nebula-part="backdrop"
+         data-nebula-state="@NebulaStateText.Format(State)"
+         @onclick="HandleBackdropClickAsync"></div>
+    <div @ref="_dialog"
+         class="@DialogClasses"
+         role="dialog"
+         aria-modal="true"
+         aria-label="@AccessibleName"
+         tabindex="-1"
+         data-nebula-component="modal"
+         data-nebula-part="dialog"
+         data-nebula-state="@NebulaStateText.Format(State)"
+         @onkeydown="HandleKeyDownAsync">
+        @ChildContent?.Invoke(_context)
+    </div>
+</div>

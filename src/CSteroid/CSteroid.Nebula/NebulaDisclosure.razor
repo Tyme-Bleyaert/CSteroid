@@ -1,0 +1,32 @@
+@namespace CSteroid.Nebula
+@inherits NebulaStyledComponent
+
+<div @attributes="AdditionalAttributes"
+     class="@RootClasses"
+     style="@Style"
+     data-nebula-component="disclosure"
+     data-nebula-part="root"
+     data-nebula-state="@NebulaStateText.Format(State)">
+    <button @ref="_trigger"
+            type="button"
+            id="@TriggerId"
+            class="@TriggerClasses"
+            aria-expanded="@(Open ? "true" : "false")"
+            aria-controls="@ContentId"
+            data-nebula-component="disclosure"
+            data-nebula-part="trigger"
+            data-nebula-state="@NebulaStateText.Format(State)"
+            @onclick="ToggleAsync">
+        @TriggerContent
+    </button>
+    <div id="@ContentId"
+         class="@ContentClasses"
+         role="region"
+         aria-labelledby="@TriggerId"
+         hidden="@(!Open)"
+         data-nebula-component="disclosure"
+         data-nebula-part="content"
+         data-nebula-state="@NebulaStateText.Format(State)">
+        @ContentTemplate?.Invoke(_context)
+    </div>
+</div>

@@ -1,0 +1,18 @@
+<div class="example-stack">
+    <NebulaTabs @bind-SelectedIndex="_selectedIndex" Label="Customer sections" Items="_items" />
+    <output id="tabs-value" class="example-output">Selected index: @_selectedIndex</output>
+</div>
+
+@code {
+    private int _selectedIndex;
+
+    private readonly IReadOnlyList<NebulaTabItem> _items = new[]
+    {
+        new NebulaTabItem("Profile", builder => builder.AddContent(0, "Profile details and preferences.")),
+        new NebulaTabItem("Security", builder => builder.AddContent(0, "Security settings are unavailable."))
+        {
+            Disabled = true
+        },
+        new NebulaTabItem("Billing", builder => builder.AddContent(0, "Billing history and payment methods."))
+    };
+}

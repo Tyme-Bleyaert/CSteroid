@@ -1,0 +1,289 @@
+@page "/"
+@inject INebulaProfile Profile
+
+<PageTitle>Nebula components</PageTitle>
+
+<main class="spike-page" data-nebula-framework="@Profile.Framework">
+    <h1>Nebula components</h1>
+    <p id="framework">Selected profile: @Profile.Framework</p>
+
+    <section aria-labelledby="alerts-heading">
+        <h2 id="alerts-heading">Alerts</h2>
+        <NebulaAlert Variant="NebulaVariant.Success"
+                     Text="Your changes have been saved."
+                     Class="gallery-alert"
+                     Style="--nebula-alert-radius: 13px" />
+    </section>
+
+    <section aria-labelledby="badges-heading">
+        <h2 id="badges-heading">Badges</h2>
+        <NebulaBadge Variant="NebulaVariant.Primary"
+                     Size="NebulaSize.Large"
+                     Text="New"
+                     Class="gallery-badge" />
+    </section>
+
+    <section aria-labelledby="cards-heading">
+        <h2 id="cards-heading">Cards</h2>
+        <NebulaCard Class="account-card"
+                    Style="--nebula-card-radius: 17px"
+                    HeaderClass="account-card__header"
+                    ContentClass="account-card__content"
+                    FooterClass="account-card__footer">
+            <Header><strong>Customer profile</strong></Header>
+            <ChildContent>
+                <p>Ada Lovelace</p>
+                <p>ada@example.com</p>
+            </ChildContent>
+            <Footer>Customer since 1843</Footer>
+        </NebulaCard>
+    </section>
+
+    <section aria-labelledby="spinners-heading">
+        <h2 id="spinners-heading">Spinners</h2>
+        <NebulaSpinner Variant="NebulaVariant.Primary"
+                       Size="NebulaSize.Large"
+                       Label="Loading customers"
+                       Class="gallery-spinner" />
+    </section>
+
+    <section aria-labelledby="progress-heading">
+        <h2 id="progress-heading">Progress</h2>
+        <NebulaProgress Variant="NebulaVariant.Primary"
+                        Size="NebulaSize.Large"
+                        Value="64"
+                        Label="Upload progress"
+                        Class="gallery-progress gallery-progress--determinate"
+                        IndicatorClass="gallery-progress__indicator" />
+        <NebulaProgress Size="NebulaSize.Small"
+                        Indeterminate="true"
+                        Label="Synchronization progress"
+                        Class="gallery-progress gallery-progress--indeterminate" />
+    </section>
+
+    <section aria-labelledby="buttons-heading">
+        <h2 id="buttons-heading">Buttons</h2>
+        <NebulaButton Variant="NebulaVariant.Primary"
+                      Class="spike-action"
+                      Style="--nebula-radius: 19px"
+                      OnClick="RegisterClick">
+            Save changes
+        </NebulaButton>
+        <NebulaButton Variant="NebulaVariant.Danger"
+                      Disabled="true"
+                      OnClick="RegisterDisabledClick">
+            Delete disabled
+        </NebulaButton>
+        <NebulaButton Variant="NebulaVariant.Secondary"
+                      Busy="true"
+                      OnClick="RegisterBusyClick">
+            Busy action
+        </NebulaButton>
+        <output id="click-count">@_clickCount</output>
+        <output id="disabled-click-count">@_disabledClickCount</output>
+        <output id="busy-click-count">@_busyClickCount</output>
+    </section>
+
+    <section aria-labelledby="disclosure-heading">
+        <h2 id="disclosure-heading">Disclosure</h2>
+        <NebulaDisclosure @bind-Open="_open"
+                          Class="spike-disclosure"
+                          TriggerClass="spike-disclosure__trigger"
+                          ContentClass="spike-disclosure__content"
+                          Style="--nebula-radius: 23px">
+            <TriggerContent>Shipping and returns</TriggerContent>
+            <ContentTemplate Context="panel">
+                <p id="panel-state">Panel is @(panel.IsOpen ? "open" : "closed")</p>
+                <p>Free returns within 30 days.</p>
+                <button id="close-panel" type="button" @onclick="panel.CloseAsync">
+                    Close from template
+                </button>
+            </ContentTemplate>
+        </NebulaDisclosure>
+        <output id="disclosure-state">@_open</output>
+    </section>
+
+    <section aria-labelledby="forms-heading">
+        <h2 id="forms-heading">Form controls</h2>
+        <EditForm EditContext="_editContext">
+            <DataAnnotationsValidator />
+            <div class="gallery-field">
+                <NebulaTextInput @bind-Value="_customer.Name"
+                                 Label="Customer name"
+                                 Placeholder="Ada Lovelace"
+                                 DescribedBy="customer-name-help"
+                                 Class="customer-name"
+                                 LabelClass="customer-name__label"
+                                 InputClass="customer-name__input"
+                                 Style="--nebula-input-radius: 11px" />
+                <span id="customer-name-help">Enter the display name.</span>
+                <ValidationMessage For="() => _customer.Name" />
+                <button id="validate-customer" type="button" @onclick="ValidateCustomer">Validate</button>
+                <output id="customer-name-value">@_customer.Name</output>
+            </div>
+
+            <div class="gallery-field">
+                <NebulaCheckbox @bind-Value="_customer.AcceptedTerms"
+                                Label="Accept terms"
+                                Class="gallery-terms"
+                                LabelClass="gallery-terms__label"
+                                InputClass="gallery-terms__input gallery-choice__input" />
+                <output id="terms-value">@_customer.AcceptedTerms</output>
+            </div>
+
+            <fieldset class="gallery-field gallery-plans">
+                <legend>Plan</legend>
+                <NebulaRadio @bind-Value="_customer.Plan"
+                             Name="customer-plan"
+                             Option="basic"
+                             Label="Basic plan"
+                             Class="gallery-plan"
+                             LabelClass="gallery-plan__label"
+                             InputClass="gallery-plan__input gallery-choice__input" />
+                <NebulaRadio @bind-Value="_customer.Plan"
+                             Name="customer-plan"
+                             Option="pro"
+                             Label="Pro plan"
+                             Class="gallery-plan"
+                             LabelClass="gallery-plan__label"
+                             InputClass="gallery-plan__input gallery-choice__input" />
+                <output id="plan-value">@_customer.Plan</output>
+            </fieldset>
+
+            <div class="gallery-field">
+                <NebulaSwitch @bind-Value="_customer.Notifications"
+                              Label="Notifications"
+                              Class="gallery-notifications"
+                              LabelClass="gallery-notifications__label"
+                              InputClass="gallery-notifications__input gallery-choice__input" />
+                <output id="notifications-value">@_customer.Notifications</output>
+            </div>
+
+            <div class="gallery-field">
+                <NebulaSelect @bind-Value="_customer.Theme"
+                              Label="Theme"
+                              Placeholder="Choose a theme"
+                              Class="gallery-theme"
+                              LabelClass="gallery-theme__label"
+                              InputClass="gallery-theme__input"
+                              Style="--nebula-input-radius: 7px">
+                    <option value="light">Light</option>
+                    <option value="dark">Dark</option>
+                    <option value="system">System</option>
+                </NebulaSelect>
+                <output id="theme-value">@_customer.Theme</output>
+            </div>
+
+            <div class="gallery-field">
+                <NebulaTextArea @bind-Value="_customer.Notes"
+                                Label="Customer notes"
+                                Placeholder="Add notes"
+                                Rows="4"
+                                DescribedBy="customer-notes-help"
+                                Class="gallery-notes"
+                                LabelClass="gallery-notes__label"
+                                InputClass="gallery-notes__input"
+                                Style="--nebula-input-radius: 9px" />
+                <span id="customer-notes-help">Notes update as you type.</span>
+                <button id="reset-notes" type="button" @onclick="ResetNotes">Reset notes</button>
+                <output id="notes-value">@_customer.Notes</output>
+            </div>
+        </EditForm>
+    </section>
+
+    <section aria-labelledby="tabs-heading">
+        <h2 id="tabs-heading">Tabs</h2>
+        <NebulaTabs @bind-SelectedIndex="_selectedTab"
+                    Label="Customer sections"
+                    Items="_tabs"
+                    Class="gallery-tabs"
+                    ListClass="gallery-tabs__list"
+                    TabClass="gallery-tabs__tab"
+                    PanelClass="gallery-tabs__panel" />
+        <output id="selected-tab">@_selectedTab</output>
+    </section>
+
+    <section aria-labelledby="tooltip-heading">
+        <h2 id="tooltip-heading">Tooltip</h2>
+        <NebulaTooltip Text="Customer data is retained for 30 days."
+                       Class="gallery-tooltip"
+                       TriggerClass="gallery-tooltip__trigger"
+                       ContentClass="gallery-tooltip__content"
+                       Style="--nebula-tooltip-z-index: 1200">
+            <span class="gallery-tooltip__label">Storage policy</span>
+        </NebulaTooltip>
+    </section>
+
+    <section aria-labelledby="modal-heading">
+        <h2 id="modal-heading">Modal</h2>
+        <NebulaButton Variant="NebulaVariant.Primary" Class="open-modal" OnClick="() => _modalOpen = true">
+            Open modal
+        </NebulaButton>
+        <NebulaModal @bind-Open="_modalOpen"
+                     AccessibleName="Edit customer"
+                     Class="customer-modal"
+                     BackdropClass="customer-modal__backdrop"
+                     DialogClass="customer-modal__dialog"
+                     Style="--nebula-modal-radius: 17px">
+            <ChildContent Context="dialog">
+                <h2>Edit customer</h2>
+                <p>Update the customer details.</p>
+                <button id="modal-done" type="button" autofocus @onclick="dialog.CloseAsync">Done</button>
+                <button id="modal-secondary" type="button">Secondary action</button>
+            </ChildContent>
+        </NebulaModal>
+        <output id="modal-state">@_modalOpen</output>
+    </section>
+</main>
+
+@code {
+    private readonly CustomerModel _customer = new();
+    private IReadOnlyList<NebulaTabItem> _tabs = Array.Empty<NebulaTabItem>();
+    private int _clickCount;
+    private int _disabledClickCount;
+    private int _busyClickCount;
+    private int _selectedTab;
+    private bool _open;
+    private bool _modalOpen;
+    private EditContext _editContext = default!;
+
+    protected override void OnInitialized()
+    {
+        _editContext = new EditContext(_customer);
+        _tabs = new[]
+        {
+            new NebulaTabItem("Profile", builder => builder.AddContent(0, "Profile details and preferences.")),
+            new NebulaTabItem("Security", builder => builder.AddContent(0, "Security settings are unavailable."))
+            {
+                Disabled = true
+            },
+            new NebulaTabItem("Billing", builder => builder.AddContent(0, "Billing history and payment methods."))
+        };
+    }
+
+    private void RegisterClick() => _clickCount++;
+
+    private void RegisterDisabledClick() => _disabledClickCount++;
+
+    private void RegisterBusyClick() => _busyClickCount++;
+
+    private void ValidateCustomer() => _editContext.Validate();
+
+    private void ResetNotes() => _customer.Notes = "Reset notes";
+
+    private sealed class CustomerModel
+    {
+        [Required]
+        public string? Name { get; set; }
+
+        public bool AcceptedTerms { get; set; }
+
+        public string? Plan { get; set; } = "basic";
+
+        public bool Notifications { get; set; } = true;
+
+        public string? Theme { get; set; } = "light";
+
+        public string? Notes { get; set; } = "Initial notes";
+    }
+}

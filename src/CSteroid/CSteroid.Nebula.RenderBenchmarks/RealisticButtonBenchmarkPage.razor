@@ -1,0 +1,157 @@
+@namespace Nebula.RenderBenchmarks
+
+@for (var index = 0; index < ItemCount; index++)
+{
+    var itemIndex = index;
+    if (Kind == RealisticButtonRendererKind.Nebula)
+    {
+        <NebulaButton Variant="@VariantFor(itemIndex)"
+                      Size="@SizeFor(itemIndex)"
+                      Disabled="@IsDisabled(itemIndex)"
+                      Class="benchmark-item"
+                      OnClick="ClickCallback">
+            @_texts[itemIndex]
+        </NebulaButton>
+    }
+    else if (Kind == RealisticButtonRendererKind.NebulaText)
+    {
+        <NebulaButton Variant="@VariantFor(itemIndex)"
+                      Size="@SizeFor(itemIndex)"
+                      Disabled="@IsDisabled(itemIndex)"
+                      Class="benchmark-item"
+                      Text="@_texts[itemIndex]" />
+    }
+    else if (Kind == RealisticButtonRendererKind.Inline)
+    {
+        <button type="button"
+                class="@_classes[itemIndex]"
+                style="@((string?)null)"
+                disabled="@IsDisabled(itemIndex)"
+                aria-busy="false"
+                data-nebula-component="button"
+                data-nebula-part="root"
+                data-nebula-state="@(IsDisabled(itemIndex) ? "disabled" : "none")"
+                @onclick="ClickCallback">
+            @_texts[itemIndex]
+        </button>
+    }
+    else
+    {
+        InlineButtonRenderer.Render(
+            __builder,
+            _classes[itemIndex],
+            IsDisabled(itemIndex),
+            _texts[itemIndex],
+            ClickCallback);
+    }
+}
+
+@code {
+    private string[] _texts = Array.Empty<string>();
+    private string[] _alternateTexts = Array.Empty<string>();
+    private string[] _classes = Array.Empty<string>();
+    private string[] _alternateClasses = Array.Empty<string>();
+    private bool _disabled;
+    private bool _alternateDisabled;
+    private EventCallback<MouseEventArgs> _clickCallback;
+
+    [Parameter]
+    public INebulaProfile Profile { get; set; } = default!;
+
+    [Parameter]
+    public RealisticButtonRendererKind Kind { get; set; }
+
+    [Parameter]
+    public ButtonUpdateKind Update { get; set; }
+
+    [Parameter]
+    public int ItemCount { get; set; }
+
+    [Parameter]
+    public bool StartAlternate { get; set; }
+
+    public int StateVersion { get; private set; }
+
+    public int ClickCount { get; private set; }
+
+    private EventCallback<MouseEventArgs> ClickCallback
+    {
+        get
+        {
+            if (!_clickCallback.HasDelegate)
+            {
+                _clickCallback = EventCallback.Factory.Create<MouseEventArgs>(this, HandleClick);
+            }
+
+            return _clickCallback;
+        }
+    }
+
+    protected override void OnInitialized()
+    {
+        _texts = new string[ItemCount];
+        _classes = new string[ItemCount];
+        _alternateTexts = new string[ItemCount];
+        _alternateClasses = new string[ItemCount];
+        var changedIndex = ItemCount / 2;
+
+        for (var index = 0; index < ItemCount; index++)
+        {
+            _texts[index] = $"Item {index} revision 0";
+            _alternateTexts[index] = Update == ButtonUpdateKind.AllText ||
+                (Update == ButtonUpdateKind.OneText && index == changedIndex)
+                ? $"Item {index} revision 1"
+                : _texts[index];
+            _classes[index] = ResolveClasses(index, disabled: false);
+            _alternateClasses[index] = Update == ButtonUpdateKind.ToggleDisabled && index == changedIndex
+                ? ResolveClasses(index, disabled: true)
+                : _classes[index];
+        }
+
+        _alternateDisabled = Update == ButtonUpdateKind.ToggleDisabled;
+        if (StartAlternate)
+        {
+            SwapState();
+        }
+    }
+
+    public void Advance()
+    {
+        SwapState();
+        StateVersion++;
+        StateHasChanged();
+    }
+
+    private void SwapState()
+    {
+        (_texts, _alternateTexts) = (_alternateTexts, _texts);
+        (_classes, _alternateClasses) = (_alternateClasses, _classes);
+        (_disabled, _alternateDisabled) = (_alternateDisabled, _disabled);
+    }
+
+    private bool IsDisabled(int index) => _disabled && index == ItemCount / 2;
+
+    private string ResolveClasses(int index, bool disabled)
+    {
+        var key = new NebulaClassKey(
+            NebulaComponent.Button,
+            NebulaPart.Root,
+            VariantFor(index),
+            SizeFor(index),
+            disabled ? NebulaState.Disabled : NebulaState.None);
+        return Profile.ResolveClass(in key, "benchmark-item");
+    }
+
+    private static NebulaVariant VariantFor(int index) => index % 7 == 0
+        ? NebulaVariant.Danger
+        : NebulaVariant.Primary;
+
+    private static NebulaSize SizeFor(int index) => index % 5 == 0
+        ? NebulaSize.Large
+        : NebulaSize.Default;
+
+    private void HandleClick(MouseEventArgs args)
+    {
+        ClickCount++;
+    }
+}

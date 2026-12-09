@@ -1,0 +1,3030 @@
+{
+  "schemaVersion": 1,
+  "frameworks": [
+    { "name": "Plain", "value": 0 },
+    { "name": "Tailwind", "value": 1 },
+    { "name": "Bootstrap", "value": 2 },
+    { "name": "Bulma", "value": 3 }
+  ],
+  "variants": [
+    { "name": "None", "value": 0 },
+    { "name": "Primary", "value": 1 },
+    { "name": "Secondary", "value": 2 },
+    { "name": "Success", "value": 3 },
+    { "name": "Danger", "value": 4 },
+    { "name": "Warning", "value": 5 },
+    { "name": "Info", "value": 6 }
+  ],
+  "sizes": [
+    { "name": "Default", "value": 0 },
+    { "name": "Small", "value": 1 },
+    { "name": "Large", "value": 2 }
+  ],
+  "states": [
+    { "name": "None", "value": 0 },
+    { "name": "Disabled", "value": 1 },
+    { "name": "Busy", "value": 2 },
+    { "name": "Expanded", "value": 4 },
+    { "name": "Selected", "value": 8 },
+    { "name": "Invalid", "value": 16 },
+    { "name": "Open", "value": 32 }
+  ],
+  "adapters": [
+    {
+      "id": "plain",
+      "framework": "Plain",
+      "major": null,
+      "testedMinorRange": null,
+      "stylesheetPath": "_content/CSteroid.Nebula/css/nebula.plain.css",
+      "assetContentMode": "semantic-and-structural",
+      "mergePolicy": "Append",
+      "mergeDependency": null,
+      "browserFloor": "Blazor supported browsers",
+      "allowedCssFeatures": ["custom-properties", "focus-visible"],
+      "knownLimitations": [],
+      "detectionMarkers": []
+    },
+    {
+      "id": "bootstrap5",
+      "framework": "Bootstrap",
+      "major": 5,
+      "testedMinorRange": "5.3",
+      "stylesheetPath": "_content/CSteroid.Nebula/css/nebula.bootstrap5.css",
+      "assetContentMode": "bootstrap-supplement",
+      "mergePolicy": "Append",
+      "mergeDependency": null,
+      "browserFloor": "Bootstrap 5.3 and Blazor supported browsers",
+      "allowedCssFeatures": ["custom-properties", "focus-visible"],
+      "knownLimitations": ["Bootstrap stylesheet required"],
+      "detectionMarkers": [
+        {
+          "id": "bootstrap-cdn-cdnjs",
+          "kind": "CdnStylesheet",
+          "major": null,
+          "pattern": "(?:https?:)?//cdnjs\\.cloudflare\\.com/ajax/libs/bootstrap/(?<version>\\d+(?:\\.\\d+){0,2}(?:-[0-9A-Za-z.-]+)?)/css/bootstrap(?:\\.min)?\\.css",
+          "providesStylesheet": true
+        },
+        {
+          "id": "bootstrap-cdn-jsdelivr",
+          "kind": "CdnStylesheet",
+          "major": null,
+          "pattern": "(?:https?:)?//cdn\\.jsdelivr\\.net/npm/bootstrap@(?<version>\\d+(?:\\.\\d+){0,2}(?:-[0-9A-Za-z.-]+)?)/dist/css/bootstrap(?:\\.min)?\\.css",
+          "providesStylesheet": true
+        },
+        {
+          "id": "bootstrap-css-banner",
+          "kind": "CssBanner",
+          "major": null,
+          "pattern": "Bootstrap\\s+v(?<version>\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?)",
+          "providesStylesheet": true
+        },
+        {
+          "id": "bootstrap-libman",
+          "kind": "LibManLibrary",
+          "major": null,
+          "pattern": "[\"']library[\"']\\s*:\\s*[\"']bootstrap@(?<version>[^\"']+)[\"']",
+          "providesStylesheet": false
+        },
+        {
+          "id": "bootstrap-local-versioned",
+          "kind": "LocalStylesheet",
+          "major": null,
+          "pattern": "(?:^|[/\"'\\s])bootstrap[-.@](?<version>\\d+(?:\\.\\d+){0,2}(?:-[0-9A-Za-z.-]+)?)(?:\\.min)?\\.css",
+          "providesStylesheet": true
+        },
+        {
+          "id": "bootstrap-local-unversioned",
+          "kind": "LocalStylesheet",
+          "major": null,
+          "pattern": "(?:^|[/\"'\\s])bootstrap(?:\\.min)?\\.css(?:[\"'\\s?#]|$)",
+          "providesStylesheet": true
+        },
+        {
+          "id": "bootstrap-package",
+          "kind": "PackageDependency",
+          "major": null,
+          "pattern": "[\"']bootstrap[\"']\\s*:\\s*[\"'](?<version>[^\"']+)[\"']",
+          "providesStylesheet": false
+        }
+      ]
+    },
+    {
+      "id": "tailwind4",
+      "framework": "Tailwind",
+      "major": 4,
+      "testedMinorRange": "4.0-4.3",
+      "stylesheetPath": "_content/CSteroid.Nebula/css/nebula.tailwind4.css",
+      "assetContentMode": "precompiled-utility-subset",
+      "mergePolicy": "TailwindMergeNet",
+      "mergeDependency": "TailwindMerge.NET/1.5.0",
+      "browserFloor": "Chrome 111; Safari 16.4; Firefox 128",
+      "allowedCssFeatures": ["tailwind-4-core"],
+      "knownLimitations": ["Standalone Nebula theme"],
+      "detectionMarkers": [
+        {
+          "id": "tailwind-browser-cdn",
+          "kind": "CdnStylesheet",
+          "major": null,
+          "pattern": "(?:https?:)?//cdn\\.jsdelivr\\.net/npm/@tailwindcss/browser@(?<version>\\d+(?:\\.\\d+){0,2}(?:-[0-9A-Za-z.-]+)?)",
+          "providesStylesheet": true
+        },
+        {
+          "id": "tailwind-bundler-plugin",
+          "kind": "BundlerPlugin",
+          "major": 4,
+          "pattern": "[\"']@tailwindcss/(?:postcss|vite)[\"']",
+          "providesStylesheet": false
+        },
+        {
+          "id": "tailwind-css-banner",
+          "kind": "CssBanner",
+          "major": null,
+          "pattern": "tailwindcss\\s+v(?<version>\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?)",
+          "providesStylesheet": true
+        },
+        {
+          "id": "tailwind-import",
+          "kind": "CssDirective",
+          "major": 4,
+          "pattern": "@import\\s+(?:url\\(\\s*)?[\"']tailwindcss[\"']",
+          "providesStylesheet": true
+        },
+        {
+          "id": "tailwind-package",
+          "kind": "PackageDependency",
+          "major": null,
+          "pattern": "[\"']tailwindcss[\"']\\s*:\\s*[\"'](?<version>[^\"']+)[\"']",
+          "providesStylesheet": false
+        },
+        {
+          "id": "tailwind-plugin-package",
+          "kind": "PackageDependency",
+          "major": null,
+          "pattern": "[\"']@tailwindcss/(?:browser|postcss|vite)[\"']\\s*:\\s*[\"'](?<version>[^\"']+)[\"']",
+          "providesStylesheet": false
+        },
+        {
+          "id": "tailwind-theme",
+          "kind": "CssDirective",
+          "major": 4,
+          "pattern": "@theme(?:\\s|\\{)",
+          "providesStylesheet": true
+        },
+        {
+          "id": "tailwind-v3-cdn",
+          "kind": "CdnStylesheet",
+          "major": 3,
+          "pattern": "(?:https?:)?//cdn\\.tailwindcss\\.com(?:[/\"'\\s]|$)",
+          "providesStylesheet": true
+        },
+        {
+          "id": "tailwind-v3-directive",
+          "kind": "CssDirective",
+          "major": 3,
+          "pattern": "@tailwind\\s+base\\s*;",
+          "providesStylesheet": true
+        }
+      ]
+    },
+    {
+      "id": "bulma1",
+      "framework": "Bulma",
+      "major": 1,
+      "testedMinorRange": "1.0",
+      "stylesheetPath": "_content/CSteroid.Nebula/css/nebula.bulma1.css",
+      "assetContentMode": "bulma-supplement",
+      "mergePolicy": "Append",
+      "mergeDependency": null,
+      "browserFloor": "Bulma 1.0 and Blazor supported browsers",
+      "allowedCssFeatures": [
+        "custom-properties",
+        "focus-visible"
+      ],
+      "knownLimitations": [
+        "Bulma stylesheet required"
+      ],
+      "detectionMarkers": [
+        {
+          "id": "bulma-cdn-jsdelivr",
+          "kind": "CdnStylesheet",
+          "major": null,
+          "pattern": "(?:https?:)?//cdn\\.jsdelivr\\.net/npm/bulma@(?<version>\\d+(?:\\.\\d+){0,2}(?:-[0-9A-Za-z.-]+)?)/css/bulma(?:\\.min)?\\.css",
+          "providesStylesheet": true
+        },
+        {
+          "id": "bulma-cdn-cdnjs",
+          "kind": "CdnStylesheet",
+          "major": null,
+          "pattern": "(?:https?:)?//cdnjs\\.cloudflare\\.com/ajax/libs/bulma/(?<version>\\d+(?:\\.\\d+){0,2}(?:-[0-9A-Za-z.-]+)?)/css/bulma(?:\\.min)?\\.css",
+          "providesStylesheet": true
+        },
+        {
+          "id": "bulma-css-banner",
+          "kind": "CssBanner",
+          "major": null,
+          "pattern": "bulma\\.io\\s+v(?<version>\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?)",
+          "providesStylesheet": true
+        },
+        {
+          "id": "bulma-libman",
+          "kind": "LibManLibrary",
+          "major": null,
+          "pattern": "[\"']library[\"']\\s*:\\s*[\"']bulma@(?<version>[^\"']+)[\"']",
+          "providesStylesheet": false
+        },
+        {
+          "id": "bulma-local-versioned",
+          "kind": "LocalStylesheet",
+          "major": null,
+          "pattern": "(?:^|[/\"'\\s])bulma[-.@](?<version>\\d+(?:\\.\\d+){0,2}(?:-[0-9A-Za-z.-]+)?)(?:\\.min)?\\.css",
+          "providesStylesheet": true
+        },
+        {
+          "id": "bulma-local-unversioned",
+          "kind": "LocalStylesheet",
+          "major": null,
+          "pattern": "(?:^|[/\"'\\s])bulma(?:\\.min)?\\.css(?:[\"'\\s?#]|$)",
+          "providesStylesheet": true
+        },
+        {
+          "id": "bulma-package",
+          "kind": "PackageDependency",
+          "major": null,
+          "pattern": "[\"']bulma[\"']\\s*:\\s*[\"'](?<version>[^\"']+)[\"']",
+          "providesStylesheet": false
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "name": "Button",
+      "value": 0,
+      "parts": [
+        {
+          "name": "Root",
+          "value": 0,
+          "variants": ["None", "Primary", "Secondary", "Success", "Danger", "Warning", "Info"],
+          "sizes": ["Default", "Small", "Large"],
+          "states": [["None"], ["Disabled"], ["Busy"], ["Disabled", "Busy"]],
+          "classes": {
+            "plain": {
+              "base": "nebula-button",
+              "variants": {
+                "None": "",
+                "Primary": "nebula-button--primary",
+                "Secondary": "nebula-button--secondary",
+                "Success": "nebula-button--success",
+                "Danger": "nebula-button--danger",
+                "Warning": "nebula-button--warning",
+                "Info": "nebula-button--info"
+              },
+              "sizes": { "Default": "", "Small": "nebula-button--small", "Large": "nebula-button--large" },
+              "states": { "None": "", "Disabled": "is-disabled", "Busy": "is-busy", "Disabled|Busy": "is-disabled is-busy" }
+            },
+            "bootstrap5": {
+              "base": "btn",
+              "variants": {
+                "None": "",
+                "Primary": "btn-primary",
+                "Secondary": "btn-secondary",
+                "Success": "btn-success",
+                "Danger": "btn-danger",
+                "Warning": "btn-warning",
+                "Info": "btn-info"
+              },
+              "sizes": { "Default": "", "Small": "btn-sm", "Large": "btn-lg" },
+              "states": { "None": "", "Disabled": "", "Busy": "", "Disabled|Busy": "" }
+            },
+            "tailwind4": {
+              "base": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50",
+              "variants": {
+                "None": "border border-gray-300 bg-white text-gray-900 hover:bg-gray-100",
+                "Primary": "bg-blue-600 text-white hover:bg-blue-700",
+                "Secondary": "bg-gray-600 text-white hover:bg-gray-700",
+                "Success": "bg-green-600 text-white hover:bg-green-700",
+                "Danger": "bg-red-600 text-white hover:bg-red-700",
+                "Warning": "bg-amber-400 text-gray-950 hover:bg-amber-500",
+                "Info": "bg-cyan-600 text-white hover:bg-cyan-700"
+              },
+              "sizes": {
+                "Default": "min-h-10 px-4 py-2 text-sm",
+                "Small": "min-h-8 px-3 py-1.5 text-xs",
+                "Large": "min-h-12 px-6 py-3 text-lg"
+              },
+              "states": {
+                "None": "",
+                "Disabled": "",
+                "Busy": "aria-busy:cursor-wait",
+                "Disabled|Busy": "aria-busy:cursor-wait"
+              }
+            },
+            "bulma1": {
+              "base": "button",
+              "variants": {
+                "None": "",
+                "Primary": "is-primary",
+                "Secondary": "is-dark",
+                "Success": "is-success",
+                "Danger": "is-danger",
+                "Warning": "is-warning",
+                "Info": "is-info"
+              },
+              "sizes": { "Default": "", "Small": "is-small", "Large": "is-large" },
+              "states": { "None": "", "Disabled": "", "Busy": "is-loading", "Disabled|Busy": "is-loading" }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "NavigationLink",
+      "value": 4,
+      "declaration": {
+        "tagName": "a",
+        "parameters": [
+          { "name": "Href", "type": "string", "nullable": true },
+          { "name": "Text", "type": "string", "nullable": true },
+          { "name": "Variant", "type": "NebulaVariant" },
+          { "name": "Size", "type": "NebulaSize" }
+        ],
+        "attributes": [
+          { "name": "href", "source": "Href" },
+          { "name": "class", "source": "RootClass" },
+          { "name": "style", "source": "Style" },
+          { "name": "data-nebula-component", "literal": "navigation-link" },
+          { "name": "data-nebula-part", "literal": "root" },
+          { "name": "data-nebula-state", "literal": "none" }
+        ],
+        "content": "Text",
+        "renderers": ["Component", "Inline", "Static"]
+      },
+      "parts": [
+        {
+          "name": "Root",
+          "value": 0,
+          "variants": ["None", "Primary", "Secondary", "Success", "Danger", "Warning", "Info"],
+          "sizes": ["Default", "Small", "Large"],
+          "states": [["None"]],
+          "classes": {
+            "plain": {
+              "base": "nebula-button nebula-navigation-link",
+              "variants": {
+                "None": "",
+                "Primary": "nebula-button--primary nebula-navigation-link--primary",
+                "Secondary": "nebula-button--secondary nebula-navigation-link--secondary",
+                "Success": "nebula-button--success nebula-navigation-link--success",
+                "Danger": "nebula-button--danger nebula-navigation-link--danger",
+                "Warning": "nebula-button--warning nebula-navigation-link--warning",
+                "Info": "nebula-button--info nebula-navigation-link--info"
+              },
+              "sizes": { "Default": "", "Small": "nebula-button--small nebula-navigation-link--small", "Large": "nebula-button--large nebula-navigation-link--large" },
+              "states": { "None": "" }
+            },
+            "bootstrap5": {
+              "base": "btn",
+              "variants": {
+                "None": "",
+                "Primary": "btn-primary",
+                "Secondary": "btn-secondary",
+                "Success": "btn-success",
+                "Danger": "btn-danger",
+                "Warning": "btn-warning",
+                "Info": "btn-info"
+              },
+              "sizes": { "Default": "", "Small": "btn-sm", "Large": "btn-lg" },
+              "states": { "None": "" }
+            },
+            "tailwind4": {
+              "base": "inline-flex items-center justify-center gap-2 rounded-md font-medium no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2",
+              "variants": {
+                "None": "border border-gray-300 bg-white text-gray-900 hover:bg-gray-100",
+                "Primary": "bg-blue-600 text-white hover:bg-blue-700",
+                "Secondary": "bg-gray-600 text-white hover:bg-gray-700",
+                "Success": "bg-green-600 text-white hover:bg-green-700",
+                "Danger": "bg-red-600 text-white hover:bg-red-700",
+                "Warning": "bg-amber-400 text-gray-950 hover:bg-amber-500",
+                "Info": "bg-cyan-600 text-white hover:bg-cyan-700"
+              },
+              "sizes": {
+                "Default": "min-h-10 px-4 py-2 text-sm",
+                "Small": "min-h-8 px-3 py-1.5 text-xs",
+                "Large": "min-h-12 px-6 py-3 text-lg"
+              },
+              "states": { "None": "" }
+            },
+            "bulma1": {
+              "base": "button",
+              "variants": {
+                "None": "",
+                "Primary": "is-primary",
+                "Secondary": "is-dark",
+                "Success": "is-success",
+                "Danger": "is-danger",
+                "Warning": "is-warning",
+                "Info": "is-info"
+              },
+              "sizes": { "Default": "", "Small": "is-small", "Large": "is-large" },
+              "states": { "None": "" }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Badge",
+      "value": 5,
+      "declaration": {
+        "tagName": "span",
+        "parameters": [
+          { "name": "Text", "type": "string", "nullable": true },
+          { "name": "Variant", "type": "NebulaVariant" },
+          { "name": "Size", "type": "NebulaSize" }
+        ],
+        "attributes": [
+          { "name": "class", "source": "RootClass" },
+          { "name": "style", "source": "Style" },
+          { "name": "data-nebula-component", "literal": "badge" },
+          { "name": "data-nebula-part", "literal": "root" },
+          { "name": "data-nebula-state", "literal": "none" }
+        ],
+        "content": "Text",
+        "renderers": ["Component", "Inline", "Static"]
+      },
+      "parts": [
+        {
+          "name": "Root",
+          "value": 0,
+          "variants": ["None", "Primary", "Secondary", "Success", "Danger", "Warning", "Info"],
+          "sizes": ["Default", "Small", "Large"],
+          "states": [["None"]],
+          "classes": {
+            "plain": {
+              "base": "nebula-badge",
+              "variants": {
+                "None": "",
+                "Primary": "nebula-badge--primary",
+                "Secondary": "nebula-badge--secondary",
+                "Success": "nebula-badge--success",
+                "Danger": "nebula-badge--danger",
+                "Warning": "nebula-badge--warning",
+                "Info": "nebula-badge--info"
+              },
+              "sizes": { "Default": "", "Small": "nebula-badge--small", "Large": "nebula-badge--large" },
+              "states": { "None": "" }
+            },
+            "bootstrap5": {
+              "base": "badge",
+              "variants": {
+                "None": "text-bg-light",
+                "Primary": "text-bg-primary",
+                "Secondary": "text-bg-secondary",
+                "Success": "text-bg-success",
+                "Danger": "text-bg-danger",
+                "Warning": "text-bg-warning",
+                "Info": "text-bg-info"
+              },
+              "sizes": { "Default": "", "Small": "p-1", "Large": "p-3 fs-5" },
+              "states": { "None": "" }
+            },
+            "tailwind4": {
+              "base": "inline-flex items-center justify-center rounded-full font-medium",
+              "variants": {
+                "None": "bg-gray-100 text-gray-800",
+                "Primary": "bg-blue-100 text-blue-800",
+                "Secondary": "bg-gray-600 text-white",
+                "Success": "bg-green-100 text-green-800",
+                "Danger": "bg-red-100 text-red-800",
+                "Warning": "bg-amber-100 text-amber-800",
+                "Info": "bg-cyan-100 text-cyan-800"
+              },
+              "sizes": {
+                "Default": "px-2.5 py-0.5 text-xs",
+                "Small": "px-2 py-0.5 text-[0.625rem]",
+                "Large": "px-3 py-1 text-sm"
+              },
+              "states": { "None": "" }
+            },
+            "bulma1": {
+              "base": "tag",
+              "variants": {
+                "None": "is-light",
+                "Primary": "is-primary",
+                "Secondary": "is-dark",
+                "Success": "is-success",
+                "Danger": "is-danger",
+                "Warning": "is-warning",
+                "Info": "is-info"
+              },
+              "sizes": { "Default": "", "Small": "nebula-badge--small", "Large": "is-large" },
+              "states": { "None": "" }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Alert",
+      "value": 6,
+      "parts": [
+        {
+          "name": "Root",
+          "value": 0,
+          "variants": ["None", "Primary", "Secondary", "Success", "Danger", "Warning", "Info"],
+          "sizes": ["Default"],
+          "states": [["None"]],
+          "classes": {
+            "plain": {
+              "base": "nebula-alert",
+              "variants": {
+                "None": "",
+                "Primary": "nebula-alert--primary",
+                "Secondary": "nebula-alert--secondary",
+                "Success": "nebula-alert--success",
+                "Danger": "nebula-alert--danger",
+                "Warning": "nebula-alert--warning",
+                "Info": "nebula-alert--info"
+              },
+              "sizes": { "Default": "" },
+              "states": { "None": "" }
+            },
+            "bootstrap5": {
+              "base": "alert",
+              "variants": {
+                "None": "alert-secondary",
+                "Primary": "alert-primary",
+                "Secondary": "alert-secondary",
+                "Success": "alert-success",
+                "Danger": "alert-danger",
+                "Warning": "alert-warning",
+                "Info": "alert-info"
+              },
+              "sizes": { "Default": "" },
+              "states": { "None": "" }
+            },
+            "tailwind4": {
+              "base": "rounded-lg border px-4 py-3 text-sm",
+              "variants": {
+                "None": "border-gray-200 bg-gray-50 text-gray-800",
+                "Primary": "border-blue-200 bg-blue-50 text-blue-800",
+                "Secondary": "border-gray-300 bg-gray-100 text-gray-800",
+                "Success": "border-green-200 bg-green-50 text-green-800",
+                "Danger": "border-red-200 bg-red-50 text-red-800",
+                "Warning": "border-amber-200 bg-amber-50 text-amber-900",
+                "Info": "border-cyan-200 bg-cyan-50 text-cyan-800"
+              },
+              "sizes": { "Default": "" },
+              "states": { "None": "" }
+            },
+            "bulma1": {
+              "base": "notification",
+              "variants": {
+                "None": "is-light",
+                "Primary": "is-primary",
+                "Secondary": "is-dark",
+                "Success": "is-success",
+                "Danger": "is-danger",
+                "Warning": "is-warning",
+                "Info": "is-info"
+              },
+              "sizes": { "Default": "" },
+              "states": { "None": "" }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Card",
+      "value": 7,
+      "parts": [
+        {
+          "name": "Root",
+          "value": 0,
+          "variants": ["None"],
+          "sizes": ["Default"],
+          "states": [["None"]],
+          "classes": {
+            "plain": {
+              "base": "nebula-card",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "" }
+            },
+            "bootstrap5": {
+              "base": "card",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "" }
+            },
+            "tailwind4": {
+              "base": "overflow-hidden rounded-lg border border-gray-200 bg-white text-gray-900 shadow-sm",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "" }
+            },
+            "bulma1": {
+              "base": "card",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "" }
+            }
+          }
+        },
+        {
+          "name": "Header",
+          "value": 7,
+          "variants": ["None"],
+          "sizes": ["Default"],
+          "states": [["None"]],
+          "classes": {
+            "plain": {
+              "base": "nebula-card__header",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "" }
+            },
+            "bootstrap5": {
+              "base": "card-header",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "" }
+            },
+            "tailwind4": {
+              "base": "border-b border-gray-200 bg-gray-50 px-4 py-3 font-medium",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "" }
+            },
+            "bulma1": {
+              "base": "card-header",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "" }
+            }
+          }
+        },
+        {
+          "name": "Content",
+          "value": 2,
+          "variants": ["None"],
+          "sizes": ["Default"],
+          "states": [["None"]],
+          "classes": {
+            "plain": {
+              "base": "nebula-card__content",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "" }
+            },
+            "bootstrap5": {
+              "base": "card-body",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "" }
+            },
+            "tailwind4": {
+              "base": "px-4 py-4",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "" }
+            },
+            "bulma1": {
+              "base": "card-content",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "" }
+            }
+          }
+        },
+        {
+          "name": "Footer",
+          "value": 8,
+          "variants": ["None"],
+          "sizes": ["Default"],
+          "states": [["None"]],
+          "classes": {
+            "plain": {
+              "base": "nebula-card__footer",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "" }
+            },
+            "bootstrap5": {
+              "base": "card-footer",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "" }
+            },
+            "tailwind4": {
+              "base": "border-t border-gray-200 bg-gray-50 px-4 py-3",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "" }
+            },
+            "bulma1": {
+              "base": "card-footer",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "" }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Spinner",
+      "value": 8,
+      "parts": [
+        {
+          "name": "Root",
+          "value": 0,
+          "variants": ["None", "Primary", "Secondary", "Success", "Danger", "Warning", "Info"],
+          "sizes": ["Default", "Small", "Large"],
+          "states": [["Busy"]],
+          "classes": {
+            "plain": {
+              "base": "nebula-spinner",
+              "variants": {
+                "None": "",
+                "Primary": "nebula-spinner--primary",
+                "Secondary": "nebula-spinner--secondary",
+                "Success": "nebula-spinner--success",
+                "Danger": "nebula-spinner--danger",
+                "Warning": "nebula-spinner--warning",
+                "Info": "nebula-spinner--info"
+              },
+              "sizes": { "Default": "", "Small": "nebula-spinner--small", "Large": "nebula-spinner--large" },
+              "states": { "Busy": "is-busy" }
+            },
+            "bootstrap5": {
+              "base": "spinner-border",
+              "variants": {
+                "None": "text-secondary",
+                "Primary": "text-primary",
+                "Secondary": "text-secondary",
+                "Success": "text-success",
+                "Danger": "text-danger",
+                "Warning": "text-warning",
+                "Info": "text-info"
+              },
+              "sizes": { "Default": "", "Small": "spinner-border-sm", "Large": "nebula-spinner--large" },
+              "states": { "Busy": "" }
+            },
+            "tailwind4": {
+              "base": "inline-block animate-spin rounded-full border-2 border-current border-r-transparent align-middle",
+              "variants": {
+                "None": "text-gray-600",
+                "Primary": "text-blue-600",
+                "Secondary": "text-gray-600",
+                "Success": "text-green-600",
+                "Danger": "text-red-600",
+                "Warning": "text-amber-500",
+                "Info": "text-cyan-600"
+              },
+              "sizes": {
+                "Default": "h-8 w-8",
+                "Small": "h-4 w-4",
+                "Large": "h-12 w-12 border-4"
+              },
+              "states": { "Busy": "" }
+            },
+            "bulma1": {
+              "base": "loader",
+              "variants": {
+                "None": "has-text-dark",
+                "Primary": "has-text-primary",
+                "Secondary": "has-text-dark",
+                "Success": "has-text-success",
+                "Danger": "has-text-danger",
+                "Warning": "has-text-warning",
+                "Info": "has-text-info"
+              },
+              "sizes": { "Default": "", "Small": "nebula-spinner--small", "Large": "nebula-spinner--large" },
+              "states": { "Busy": "" }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Progress",
+      "value": 9,
+      "parts": [
+        {
+          "name": "Root",
+          "value": 0,
+          "variants": ["None"],
+          "sizes": ["Default", "Small", "Large"],
+          "states": [["None"], ["Busy"]],
+          "classes": {
+            "plain": {
+              "base": "nebula-progress",
+              "variants": { "None": "" },
+              "sizes": { "Default": "", "Small": "nebula-progress--small", "Large": "nebula-progress--large" },
+              "states": { "None": "", "Busy": "is-busy" }
+            },
+            "bootstrap5": {
+              "base": "progress",
+              "variants": { "None": "" },
+              "sizes": { "Default": "", "Small": "nebula-progress--small", "Large": "nebula-progress--large" },
+              "states": { "None": "", "Busy": "" }
+            },
+            "tailwind4": {
+              "base": "w-full overflow-hidden rounded-full bg-gray-200",
+              "variants": { "None": "" },
+              "sizes": { "Default": "h-2.5", "Small": "h-1.5", "Large": "h-4" },
+              "states": { "None": "", "Busy": "" }
+            },
+            "bulma1": {
+              "base": "nebula-progress",
+              "variants": { "None": "" },
+              "sizes": { "Default": "", "Small": "nebula-progress--small", "Large": "nebula-progress--large" },
+              "states": { "None": "", "Busy": "" }
+            }
+          }
+        },
+        {
+          "name": "Indicator",
+          "value": 9,
+          "variants": ["None", "Primary", "Secondary", "Success", "Danger", "Warning", "Info"],
+          "sizes": ["Default"],
+          "states": [["None"], ["Busy"]],
+          "classes": {
+            "plain": {
+              "base": "nebula-progress__indicator",
+              "variants": {
+                "None": "",
+                "Primary": "nebula-progress__indicator--primary",
+                "Secondary": "nebula-progress__indicator--secondary",
+                "Success": "nebula-progress__indicator--success",
+                "Danger": "nebula-progress__indicator--danger",
+                "Warning": "nebula-progress__indicator--warning",
+                "Info": "nebula-progress__indicator--info"
+              },
+              "sizes": { "Default": "" },
+              "states": { "None": "", "Busy": "is-busy" }
+            },
+            "bootstrap5": {
+              "base": "progress-bar",
+              "variants": {
+                "None": "",
+                "Primary": "bg-primary",
+                "Secondary": "bg-secondary",
+                "Success": "bg-success",
+                "Danger": "bg-danger",
+                "Warning": "bg-warning",
+                "Info": "bg-info"
+              },
+              "sizes": { "Default": "" },
+              "states": { "None": "", "Busy": "w-100 progress-bar-striped progress-bar-animated" }
+            },
+            "tailwind4": {
+              "base": "h-full rounded-full transition-[width]",
+              "variants": {
+                "None": "bg-blue-600",
+                "Primary": "bg-blue-600",
+                "Secondary": "bg-gray-600",
+                "Success": "bg-green-600",
+                "Danger": "bg-red-600",
+                "Warning": "bg-amber-400",
+                "Info": "bg-cyan-600"
+              },
+              "sizes": { "Default": "" },
+              "states": { "None": "", "Busy": "w-full animate-pulse" }
+            },
+            "bulma1": {
+              "base": "nebula-progress__indicator",
+              "variants": {
+                "None": "has-background-primary",
+                "Primary": "has-background-primary",
+                "Secondary": "has-background-dark",
+                "Success": "has-background-success",
+                "Danger": "has-background-danger",
+                "Warning": "has-background-warning",
+                "Info": "has-background-info"
+              },
+              "sizes": { "Default": "" },
+              "states": { "None": "", "Busy": "is-busy" }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Disclosure",
+      "value": 1,
+      "parts": [
+        {
+          "name": "Root",
+          "value": 0,
+          "variants": ["None"],
+          "sizes": ["Default"],
+          "states": [["None"], ["Expanded"]],
+          "classes": {
+            "plain": {
+              "base": "nebula-disclosure",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "", "Expanded": "is-expanded" }
+            },
+            "bootstrap5": {
+              "base": "card",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "", "Expanded": "" }
+            },
+            "tailwind4": {
+              "base": "rounded-lg border border-gray-200 bg-white",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "", "Expanded": "" }
+            },
+            "bulma1": {
+              "base": "card",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "", "Expanded": "" }
+            }
+          }
+        },
+        {
+          "name": "Trigger",
+          "value": 1,
+          "variants": ["None"],
+          "sizes": ["Default"],
+          "states": [["None"], ["Expanded"]],
+          "classes": {
+            "plain": {
+              "base": "nebula-disclosure__trigger",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "", "Expanded": "" }
+            },
+            "bootstrap5": {
+              "base": "btn btn-link text-start text-decoration-none",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "", "Expanded": "" }
+            },
+            "tailwind4": {
+              "base": "flex w-full items-center justify-between gap-4 px-4 py-3 text-left font-medium text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "", "Expanded": "" }
+            },
+            "bulma1": {
+              "base": "button nebula-disclosure__trigger",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "", "Expanded": "" }
+            }
+          }
+        },
+        {
+          "name": "Content",
+          "value": 2,
+          "variants": ["None"],
+          "sizes": ["Default"],
+          "states": [["None"], ["Expanded"]],
+          "classes": {
+            "plain": {
+              "base": "nebula-disclosure__content",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "", "Expanded": "is-expanded" }
+            },
+            "bootstrap5": {
+              "base": "card-body",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "collapse", "Expanded": "collapse show" }
+            },
+            "tailwind4": {
+              "base": "border-t border-gray-200 px-4 py-3 text-gray-700",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "", "Expanded": "" }
+            },
+            "bulma1": {
+              "base": "card-content",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "", "Expanded": "" }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "TextInput",
+      "value": 2,
+      "parts": [
+        {
+          "name": "Root",
+          "value": 0,
+          "variants": ["None"],
+          "sizes": ["Default"],
+          "states": [["None"], ["Disabled"], ["Invalid"], ["Disabled", "Invalid"]],
+          "classes": {
+            "plain": {
+              "base": "nebula-text-input",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "", "Disabled": "is-disabled", "Invalid": "is-invalid", "Disabled|Invalid": "is-disabled is-invalid" }
+            },
+            "bootstrap5": {
+              "base": "mb-3",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "", "Disabled": "", "Invalid": "", "Disabled|Invalid": "" }
+            },
+            "tailwind4": {
+              "base": "space-y-1.5",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "", "Disabled": "", "Invalid": "", "Disabled|Invalid": "" }
+            },
+            "bulma1": {
+              "base": "field",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "", "Disabled": "", "Invalid": "", "Disabled|Invalid": "" }
+            }
+          }
+        },
+        {
+          "name": "Label",
+          "value": 3,
+          "variants": ["None"],
+          "sizes": ["Default"],
+          "states": [["None"], ["Disabled"], ["Invalid"], ["Disabled", "Invalid"]],
+          "classes": {
+            "plain": {
+              "base": "nebula-text-input__label",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "", "Disabled": "", "Invalid": "", "Disabled|Invalid": "" }
+            },
+            "bootstrap5": {
+              "base": "form-label",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "", "Disabled": "", "Invalid": "", "Disabled|Invalid": "" }
+            },
+            "tailwind4": {
+              "base": "block text-sm font-medium text-gray-900",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "", "Disabled": "", "Invalid": "", "Disabled|Invalid": "" }
+            },
+            "bulma1": {
+              "base": "label",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "", "Disabled": "", "Invalid": "", "Disabled|Invalid": "" }
+            }
+          }
+        },
+        {
+          "name": "Input",
+          "value": 4,
+          "variants": ["None"],
+          "sizes": ["Default"],
+          "states": [["None"], ["Disabled"], ["Invalid"], ["Disabled", "Invalid"]],
+          "classes": {
+            "plain": {
+              "base": "nebula-text-input__input",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "", "Disabled": "is-disabled", "Invalid": "is-invalid", "Disabled|Invalid": "is-disabled is-invalid" }
+            },
+            "bootstrap5": {
+              "base": "form-control",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "", "Disabled": "", "Invalid": "is-invalid", "Disabled|Invalid": "is-invalid" }
+            },
+            "tailwind4": {
+              "base": "block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm outline-none transition-colors placeholder:text-gray-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:opacity-70",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": {
+                "None": "",
+                "Disabled": "",
+                "Invalid": "aria-invalid:border-red-600 aria-invalid:focus:border-red-600 aria-invalid:focus:ring-red-600/20",
+                "Disabled|Invalid": "aria-invalid:border-red-600 aria-invalid:focus:border-red-600 aria-invalid:focus:ring-red-600/20"
+              }
+            },
+            "bulma1": {
+              "base": "input",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "", "Disabled": "", "Invalid": "is-danger", "Disabled|Invalid": "is-danger" }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Modal",
+      "value": 3,
+      "parts": [
+        {
+          "name": "Root",
+          "value": 0,
+          "variants": ["None"],
+          "sizes": ["Default"],
+          "states": [["None"], ["Open"]],
+          "classes": {
+            "plain": {
+              "base": "nebula-modal",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "", "Open": "is-open" }
+            },
+            "bootstrap5": {
+              "base": "modal",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "", "Open": "show d-block" }
+            },
+            "tailwind4": {
+              "base": "fixed inset-0 z-50 flex items-center justify-center p-4",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "", "Open": "" }
+            },
+            "bulma1": {
+              "base": "modal",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "", "Open": "is-active" }
+            }
+          }
+        },
+        {
+          "name": "Backdrop",
+          "value": 5,
+          "variants": ["None"],
+          "sizes": ["Default"],
+          "states": [["None"], ["Open"]],
+          "classes": {
+            "plain": {
+              "base": "nebula-modal__backdrop",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "", "Open": "" }
+            },
+            "bootstrap5": {
+              "base": "modal-backdrop",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "", "Open": "show" }
+            },
+            "tailwind4": {
+              "base": "absolute inset-0 bg-gray-950/60",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "", "Open": "" }
+            },
+            "bulma1": {
+              "base": "modal-background",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "", "Open": "" }
+            }
+          }
+        },
+        {
+          "name": "Dialog",
+          "value": 6,
+          "variants": ["None"],
+          "sizes": ["Default"],
+          "states": [["None"], ["Open"]],
+          "classes": {
+            "plain": {
+              "base": "nebula-modal__dialog",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "", "Open": "" }
+            },
+            "bootstrap5": {
+              "base": "modal-dialog modal-content",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "", "Open": "" }
+            },
+            "tailwind4": {
+              "base": "relative z-10 w-full max-w-lg rounded-lg bg-white p-6 text-gray-900 shadow-xl outline-none",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "", "Open": "" }
+            },
+            "bulma1": {
+              "base": "modal-content box",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "", "Open": "" }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Checkbox",
+      "value": 10,
+      "parts": [
+        {
+          "name": "Root",
+          "value": 0,
+          "variants": [
+            "None"
+          ],
+          "sizes": [
+            "Default"
+          ],
+          "states": [
+            [
+              "None"
+            ],
+            [
+              "Disabled"
+            ],
+            [
+              "Invalid"
+            ],
+            [
+              "Disabled",
+              "Invalid"
+            ]
+          ],
+          "classes": {
+            "plain": {
+              "base": "nebula-checkbox",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": "",
+                "Disabled": "is-disabled",
+                "Invalid": "is-invalid",
+                "Disabled|Invalid": "is-disabled is-invalid"
+              }
+            },
+            "bootstrap5": {
+              "base": "form-check",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": "",
+                "Disabled": "",
+                "Invalid": "",
+                "Disabled|Invalid": ""
+              }
+            },
+            "tailwind4": {
+              "base": "flex items-start gap-2 text-sm text-gray-900",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": "",
+                "Disabled": "",
+                "Invalid": "",
+                "Disabled|Invalid": ""
+              }
+            },
+            "bulma1": {
+              "base": "field nebula-checkbox",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "", "Disabled": "", "Invalid": "", "Disabled|Invalid": "" }
+            }
+          }
+        },
+        {
+          "name": "Label",
+          "value": 3,
+          "variants": [
+            "None"
+          ],
+          "sizes": [
+            "Default"
+          ],
+          "states": [
+            [
+              "None"
+            ],
+            [
+              "Disabled"
+            ],
+            [
+              "Invalid"
+            ],
+            [
+              "Disabled",
+              "Invalid"
+            ]
+          ],
+          "classes": {
+            "plain": {
+              "base": "nebula-checkbox__label",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": "",
+                "Disabled": "",
+                "Invalid": "",
+                "Disabled|Invalid": ""
+              }
+            },
+            "bootstrap5": {
+              "base": "form-check-label",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": "",
+                "Disabled": "",
+                "Invalid": "",
+                "Disabled|Invalid": ""
+              }
+            },
+            "tailwind4": {
+              "base": "cursor-pointer",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": "",
+                "Disabled": "",
+                "Invalid": "",
+                "Disabled|Invalid": ""
+              }
+            },
+            "bulma1": {
+              "base": "checkbox",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "", "Disabled": "", "Invalid": "", "Disabled|Invalid": "" }
+            }
+          }
+        },
+        {
+          "name": "Input",
+          "value": 4,
+          "variants": [
+            "None"
+          ],
+          "sizes": [
+            "Default"
+          ],
+          "states": [
+            [
+              "None"
+            ],
+            [
+              "Disabled"
+            ],
+            [
+              "Invalid"
+            ],
+            [
+              "Disabled",
+              "Invalid"
+            ]
+          ],
+          "classes": {
+            "plain": {
+              "base": "nebula-checkbox__input",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": "",
+                "Disabled": "is-disabled",
+                "Invalid": "is-invalid",
+                "Disabled|Invalid": "is-disabled is-invalid"
+              }
+            },
+            "bootstrap5": {
+              "base": "form-check-input",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": "",
+                "Disabled": "",
+                "Invalid": "is-invalid",
+                "Disabled|Invalid": "is-invalid"
+              }
+            },
+            "tailwind4": {
+              "base": "mt-0.5 h-4 w-4 shrink-0 accent-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": "",
+                "Disabled": "",
+                "Invalid": "aria-invalid:outline-2 aria-invalid:outline-red-600",
+                "Disabled|Invalid": "aria-invalid:outline-2 aria-invalid:outline-red-600"
+              }
+            },
+            "bulma1": {
+              "base": "nebula-checkbox__input",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "", "Disabled": "", "Invalid": "is-danger", "Disabled|Invalid": "is-danger" }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Radio",
+      "value": 11,
+      "parts": [
+        {
+          "name": "Root",
+          "value": 0,
+          "variants": [
+            "None"
+          ],
+          "sizes": [
+            "Default"
+          ],
+          "states": [
+            [
+              "None"
+            ],
+            [
+              "Disabled"
+            ],
+            [
+              "Invalid"
+            ],
+            [
+              "Disabled",
+              "Invalid"
+            ]
+          ],
+          "classes": {
+            "plain": {
+              "base": "nebula-radio",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": "",
+                "Disabled": "is-disabled",
+                "Invalid": "is-invalid",
+                "Disabled|Invalid": "is-disabled is-invalid"
+              }
+            },
+            "bootstrap5": {
+              "base": "form-check",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": "",
+                "Disabled": "",
+                "Invalid": "",
+                "Disabled|Invalid": ""
+              }
+            },
+            "tailwind4": {
+              "base": "flex items-start gap-2 text-sm text-gray-900",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": "",
+                "Disabled": "",
+                "Invalid": "",
+                "Disabled|Invalid": ""
+              }
+            },
+            "bulma1": {
+              "base": "field nebula-radio",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "", "Disabled": "", "Invalid": "", "Disabled|Invalid": "" }
+            }
+          }
+        },
+        {
+          "name": "Label",
+          "value": 3,
+          "variants": [
+            "None"
+          ],
+          "sizes": [
+            "Default"
+          ],
+          "states": [
+            [
+              "None"
+            ],
+            [
+              "Disabled"
+            ],
+            [
+              "Invalid"
+            ],
+            [
+              "Disabled",
+              "Invalid"
+            ]
+          ],
+          "classes": {
+            "plain": {
+              "base": "nebula-radio__label",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": "",
+                "Disabled": "",
+                "Invalid": "",
+                "Disabled|Invalid": ""
+              }
+            },
+            "bootstrap5": {
+              "base": "form-check-label",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": "",
+                "Disabled": "",
+                "Invalid": "",
+                "Disabled|Invalid": ""
+              }
+            },
+            "tailwind4": {
+              "base": "cursor-pointer",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": "",
+                "Disabled": "",
+                "Invalid": "",
+                "Disabled|Invalid": ""
+              }
+            },
+            "bulma1": {
+              "base": "radio",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "", "Disabled": "", "Invalid": "", "Disabled|Invalid": "" }
+            }
+          }
+        },
+        {
+          "name": "Input",
+          "value": 4,
+          "variants": [
+            "None"
+          ],
+          "sizes": [
+            "Default"
+          ],
+          "states": [
+            [
+              "None"
+            ],
+            [
+              "Disabled"
+            ],
+            [
+              "Invalid"
+            ],
+            [
+              "Disabled",
+              "Invalid"
+            ]
+          ],
+          "classes": {
+            "plain": {
+              "base": "nebula-radio__input",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": "",
+                "Disabled": "is-disabled",
+                "Invalid": "is-invalid",
+                "Disabled|Invalid": "is-disabled is-invalid"
+              }
+            },
+            "bootstrap5": {
+              "base": "form-check-input",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": "",
+                "Disabled": "",
+                "Invalid": "is-invalid",
+                "Disabled|Invalid": "is-invalid"
+              }
+            },
+            "tailwind4": {
+              "base": "mt-0.5 h-4 w-4 shrink-0 accent-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50 rounded-full",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": "",
+                "Disabled": "",
+                "Invalid": "aria-invalid:outline-2 aria-invalid:outline-red-600",
+                "Disabled|Invalid": "aria-invalid:outline-2 aria-invalid:outline-red-600"
+              }
+            },
+            "bulma1": {
+              "base": "nebula-radio__input",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "", "Disabled": "", "Invalid": "is-danger", "Disabled|Invalid": "is-danger" }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Switch",
+      "value": 12,
+      "parts": [
+        {
+          "name": "Root",
+          "value": 0,
+          "variants": [
+            "None"
+          ],
+          "sizes": [
+            "Default"
+          ],
+          "states": [
+            [
+              "None"
+            ],
+            [
+              "Disabled"
+            ],
+            [
+              "Invalid"
+            ],
+            [
+              "Disabled",
+              "Invalid"
+            ]
+          ],
+          "classes": {
+            "plain": {
+              "base": "nebula-switch",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": "",
+                "Disabled": "is-disabled",
+                "Invalid": "is-invalid",
+                "Disabled|Invalid": "is-disabled is-invalid"
+              }
+            },
+            "bootstrap5": {
+              "base": "form-check form-switch",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": "",
+                "Disabled": "",
+                "Invalid": "",
+                "Disabled|Invalid": ""
+              }
+            },
+            "tailwind4": {
+              "base": "flex items-start gap-2 text-sm text-gray-900",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": "",
+                "Disabled": "",
+                "Invalid": "",
+                "Disabled|Invalid": ""
+              }
+            },
+            "bulma1": {
+              "base": "field nebula-switch",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "", "Disabled": "", "Invalid": "", "Disabled|Invalid": "" }
+            }
+          }
+        },
+        {
+          "name": "Label",
+          "value": 3,
+          "variants": [
+            "None"
+          ],
+          "sizes": [
+            "Default"
+          ],
+          "states": [
+            [
+              "None"
+            ],
+            [
+              "Disabled"
+            ],
+            [
+              "Invalid"
+            ],
+            [
+              "Disabled",
+              "Invalid"
+            ]
+          ],
+          "classes": {
+            "plain": {
+              "base": "nebula-switch__label",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": "",
+                "Disabled": "",
+                "Invalid": "",
+                "Disabled|Invalid": ""
+              }
+            },
+            "bootstrap5": {
+              "base": "form-check-label",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": "",
+                "Disabled": "",
+                "Invalid": "",
+                "Disabled|Invalid": ""
+              }
+            },
+            "tailwind4": {
+              "base": "cursor-pointer",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": "",
+                "Disabled": "",
+                "Invalid": "",
+                "Disabled|Invalid": ""
+              }
+            },
+            "bulma1": {
+              "base": "nebula-switch__label",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "", "Disabled": "", "Invalid": "", "Disabled|Invalid": "" }
+            }
+          }
+        },
+        {
+          "name": "Input",
+          "value": 4,
+          "variants": [
+            "None"
+          ],
+          "sizes": [
+            "Default"
+          ],
+          "states": [
+            [
+              "None"
+            ],
+            [
+              "Disabled"
+            ],
+            [
+              "Invalid"
+            ],
+            [
+              "Disabled",
+              "Invalid"
+            ]
+          ],
+          "classes": {
+            "plain": {
+              "base": "nebula-switch__input",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": "",
+                "Disabled": "is-disabled",
+                "Invalid": "is-invalid",
+                "Disabled|Invalid": "is-disabled is-invalid"
+              }
+            },
+            "bootstrap5": {
+              "base": "form-check-input",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": "",
+                "Disabled": "",
+                "Invalid": "is-invalid",
+                "Disabled|Invalid": "is-invalid"
+              }
+            },
+            "tailwind4": {
+              "base": "relative m-0 h-6 w-11 shrink-0 appearance-none rounded-full bg-gray-300 transition-colors checked:bg-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50 after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:transition-transform checked:after:translate-x-5",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": "",
+                "Disabled": "",
+                "Invalid": "aria-invalid:outline-2 aria-invalid:outline-red-600",
+                "Disabled|Invalid": "aria-invalid:outline-2 aria-invalid:outline-red-600"
+              }
+            },
+            "bulma1": {
+              "base": "nebula-switch__input",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "", "Disabled": "", "Invalid": "is-danger", "Disabled|Invalid": "is-danger" }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Select",
+      "value": 13,
+      "parts": [
+        {
+          "name": "Root",
+          "value": 0,
+          "variants": [
+            "None"
+          ],
+          "sizes": [
+            "Default"
+          ],
+          "states": [
+            [
+              "None"
+            ],
+            [
+              "Disabled"
+            ],
+            [
+              "Invalid"
+            ],
+            [
+              "Disabled",
+              "Invalid"
+            ]
+          ],
+          "classes": {
+            "plain": {
+              "base": "nebula-select",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": "",
+                "Disabled": "is-disabled",
+                "Invalid": "is-invalid",
+                "Disabled|Invalid": "is-disabled is-invalid"
+              }
+            },
+            "bootstrap5": {
+              "base": "mb-3",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": "",
+                "Disabled": "",
+                "Invalid": "",
+                "Disabled|Invalid": ""
+              }
+            },
+            "tailwind4": {
+              "base": "space-y-1.5",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": "",
+                "Disabled": "",
+                "Invalid": "",
+                "Disabled|Invalid": ""
+              }
+            },
+            "bulma1": {
+              "base": "field",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "", "Disabled": "", "Invalid": "", "Disabled|Invalid": "" }
+            }
+          }
+        },
+        {
+          "name": "Label",
+          "value": 3,
+          "variants": [
+            "None"
+          ],
+          "sizes": [
+            "Default"
+          ],
+          "states": [
+            [
+              "None"
+            ],
+            [
+              "Disabled"
+            ],
+            [
+              "Invalid"
+            ],
+            [
+              "Disabled",
+              "Invalid"
+            ]
+          ],
+          "classes": {
+            "plain": {
+              "base": "nebula-select__label",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": "",
+                "Disabled": "",
+                "Invalid": "",
+                "Disabled|Invalid": ""
+              }
+            },
+            "bootstrap5": {
+              "base": "form-label",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": "",
+                "Disabled": "",
+                "Invalid": "",
+                "Disabled|Invalid": ""
+              }
+            },
+            "tailwind4": {
+              "base": "block text-sm font-medium text-gray-900",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": "",
+                "Disabled": "",
+                "Invalid": "",
+                "Disabled|Invalid": ""
+              }
+            },
+            "bulma1": {
+              "base": "label",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "", "Disabled": "", "Invalid": "", "Disabled|Invalid": "" }
+            }
+          }
+        },
+        {
+          "name": "Input",
+          "value": 4,
+          "variants": [
+            "None"
+          ],
+          "sizes": [
+            "Default"
+          ],
+          "states": [
+            [
+              "None"
+            ],
+            [
+              "Disabled"
+            ],
+            [
+              "Invalid"
+            ],
+            [
+              "Disabled",
+              "Invalid"
+            ]
+          ],
+          "classes": {
+            "plain": {
+              "base": "nebula-select__input",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": "",
+                "Disabled": "is-disabled",
+                "Invalid": "is-invalid",
+                "Disabled|Invalid": "is-disabled is-invalid"
+              }
+            },
+            "bootstrap5": {
+              "base": "form-select",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": "",
+                "Disabled": "",
+                "Invalid": "is-invalid",
+                "Disabled|Invalid": "is-invalid"
+              }
+            },
+            "tailwind4": {
+              "base": "block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm outline-none transition-colors focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:opacity-70",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": "",
+                "Disabled": "",
+                "Invalid": "aria-invalid:border-red-600 aria-invalid:focus:border-red-600 aria-invalid:focus:ring-red-600/20",
+                "Disabled|Invalid": "aria-invalid:border-red-600 aria-invalid:focus:border-red-600 aria-invalid:focus:ring-red-600/20"
+              }
+            },
+            "bulma1": {
+              "base": "select nebula-select__input",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "", "Disabled": "", "Invalid": "is-danger", "Disabled|Invalid": "is-danger" }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "TextArea",
+      "value": 14,
+      "parts": [
+        {
+          "name": "Root",
+          "value": 0,
+          "variants": [
+            "None"
+          ],
+          "sizes": [
+            "Default"
+          ],
+          "states": [
+            [
+              "None"
+            ],
+            [
+              "Disabled"
+            ],
+            [
+              "Invalid"
+            ],
+            [
+              "Disabled",
+              "Invalid"
+            ]
+          ],
+          "classes": {
+            "plain": {
+              "base": "nebula-text-area",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": "",
+                "Disabled": "is-disabled",
+                "Invalid": "is-invalid",
+                "Disabled|Invalid": "is-disabled is-invalid"
+              }
+            },
+            "bootstrap5": {
+              "base": "mb-3",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": "",
+                "Disabled": "",
+                "Invalid": "",
+                "Disabled|Invalid": ""
+              }
+            },
+            "tailwind4": {
+              "base": "space-y-1.5",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": "",
+                "Disabled": "",
+                "Invalid": "",
+                "Disabled|Invalid": ""
+              }
+            },
+            "bulma1": {
+              "base": "field",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "", "Disabled": "", "Invalid": "", "Disabled|Invalid": "" }
+            }
+          }
+        },
+        {
+          "name": "Label",
+          "value": 3,
+          "variants": [
+            "None"
+          ],
+          "sizes": [
+            "Default"
+          ],
+          "states": [
+            [
+              "None"
+            ],
+            [
+              "Disabled"
+            ],
+            [
+              "Invalid"
+            ],
+            [
+              "Disabled",
+              "Invalid"
+            ]
+          ],
+          "classes": {
+            "plain": {
+              "base": "nebula-text-area__label",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": "",
+                "Disabled": "",
+                "Invalid": "",
+                "Disabled|Invalid": ""
+              }
+            },
+            "bootstrap5": {
+              "base": "form-label",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": "",
+                "Disabled": "",
+                "Invalid": "",
+                "Disabled|Invalid": ""
+              }
+            },
+            "tailwind4": {
+              "base": "block text-sm font-medium text-gray-900",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": "",
+                "Disabled": "",
+                "Invalid": "",
+                "Disabled|Invalid": ""
+              }
+            },
+            "bulma1": {
+              "base": "label",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "", "Disabled": "", "Invalid": "", "Disabled|Invalid": "" }
+            }
+          }
+        },
+        {
+          "name": "Input",
+          "value": 4,
+          "variants": [
+            "None"
+          ],
+          "sizes": [
+            "Default"
+          ],
+          "states": [
+            [
+              "None"
+            ],
+            [
+              "Disabled"
+            ],
+            [
+              "Invalid"
+            ],
+            [
+              "Disabled",
+              "Invalid"
+            ]
+          ],
+          "classes": {
+            "plain": {
+              "base": "nebula-text-area__input",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": "",
+                "Disabled": "is-disabled",
+                "Invalid": "is-invalid",
+                "Disabled|Invalid": "is-disabled is-invalid"
+              }
+            },
+            "bootstrap5": {
+              "base": "form-control",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": "",
+                "Disabled": "",
+                "Invalid": "is-invalid",
+                "Disabled|Invalid": "is-invalid"
+              }
+            },
+            "tailwind4": {
+              "base": "block min-h-20 w-full resize-y rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm outline-none transition-colors placeholder:text-gray-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:opacity-70",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": "",
+                "Disabled": "",
+                "Invalid": "aria-invalid:border-red-600 aria-invalid:focus:border-red-600 aria-invalid:focus:ring-red-600/20",
+                "Disabled|Invalid": "aria-invalid:border-red-600 aria-invalid:focus:border-red-600 aria-invalid:focus:ring-red-600/20"
+              }
+            },
+            "bulma1": {
+              "base": "textarea",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "", "Disabled": "", "Invalid": "is-danger", "Disabled|Invalid": "is-danger" }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tabs",
+      "value": 15,
+      "parts": [
+        {
+          "name": "Root",
+          "value": 0,
+          "variants": [
+            "None"
+          ],
+          "sizes": [
+            "Default"
+          ],
+          "states": [
+            [
+              "None"
+            ]
+          ],
+          "classes": {
+            "plain": {
+              "base": "nebula-tabs",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": ""
+              }
+            },
+            "bootstrap5": {
+              "base": "nebula-tabs",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": ""
+              }
+            },
+            "tailwind4": {
+              "base": "w-full",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": ""
+              }
+            },
+            "bulma1": {
+              "base": "nebula-tabs",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "" }
+            }
+          }
+        },
+        {
+          "name": "List",
+          "value": 10,
+          "variants": [
+            "None"
+          ],
+          "sizes": [
+            "Default"
+          ],
+          "states": [
+            [
+              "None"
+            ]
+          ],
+          "classes": {
+            "plain": {
+              "base": "nebula-tabs__list",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": ""
+              }
+            },
+            "bootstrap5": {
+              "base": "nav nav-tabs",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": ""
+              }
+            },
+            "tailwind4": {
+              "base": "flex flex-wrap gap-1 border-b border-gray-200",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": ""
+              }
+            },
+            "bulma1": {
+              "base": "tabs nebula-tabs__list",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "" }
+            }
+          }
+        },
+        {
+          "name": "Tab",
+          "value": 11,
+          "variants": [
+            "None"
+          ],
+          "sizes": [
+            "Default"
+          ],
+          "states": [
+            [
+              "None"
+            ],
+            [
+              "Selected"
+            ],
+            [
+              "Disabled"
+            ]
+          ],
+          "classes": {
+            "plain": {
+              "base": "nebula-tabs__tab",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": "",
+                "Selected": "is-selected",
+                "Disabled": "is-disabled"
+              }
+            },
+            "bootstrap5": {
+              "base": "nav-link",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": "",
+                "Selected": "active",
+                "Disabled": "disabled"
+              }
+            },
+            "tailwind4": {
+              "base": "rounded-t-md px-4 py-2 text-sm font-medium text-gray-600 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": "",
+                "Selected": "border-b-2 border-blue-600 text-blue-600",
+                "Disabled": ""
+              }
+            },
+            "bulma1": {
+              "base": "nebula-tabs__tab",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "", "Selected": "is-active", "Disabled": "is-disabled" }
+            }
+          }
+        },
+        {
+          "name": "Panel",
+          "value": 12,
+          "variants": [
+            "None"
+          ],
+          "sizes": [
+            "Default"
+          ],
+          "states": [
+            [
+              "None"
+            ]
+          ],
+          "classes": {
+            "plain": {
+              "base": "nebula-tabs__panel",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": ""
+              }
+            },
+            "bootstrap5": {
+              "base": "p-3 border border-top-0 rounded-bottom",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": ""
+              }
+            },
+            "tailwind4": {
+              "base": "border border-t-0 border-gray-200 p-4",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": ""
+              }
+            },
+            "bulma1": {
+              "base": "nebula-tabs__panel",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "" }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tooltip",
+      "value": 16,
+      "parts": [
+        {
+          "name": "Root",
+          "value": 0,
+          "variants": [
+            "None"
+          ],
+          "sizes": [
+            "Default"
+          ],
+          "states": [
+            [
+              "None"
+            ]
+          ],
+          "classes": {
+            "plain": {
+              "base": "nebula-tooltip",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": ""
+              }
+            },
+            "bootstrap5": {
+              "base": "d-inline-flex",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": ""
+              }
+            },
+            "tailwind4": {
+              "base": "relative inline-flex",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": ""
+              }
+            },
+            "bulma1": {
+              "base": "is-inline-flex",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "" }
+            }
+          }
+        },
+        {
+          "name": "Trigger",
+          "value": 1,
+          "variants": [
+            "None"
+          ],
+          "sizes": [
+            "Default"
+          ],
+          "states": [
+            [
+              "None"
+            ]
+          ],
+          "classes": {
+            "plain": {
+              "base": "nebula-tooltip__trigger",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": ""
+              }
+            },
+            "bootstrap5": {
+              "base": "",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": ""
+              }
+            },
+            "tailwind4": {
+              "base": "",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": ""
+              }
+            },
+            "bulma1": {
+              "base": "",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "" }
+            }
+          }
+        },
+        {
+          "name": "Content",
+          "value": 2,
+          "variants": [
+            "None"
+          ],
+          "sizes": [
+            "Default"
+          ],
+          "states": [
+            [
+              "None"
+            ]
+          ],
+          "classes": {
+            "plain": {
+              "base": "nebula-tooltip__content",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": ""
+              }
+            },
+            "bootstrap5": {
+              "base": "nebula-tooltip__content",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": ""
+              }
+            },
+            "tailwind4": {
+              "base": "rounded-md bg-gray-950 px-2 py-1 text-xs text-white shadow-lg",
+              "variants": {
+                "None": ""
+              },
+              "sizes": {
+                "Default": ""
+              },
+              "states": {
+                "None": ""
+              }
+            },
+            "bulma1": {
+              "base": "nebula-tooltip__content",
+              "variants": { "None": "" },
+              "sizes": { "Default": "" },
+              "states": { "None": "" }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "css": {
+    "shared": [
+      "[hidden] { display: none !important; }",
+      "[data-nebula-component=\"button\"] { border-radius: var(--nebula-radius, .375rem); }",
+      "[data-nebula-component=\"disclosure\"][data-nebula-part=\"root\"] { border-radius: var(--nebula-radius, .5rem); }",
+      "[data-nebula-component=\"text-input\"][data-nebula-part=\"input\"] { border-radius: var(--nebula-input-radius, var(--nebula-radius, .375rem)); }",
+      "[data-nebula-component=\"modal\"][data-nebula-part=\"dialog\"] { border-radius: var(--nebula-modal-radius, var(--nebula-radius, .5rem)); }",
+      "[data-nebula-component=\"button\"]:focus-visible, [data-nebula-part=\"trigger\"]:focus-visible, [data-nebula-component=\"text-input\"][data-nebula-part=\"input\"]:focus-visible, [data-nebula-component=\"modal\"][data-nebula-part=\"dialog\"]:focus-visible, [data-nebula-component=\"tabs\"][data-nebula-part=\"tab\"]:focus-visible, [data-nebula-component=\"tooltip\"][data-nebula-part=\"root\"]:focus-visible { outline: 2px solid var(--nebula-focus-ring-color, #2563eb); outline-offset: 2px; }",
+      "[data-nebula-component=\"navigation-link\"]:focus-visible { outline: 2px solid var(--nebula-focus-ring-color, #2563eb); outline-offset: 2px; }",
+      "[data-nebula-component=\"modal\"][data-nebula-part=\"root\"] { position: fixed; inset: 0; z-index: var(--nebula-modal-z-index, 1050); display: flex; align-items: center; justify-content: center; padding: 1rem; }",
+      "[data-nebula-component=\"modal\"][data-nebula-part=\"backdrop\"] { position: absolute; inset: 0; z-index: 0; }",
+      "[data-nebula-component=\"modal\"][data-nebula-part=\"dialog\"] { position: relative; z-index: 1; width: 100%; max-width: var(--nebula-modal-width, 32rem); max-height: calc(100vh - 2rem); overflow-y: auto; }",
+      "[data-nebula-component=\"alert\"] { border-radius: var(--nebula-alert-radius, var(--nebula-radius, .375rem)); }",
+      "[data-nebula-component=\"card\"][data-nebula-part=\"root\"] { border-radius: var(--nebula-card-radius, var(--nebula-radius, .5rem)); }",
+      "@keyframes nebula-spin { to { transform: rotate(360deg); } }",
+      "@keyframes nebula-progress-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }",
+      "@media (prefers-reduced-motion: reduce) { [data-nebula-component=\"spinner\"], [data-nebula-component=\"progress\"] [data-nebula-part=\"indicator\"] { animation: none !important; transition: none !important; } }",
+      "[data-nebula-component=\"text-area\"][data-nebula-part=\"input\"], [data-nebula-component=\"select\"][data-nebula-part=\"input\"] { border-radius: var(--nebula-input-radius, var(--nebula-radius, .375rem)); }",
+      "[data-nebula-component=\"checkbox\"][data-nebula-part=\"input\"]:focus-visible, [data-nebula-component=\"radio\"][data-nebula-part=\"input\"]:focus-visible, [data-nebula-component=\"switch\"][data-nebula-part=\"input\"]:focus-visible, [data-nebula-component=\"text-area\"][data-nebula-part=\"input\"]:focus-visible, [data-nebula-component=\"select\"][data-nebula-part=\"input\"]:focus-visible { outline: 2px solid var(--nebula-focus-ring-color, #2563eb); outline-offset: 2px; }",
+      "[data-nebula-component=\"tooltip\"][data-nebula-part=\"root\"] { position: relative; display: inline-flex; }",
+      "[data-nebula-component=\"tooltip\"][data-nebula-part=\"content\"] { bottom: calc(100% + .5rem); left: 50%; max-width: 16rem; opacity: 0; pointer-events: none; position: absolute; transform: translateX(-50%); transition: opacity .15s ease, visibility .15s ease; visibility: hidden; width: max-content; z-index: var(--nebula-tooltip-z-index, 1070); }",
+      "[data-nebula-component=\"tooltip\"][data-nebula-part=\"root\"]:hover [data-nebula-part=\"content\"], [data-nebula-component=\"tooltip\"][data-nebula-part=\"root\"]:focus-within [data-nebula-part=\"content\"] { opacity: 1; visibility: visible; }",
+      "@media (prefers-reduced-motion: reduce) { [data-nebula-component=\"tooltip\"] [data-nebula-part=\"content\"], [data-nebula-component=\"switch\"] [data-nebula-part=\"input\"], [data-nebula-component=\"switch\"] [data-nebula-part=\"input\"]::before, [data-nebula-component=\"switch\"] [data-nebula-part=\"input\"]::after { transition: none !important; } }"
+    ],
+    "plain": [
+      ".nebula-button { --nebula-button-bg: #ffffff; --nebula-button-color: #1f2937; --nebula-button-border: #d1d5db; align-items: center; background: var(--nebula-button-bg); border: 1px solid var(--nebula-button-border); color: var(--nebula-button-color); cursor: pointer; display: inline-flex; font: inherit; font-size: .875rem; font-weight: 500; gap: .5rem; justify-content: center; min-height: 2.5rem; padding: .5rem 1rem; }",
+      ".nebula-button:hover { filter: brightness(.96); }",
+      ".nebula-button:disabled, .nebula-button.is-disabled { cursor: not-allowed; opacity: .55; }",
+      ".nebula-button.is-busy { cursor: wait; }",
+      ".nebula-button--primary { --nebula-button-bg: #2563eb; --nebula-button-border: #2563eb; --nebula-button-color: #ffffff; }",
+      ".nebula-button--secondary { --nebula-button-bg: #4b5563; --nebula-button-border: #4b5563; --nebula-button-color: #ffffff; }",
+      ".nebula-button--success { --nebula-button-bg: #16a34a; --nebula-button-border: #16a34a; --nebula-button-color: #ffffff; }",
+      ".nebula-button--danger { --nebula-button-bg: #dc2626; --nebula-button-border: #dc2626; --nebula-button-color: #ffffff; }",
+      ".nebula-button--warning { --nebula-button-bg: #fbbf24; --nebula-button-border: #fbbf24; --nebula-button-color: #111827; }",
+      ".nebula-button--info { --nebula-button-bg: #0891b2; --nebula-button-border: #0891b2; --nebula-button-color: #ffffff; }",
+      ".nebula-button--small { font-size: .75rem; min-height: 2rem; padding: .375rem .75rem; }",
+      ".nebula-button--large { font-size: 1.125rem; min-height: 3rem; padding: .75rem 1.5rem; }",
+      ".nebula-navigation-link { text-decoration: none; }",
+      ".nebula-badge { align-items: center; background: #f3f4f6; border-radius: 9999px; color: #1f2937; display: inline-flex; font-size: .75rem; font-weight: 500; justify-content: center; padding: .125rem .625rem; }",
+      ".nebula-badge--primary { background: #dbeafe; color: #1e40af; }",
+      ".nebula-badge--secondary { background: #4b5563; color: #ffffff; }",
+      ".nebula-badge--success { background: #dcfce7; color: #166534; }",
+      ".nebula-badge--danger { background: #fee2e2; color: #991b1b; }",
+      ".nebula-badge--warning { background: #fef3c7; color: #92400e; }",
+      ".nebula-badge--info { background: #cffafe; color: #155e75; }",
+      ".nebula-badge--small { font-size: .625rem; padding: .125rem .5rem; }",
+      ".nebula-badge--large { font-size: .875rem; padding: .25rem .75rem; }",
+      ".nebula-disclosure { --nebula-disclosure-bg: #ffffff; --nebula-disclosure-color: #1f2937; --nebula-disclosure-border: #e5e7eb; background: var(--nebula-disclosure-bg); border: 1px solid var(--nebula-disclosure-border); color: var(--nebula-disclosure-color); overflow: clip; }",
+      ".nebula-disclosure__trigger { align-items: center; background: transparent; border: 0; color: inherit; cursor: pointer; display: flex; font: inherit; font-weight: 500; justify-content: space-between; padding: .75rem 1rem; text-align: left; width: 100%; }",
+      ".nebula-disclosure__content { border-top: 1px solid var(--nebula-disclosure-border); padding: .75rem 1rem; }",
+      ".nebula-text-input { display: grid; gap: .375rem; }",
+      ".nebula-text-input__label { color: #1f2937; font-size: .875rem; font-weight: 500; }",
+      ".nebula-text-input__input { --nebula-input-bg: #ffffff; --nebula-input-color: #1f2937; --nebula-input-border: #d1d5db; background: var(--nebula-input-bg); border: 1px solid var(--nebula-input-border); color: var(--nebula-input-color); font: inherit; padding: .5rem .75rem; width: 100%; }",
+      ".nebula-text-input__input.is-invalid { border-color: var(--nebula-input-invalid-border, #dc2626); }",
+      ".nebula-text-input__input:disabled { background: #f3f4f6; cursor: not-allowed; opacity: .7; }",
+      ".nebula-modal__backdrop { background: var(--nebula-modal-backdrop, rgb(17 24 39 / .6)); }",
+      ".nebula-modal__dialog { background: var(--nebula-modal-bg, #ffffff); color: var(--nebula-modal-color, #1f2937); padding: 1.5rem; box-shadow: 0 20px 25px -5px rgb(0 0 0 / .1), 0 8px 10px -6px rgb(0 0 0 / .1); }",
+      ".nebula-alert { --nebula-alert-bg: #f9fafb; --nebula-alert-color: #1f2937; --nebula-alert-border: #e5e7eb; background: var(--nebula-alert-bg); border: 1px solid var(--nebula-alert-border); color: var(--nebula-alert-color); padding: .75rem 1rem; }",
+      ".nebula-alert--primary { --nebula-alert-bg: #eff6ff; --nebula-alert-color: #1e40af; --nebula-alert-border: #bfdbfe; }",
+      ".nebula-alert--secondary { --nebula-alert-bg: #f3f4f6; --nebula-alert-color: #1f2937; --nebula-alert-border: #d1d5db; }",
+      ".nebula-alert--success { --nebula-alert-bg: #f0fdf4; --nebula-alert-color: #166534; --nebula-alert-border: #bbf7d0; }",
+      ".nebula-alert--danger { --nebula-alert-bg: #fef2f2; --nebula-alert-color: #991b1b; --nebula-alert-border: #fecaca; }",
+      ".nebula-alert--warning { --nebula-alert-bg: #fffbeb; --nebula-alert-color: #92400e; --nebula-alert-border: #fde68a; }",
+      ".nebula-alert--info { --nebula-alert-bg: #ecfeff; --nebula-alert-color: #155e75; --nebula-alert-border: #a5f3fc; }",
+      ".nebula-card { background: #ffffff; border: 1px solid #e5e7eb; box-shadow: 0 1px 2px rgb(0 0 0 / .05); color: #111827; overflow: hidden; }",
+      ".nebula-card__header { background: #f9fafb; border-bottom: 1px solid #e5e7eb; font-weight: 500; padding: .75rem 1rem; }",
+      ".nebula-card__content { padding: 1rem; }",
+      ".nebula-card__footer { background: #f9fafb; border-top: 1px solid #e5e7eb; padding: .75rem 1rem; }",
+      ".nebula-spinner { --nebula-spinner-color: #4b5563; animation: nebula-spin .75s linear infinite; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; box-sizing: border-box; color: var(--nebula-spinner-color); display: inline-block; height: 2rem; vertical-align: middle; width: 2rem; }",
+      ".nebula-spinner--primary { --nebula-spinner-color: #2563eb; }",
+      ".nebula-spinner--secondary { --nebula-spinner-color: #4b5563; }",
+      ".nebula-spinner--success { --nebula-spinner-color: #16a34a; }",
+      ".nebula-spinner--danger { --nebula-spinner-color: #dc2626; }",
+      ".nebula-spinner--warning { --nebula-spinner-color: #f59e0b; }",
+      ".nebula-spinner--info { --nebula-spinner-color: #0891b2; }",
+      ".nebula-spinner--small { height: 1rem; width: 1rem; }",
+      ".nebula-spinner--large { border-width: 4px; height: 3rem; width: 3rem; }",
+      ".nebula-progress { background: #e5e7eb; border-radius: 9999px; box-sizing: border-box; height: .625rem; overflow: hidden; width: 100%; }",
+      ".nebula-progress--small { height: .375rem; }",
+      ".nebula-progress--large { height: 1rem; }",
+      ".nebula-progress__indicator { --nebula-progress-color: #2563eb; background: var(--nebula-progress-color); border-radius: 9999px; height: 100%; transition: width .3s ease; }",
+      ".nebula-progress__indicator--primary { --nebula-progress-color: #2563eb; }",
+      ".nebula-progress__indicator--secondary { --nebula-progress-color: #4b5563; }",
+      ".nebula-progress__indicator--success { --nebula-progress-color: #16a34a; }",
+      ".nebula-progress__indicator--danger { --nebula-progress-color: #dc2626; }",
+      ".nebula-progress__indicator--warning { --nebula-progress-color: #fbbf24; }",
+      ".nebula-progress__indicator--info { --nebula-progress-color: #0891b2; }",
+      ".nebula-progress__indicator.is-busy { animation: nebula-progress-pulse 1.5s ease-in-out infinite; width: 100%; }",
+      ".nebula-checkbox, .nebula-radio, .nebula-switch { align-items: flex-start; color: #1f2937; display: flex; font-size: .875rem; gap: .5rem; }",
+      ".nebula-checkbox__label, .nebula-radio__label, .nebula-switch__label { cursor: pointer; }",
+      ".nebula-checkbox__input, .nebula-radio__input { accent-color: #2563eb; height: 1rem; margin: .125rem 0 0; width: 1rem; }",
+      ".nebula-checkbox__input:disabled, .nebula-radio__input:disabled, .nebula-switch__input:disabled { cursor: not-allowed; opacity: .55; }",
+      ".nebula-checkbox__input.is-invalid, .nebula-radio__input.is-invalid, .nebula-switch__input.is-invalid { outline: 1px solid #dc2626; outline-offset: 2px; }",
+      ".nebula-switch__input { appearance: none; background: #d1d5db; border: 0; border-radius: 9999px; cursor: pointer; flex-shrink: 0; height: 1.5rem; margin: 0; position: relative; transition: background-color .15s ease; width: 2.75rem; }",
+      ".nebula-switch__input::before { background: #ffffff; border-radius: 50%; content: \"\"; height: 1.25rem; left: .125rem; position: absolute; top: .125rem; transition: transform .15s ease; width: 1.25rem; }",
+      ".nebula-switch__input:checked { background: #2563eb; }",
+      ".nebula-switch__input:checked::before { transform: translateX(1.25rem); }",
+      ".nebula-select { display: grid; gap: .375rem; }",
+      ".nebula-select__label, .nebula-text-area__label { color: #1f2937; font-size: .875rem; font-weight: 500; }",
+      ".nebula-select__input, .nebula-text-area__input { background: #ffffff; border: 1px solid #d1d5db; color: #1f2937; font: inherit; padding: .5rem .75rem; width: 100%; }",
+      ".nebula-select__input.is-invalid, .nebula-text-area__input.is-invalid { border-color: #dc2626; }",
+      ".nebula-select__input:disabled, .nebula-text-area__input:disabled { background: #f3f4f6; cursor: not-allowed; opacity: .7; }",
+      ".nebula-text-area { display: grid; gap: .375rem; }",
+      ".nebula-text-area__input { min-height: 5rem; resize: vertical; }",
+      ".nebula-tabs__list { border-bottom: 1px solid #e5e7eb; display: flex; flex-wrap: wrap; gap: .25rem; }",
+      ".nebula-tabs__tab { background: transparent; border: 0; border-bottom: 2px solid transparent; color: #4b5563; cursor: pointer; font: inherit; font-weight: 500; padding: .5rem 1rem; }",
+      ".nebula-tabs__tab.is-selected { border-bottom-color: #2563eb; color: #2563eb; }",
+      ".nebula-tabs__tab.is-disabled { cursor: not-allowed; opacity: .5; }",
+      ".nebula-tabs__panel { border: 1px solid #e5e7eb; border-top: 0; padding: 1rem; }",
+      ".nebula-tooltip__content { background: #111827; border-radius: .375rem; box-shadow: 0 4px 6px rgb(0 0 0 / .15); color: #ffffff; font-size: .75rem; padding: .25rem .5rem; }"
+    ],
+    "bootstrap5": [
+      "[data-nebula-component=\"disclosure\"] > [data-nebula-part=\"trigger\"] { border-radius: 0; display: flex; justify-content: space-between; width: 100%; }",
+      "[data-nebula-component=\"modal\"][data-nebula-part=\"root\"] { --bs-modal-zindex: var(--nebula-modal-z-index, 1050); }",
+      "[data-nebula-component=\"modal\"][data-nebula-part=\"backdrop\"] { --bs-backdrop-zindex: 0; }",
+      "[data-nebula-component=\"modal\"][data-nebula-part=\"dialog\"] { background: var(--nebula-modal-bg, var(--bs-modal-bg)); color: var(--nebula-modal-color, var(--bs-modal-color)); }",
+      ".nebula-spinner--large { border-width: .3em; height: 3rem; width: 3rem; }",
+      ".nebula-progress--small { height: .375rem; }",
+      ".nebula-progress--large { height: 1rem; }",
+      ".nebula-tooltip__content { background: #111827; border-radius: .375rem; box-shadow: 0 4px 6px rgb(0 0 0 / .15); color: #ffffff; font-size: .75rem; padding: .25rem .5rem; }"
+    ],
+    "tailwind4": [
+      "[data-nebula-component=\"modal\"][data-nebula-part=\"backdrop\"] { background: var(--nebula-modal-backdrop, rgb(3 7 18 / .6)); }",
+      "[data-nebula-component=\"modal\"][data-nebula-part=\"dialog\"] { background: var(--nebula-modal-bg, #ffffff); color: var(--nebula-modal-color, #111827); }"
+    ],
+    "bulma1": [
+      ".nebula-badge--small { font-size: .65rem; }",
+      "[data-nebula-component=\"disclosure\"] > [data-nebula-part=\"trigger\"] { background: transparent; border: 0; box-shadow: none; color: inherit; cursor: pointer; display: flex; font: inherit; justify-content: space-between; padding: .75rem 1.25rem; text-align: left; width: 100%; }",
+      "[data-nebula-component=\"disclosure\"] > [data-nebula-part=\"trigger\"]:hover { background: var(--bulma-scheme-main-bis); }",
+      "[data-nebula-component=\"spinner\"] { border-color: currentColor; border-right-color: transparent; }",
+      ".nebula-spinner--small { height: 1rem; width: 1rem; }",
+      ".nebula-spinner--large { border-width: 4px; height: 3rem; width: 3rem; }",
+      ".nebula-progress { background: var(--bulma-border); border-radius: var(--bulma-radius-rounded); box-sizing: border-box; height: .75rem; overflow: hidden; width: 100%; }",
+      ".nebula-progress--small { height: .375rem; }",
+      ".nebula-progress--large { height: 1rem; }",
+      ".nebula-progress__indicator { border-radius: var(--bulma-radius-rounded); height: 100%; transition: width .3s ease; }",
+      ".nebula-progress__indicator.is-busy { animation: nebula-progress-pulse 1.5s ease-in-out infinite; width: 100%; }",
+      "[data-nebula-component=\"checkbox\"][data-nebula-part=\"root\"], [data-nebula-component=\"radio\"][data-nebula-part=\"root\"], [data-nebula-component=\"switch\"][data-nebula-part=\"root\"] { align-items: center; display: flex; gap: .5rem; }",
+      "[data-nebula-component=\"checkbox\"][data-nebula-part=\"label\"], [data-nebula-component=\"radio\"][data-nebula-part=\"label\"], [data-nebula-component=\"switch\"][data-nebula-part=\"label\"] { cursor: pointer; margin: 0; }",
+      ".nebula-checkbox__input, .nebula-radio__input { accent-color: var(--bulma-primary); flex-shrink: 0; height: 1rem; margin: 0; width: 1rem; }",
+      ".nebula-checkbox__input:disabled, .nebula-radio__input:disabled, .nebula-switch__input:disabled { cursor: not-allowed; opacity: .55; }",
+      ".nebula-checkbox__input.is-danger, .nebula-radio__input.is-danger, .nebula-switch__input.is-danger { outline: 1px solid var(--bulma-danger); outline-offset: 2px; }",
+      ".nebula-switch__input { appearance: none; background: var(--bulma-border); border: 0; border-radius: var(--bulma-radius-rounded); cursor: pointer; flex-shrink: 0; height: 1.5rem; margin: 0; position: relative; transition: background-color .15s ease; width: 2.75rem; }",
+      ".nebula-switch__input::before { background: var(--bulma-scheme-main); border-radius: 50%; content: \"\"; height: 1.25rem; left: .125rem; position: absolute; top: .125rem; transition: transform .15s ease; width: 1.25rem; }",
+      ".nebula-switch__input:checked { background: var(--bulma-primary); }",
+      ".nebula-switch__input:checked::before { transform: translateX(1.25rem); }",
+      ".nebula-select__input { appearance: auto; background: var(--bulma-scheme-main); border: 1px solid var(--bulma-border); border-radius: var(--nebula-input-radius, var(--nebula-radius, var(--bulma-radius))); color: var(--bulma-text); display: block; font: inherit; max-width: 100%; padding: calc(.5em - 1px) calc(.75em - 1px); width: 100%; }",
+      ".nebula-select__input.is-danger { border-color: var(--bulma-danger); }",
+      ".nebula-select__input:disabled { background: var(--bulma-scheme-main-ter); cursor: not-allowed; opacity: .7; }",
+      ".nebula-tabs { width: 100%; }",
+      ".nebula-tabs__list { border-bottom: 1px solid var(--bulma-border); display: flex; flex-wrap: wrap; }",
+      ".nebula-tabs__tab { background: transparent; border: 0; border-bottom: 2px solid transparent; color: var(--bulma-text); cursor: pointer; font: inherit; padding: .5em 1em; }",
+      ".nebula-tabs__tab.is-active { border-bottom-color: var(--bulma-primary); color: var(--bulma-primary-on-scheme); }",
+      ".nebula-tabs__tab.is-disabled { cursor: not-allowed; opacity: .5; }",
+      ".nebula-tabs__panel { background: var(--bulma-scheme-main); border: 1px solid var(--bulma-border); border-top: 0; padding: 1.25rem; }",
+      ".nebula-tooltip__content { background: var(--bulma-scheme-invert); border-radius: var(--bulma-radius); box-shadow: var(--bulma-shadow); color: var(--bulma-scheme-main); font-size: .75rem; padding: .25rem .5rem; }"
+    ]
+  }
+}

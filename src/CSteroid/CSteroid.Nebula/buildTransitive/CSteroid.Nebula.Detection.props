@@ -1,0 +1,30 @@
+<Project>
+  <ItemGroup>
+    <CompilerVisibleProperty Include="NebulaCssFramework" />
+    <CompilerVisibleProperty Include="NebulaCssFrameworkVersion" />
+    <CompilerVisibleProperty Include="NebulaCssStylesheet" />
+    <CompilerVisibleProperty Include="OutputType" />
+    <CompilerVisibleProperty Include="UsingMicrosoftNETSdkWeb" />
+    <CompilerVisibleProperty Include="UsingMicrosoftNETSdkBlazorWebAssembly" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <_NebulaCssStylesheetHasParentSegment>$(NebulaCssStylesheet.Contains('..'))</_NebulaCssStylesheetHasParentSegment>
+    <_NebulaCssStylesheetIsRooted>$([System.IO.Path]::IsPathRooted('$(NebulaCssStylesheet)'))</_NebulaCssStylesheetIsRooted>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AdditionalFiles Include="Components/App.razor" Condition="Exists('Components/App.razor')" />
+    <AdditionalFiles Include="App.razor" Condition="Exists('App.razor')" />
+    <AdditionalFiles Include="wwwroot/index.html" Condition="Exists('wwwroot/index.html')" />
+    <AdditionalFiles Include="Pages/_Host.cshtml" Condition="Exists('Pages/_Host.cshtml')" />
+    <AdditionalFiles Include="package.json" Condition="Exists('package.json')" />
+    <AdditionalFiles Include="libman.json" Condition="Exists('libman.json')" />
+    <AdditionalFiles Include="tailwind.config.*" />
+    <AdditionalFiles Include="postcss.config.*" />
+    <AdditionalFiles Include="vite.config.*" />
+    <AdditionalFiles Include="webpack.config.*" />
+    <AdditionalFiles Include="$(NebulaCssStylesheet)"
+                     Condition="'$(NebulaCssStylesheet)' != '' And Exists('$(NebulaCssStylesheet)') And '$(_NebulaCssStylesheetHasParentSegment)' != 'True' And '$(_NebulaCssStylesheetIsRooted)' != 'True'" />
+  </ItemGroup>
+</Project>

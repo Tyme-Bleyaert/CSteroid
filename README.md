@@ -9,6 +9,75 @@ CSteroid is a .NET component library that generates models, validation, and mapp
 
 Add the `CSteroid.Generator` package to the target project, reference `CSteroid.Core`, and decorate an interface with `CanonicalModelAttribute`. The generator emits `partial` classes that you can extend in your own files. Mapping and validation live in separate packages (`CSteroid.Generator.Mapping`, `CSteroid.Generator.Validation`), as does each ORM target (`CSteroid.Generator.EFCore`, `.Dapper`, `.CosmosDB`, `.MongoDB`, `.PostgreSQL`) — reference only what you use.
 
+## Nebula for Blazor
+
+Nebula provides Blazor components with generated style profiles for Bootstrap 5, Tailwind 4, and Bulma 1. Plain CSS remains available for application-owned styling. The runtime library targets .NET 8 and .NET 10.
+
+Install the package in each executable host.
+
+```bash
+dotnet add package CSteroid.Nebula
+```
+
+Add `@using CSteroid.Nebula` to `_Imports.razor`, then register the generated profile in `Program.cs`.
+
+```csharp
+using CSteroid.Nebula;
+
+builder.Services.AddNebula();
+```
+
+Host assets and package metadata select Bootstrap, Tailwind, Bulma, or Plain at build time. The application keeps its own Bootstrap, Tailwind, or Bulma stylesheet. Nebula adds only its supplementary component CSS. The fluent `AddNebula(options => ...)` overload remains available for compatibility and validates its declared family against the generated profile.
+
+Explicit MSBuild configuration is recommended for bundled assets and required for Auto Server and `.Client` projects in v1.
+
+```xml
+<PropertyGroup>
+  <NebulaCssFramework>Tailwind</NebulaCssFramework>
+  <NebulaCssFrameworkVersion>4</NebulaCssFrameworkVersion>
+  <NebulaCssStylesheet>wwwroot/css/framework.css</NebulaCssStylesheet>
+</PropertyGroup>
+```
+
+For a Blazor Web App, place the components in `Components/App.razor` in this order.
+
+```razor
+<head>
+    <link rel="stylesheet" href="css/framework.css" />
+    <NebulaStyles />
+    <link rel="stylesheet" href="css/app.css" />
+</head>
+```
+
+Add these assets to the application's existing head, retaining its configured `HeadOutlet`. Omit the framework link for Plain. A Tailwind entry file can contain `@import "tailwindcss";`.
+
+For standalone WebAssembly, register the head outlet in `Program.cs`.
+
+```csharp
+using Microsoft.AspNetCore.Components.Web;
+
+builder.RootComponents.Add<App>("#app");
+builder.RootComponents.Add<HeadOutlet>("head::after");
+```
+
+Then place the same ordered assets in `App.razor`.
+
+```razor
+@using Microsoft.AspNetCore.Components.Web
+
+<HeadContent>
+    <link rel="stylesheet" href="css/framework.css" />
+    <NebulaStyles />
+    <link rel="stylesheet" href="css/app.css" />
+</HeadContent>
+```
+
+In an Auto solution, call `AddNebula()` in both the Server and `.Client` programs and set identical explicit Nebula properties in both compilations. Run a clean build after changing framework links, evidence files, or Nebula properties. Hot Reload does not select a new generated profile.
+
+See the [usage and support guide](https://github.com/Tyme-Bleyaert/CSteroid/blob/main/docs/nebula-usage.md), [detection troubleshooting](https://github.com/Tyme-Bleyaert/CSteroid/blob/main/docs/nebula-detection.md), [reliability diagnostics](https://github.com/Tyme-Bleyaert/CSteroid/blob/main/docs/nebula-reliability.md), and [accessibility review guide](https://github.com/Tyme-Bleyaert/CSteroid/blob/main/docs/nebula-accessibility.md).
+
+The [Nebula gallery](examples/Nebula/Nebula.Gallery/README.md) is a hostable documentation site with live examples and parameter tables for all 17 components. Its selector switches between Plain, Bootstrap 5, Tailwind 4, and Bulma 1. The README includes local run, Release publish, and hosting instructions.
+
 ## Features
 
 - **Interface-first models** – one interface produces multiple `partial` classes (class, record, or struct).

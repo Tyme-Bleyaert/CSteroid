@@ -1,0 +1,12 @@
+<div class="example-stack">
+    <fieldset class="example-fieldset">
+        <legend>Choose a plan</legend>
+        <NebulaRadio @bind-Value="_plan" Name="gallery-plan" Option="basic" Label="Basic" />
+        <NebulaRadio @bind-Value="_plan" Name="gallery-plan" Option="pro" Label="Professional" />
+    </fieldset>
+    <output id="radio-value" class="example-output">Selected plan: @_plan</output>
+</div>
+
+@code {
+    private string? _plan = "basic";
+}

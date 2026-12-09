@@ -1,0 +1,11 @@
+{
+  "name": "csteroid-nebula-browser-benchmarks",
+  "private": true,
+  "scripts": {
+    "benchmark:gate": "node browser/gate.mjs",
+    "verify:publish": "node browser/publish-smoke.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1"
+  }
+}

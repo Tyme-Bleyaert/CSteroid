@@ -1,0 +1,34 @@
+@namespace CSteroid.Nebula
+@inherits NebulaStyledComponent
+
+<div @attributes="AdditionalAttributes"
+     class="@RootClasses"
+     style="@Style"
+     data-nebula-component="card"
+     data-nebula-part="root"
+     data-nebula-state="none">
+    @if (Header is not null)
+    {
+        <div class="@HeaderClasses"
+             data-nebula-component="card"
+             data-nebula-part="header"
+             data-nebula-state="none">
+            @Header
+        </div>
+    }
+    <div class="@ContentClasses"
+         data-nebula-component="card"
+         data-nebula-part="content"
+         data-nebula-state="none">
+        @ChildContent
+    </div>
+    @if (Footer is not null)
+    {
+        <div class="@FooterClasses"
+             data-nebula-component="card"
+             data-nebula-part="footer"
+             data-nebula-state="none">
+            @Footer
+        </div>
+    }
+</div>

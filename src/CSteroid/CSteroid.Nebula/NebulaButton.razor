@@ -1,0 +1,22 @@
+@namespace CSteroid.Nebula
+@inherits NebulaStyledComponent
+
+<button @attributes="AdditionalAttributes"
+        type="button"
+        class="@RootClasses"
+        style="@Style"
+        disabled="@(Disabled || Busy)"
+        aria-busy="@(Busy ? "true" : "false")"
+        data-nebula-component="button"
+        data-nebula-part="root"
+        data-nebula-state="@NebulaStateText.Format(State)"
+        @onclick="ClickCallback">
+    @if (ChildContent is not null)
+    {
+        @ChildContent
+    }
+    else
+    {
+        @Text
+    }
+</button>

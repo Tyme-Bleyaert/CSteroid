@@ -1,0 +1,58 @@
+@namespace Nebula.RenderBenchmarks
+
+@if (Kind != StaticButtonRendererKind.Empty)
+{
+    for (var index = 0; index < Rows.Count; index++)
+    {
+        var row = Rows[index];
+        if (Kind == StaticButtonRendererKind.NebulaText)
+        {
+            <NebulaButton Variant="@row.Variant"
+                          Size="@row.Size"
+                          Class="benchmark-item"
+                          Text="@row.Text" />
+        }
+        else if (Kind == StaticButtonRendererKind.Inline)
+        {
+            <button type="button"
+                    class="@row.Classes"
+                    style="@((string?)null)"
+                    disabled="@((bool)false)"
+                    aria-busy="false"
+                    data-nebula-component="button"
+                    data-nebula-part="root"
+                    data-nebula-state="none">
+                @row.Text
+            </button>
+        }
+        else if (Kind == StaticButtonRendererKind.Static)
+        {
+            InlineButtonRenderer.RenderStatic(__builder, row.Markup);
+        }
+        else
+        {
+            InlineButtonRenderer.Render(
+                __builder,
+                row.Classes,
+                disabled: false,
+                row.Text,
+                onClick: default);
+        }
+    }
+}
+
+@code {
+    [Parameter]
+    public StaticButtonRendererKind Kind { get; set; }
+
+    [Parameter]
+    public IReadOnlyList<StaticButtonBenchmarkRow> Rows { get; set; } = Array.Empty<StaticButtonBenchmarkRow>();
+
+    public int StateVersion { get; private set; }
+
+    public void RenderAgain()
+    {
+        StateVersion++;
+        StateHasChanged();
+    }
+}

@@ -1,0 +1,8 @@
+<div class="example-stack">
+    <NebulaSwitch @bind-Value="_notifications" Label="Email notifications" />
+    <output id="switch-value" class="example-output">Notifications: @_notifications</output>
+</div>
+
+@code {
+    private bool _notifications = true;
+}

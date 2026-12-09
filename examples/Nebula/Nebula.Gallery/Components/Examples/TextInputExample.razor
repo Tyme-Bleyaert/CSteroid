@@ -1,0 +1,8 @@
+<div class="example-stack">
+    <NebulaTextInput @bind-Value="_name" Label="Customer name" Placeholder="Ada Lovelace" />
+    <output id="text-input-value" class="example-output">Name: @_name</output>
+</div>
+
+@code {
+    private string? _name = "Ada Lovelace";
+}

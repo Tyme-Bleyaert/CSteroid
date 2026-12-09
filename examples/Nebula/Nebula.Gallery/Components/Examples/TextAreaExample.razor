@@ -1,0 +1,8 @@
+<div class="example-stack">
+    <NebulaTextArea @bind-Value="_notes" Label="Customer notes" Placeholder="Add notes" Rows="4" />
+    <output id="text-area-value" class="example-output">@_notes</output>
+</div>
+
+@code {
+    private string? _notes = "Prefers email updates.";
+}

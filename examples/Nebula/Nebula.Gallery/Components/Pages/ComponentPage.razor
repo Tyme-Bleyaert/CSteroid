@@ -1,0 +1,98 @@
+@page "/components/{Slug}"
+@implements IDisposable
+@inject GalleryComponentCatalog Catalog
+@inject GalleryFrameworkState FrameworkState
+
+@if (_component is null)
+{
+    <PageTitle>Component not found · Nebula</PageTitle>
+    <section class="gallery-not-found">
+        <h1>Component not found</h1>
+        <p>The requested component is not in the gallery.</p>
+        <a href="/">Return to the component overview</a>
+    </section>
+}
+else
+{
+    <PageTitle>@_component.Name · Nebula</PageTitle>
+
+    <header class="gallery-component-header">
+        <div>
+            <span class="gallery-eyebrow">Component</span>
+            <h1>@_component.Name</h1>
+            <p>@_component.Description</p>
+        </div>
+        <span class="gallery-selected-framework">@FrameworkState.Selected.DisplayName</span>
+    </header>
+
+    <section class="gallery-example-section" aria-labelledby="example-heading">
+        <div class="gallery-section-heading">
+            <h2 id="example-heading">Live example</h2>
+            <span>Use the framework selector above to compare styling.</span>
+        </div>
+        <div class="gallery-preview" data-nebula-framework="@FrameworkState.Selected.Id" @key="PreviewKey">
+            <DynamicComponent Type="_component.ExampleType" />
+        </div>
+    </section>
+
+    <section class="gallery-parameters-section" aria-labelledby="parameters-heading">
+        <div class="gallery-section-heading">
+            <h2 id="parameters-heading">Parameters</h2>
+            <span>@_component.Parameters.Count total</span>
+        </div>
+        <div class="gallery-table-scroll">
+            <table class="gallery-parameter-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Name</th>
+                        <th scope="col">Type</th>
+                        <th scope="col">Default</th>
+                        <th scope="col">Required</th>
+                        <th scope="col">Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var parameter in _component.Parameters)
+                    {
+                        <tr>
+                            <td><code>@parameter.Name</code></td>
+                            <td><code>@parameter.Type</code></td>
+                            <td><code>@parameter.DefaultValue</code></td>
+                            <td>@(parameter.Required ? "Yes" : "No")</td>
+                            <td>@(parameter.CapturesUnmatchedValues ? "Unmatched attributes" : "")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+}
+
+@code {
+    private GalleryComponentDescriptor? _component;
+
+    [Parameter]
+    public string Slug { get; set; } = string.Empty;
+
+    private string PreviewKey => Slug + ":" + FrameworkState.Selected.Id;
+
+    protected override void OnInitialized()
+    {
+        FrameworkState.Changed += HandleFrameworkChanged;
+    }
+
+    protected override void OnParametersSet()
+    {
+        _component = Catalog.Find(Slug);
+    }
+
+    private void HandleFrameworkChanged()
+    {
+        _ = InvokeAsync(StateHasChanged);
+    }
+
+    public void Dispose()
+    {
+        FrameworkState.Changed -= HandleFrameworkChanged;
+    }
+}

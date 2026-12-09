@@ -1,0 +1,25 @@
+<div class="example-stack">
+    <NebulaButton Variant="NebulaVariant.Primary" OnClick="OpenModal">Edit customer</NebulaButton>
+    <NebulaModal @bind-Open="_open" AccessibleName="Edit customer">
+        <ChildContent Context="dialog">
+            <div class="example-modal-content">
+                <h3>Edit customer</h3>
+                <p>Update the customer details, then save or cancel.</p>
+                <div class="example-row">
+                    <NebulaButton Variant="NebulaVariant.Primary" OnClick="dialog.CloseAsync">Done</NebulaButton>
+                    <NebulaButton Variant="NebulaVariant.Secondary" OnClick="dialog.CloseAsync">Cancel</NebulaButton>
+                </div>
+            </div>
+        </ChildContent>
+    </NebulaModal>
+    <output id="modal-value" class="example-output">Open: @_open</output>
+</div>
+
+@code {
+    private bool _open;
+
+    private void OpenModal()
+    {
+        _open = true;
+    }
+}

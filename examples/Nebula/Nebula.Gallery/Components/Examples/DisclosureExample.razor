@@ -1,0 +1,16 @@
+<div class="example-stack">
+    <NebulaDisclosure @bind-Open="_open">
+        <TriggerContent>Shipping and returns</TriggerContent>
+        <ContentTemplate Context="panel">
+            <div class="example-disclosure-content">
+                <p>Free returns are available within 30 days.</p>
+                <NebulaButton Variant="NebulaVariant.Secondary" Size="NebulaSize.Small" OnClick="panel.CloseAsync">Close panel</NebulaButton>
+            </div>
+        </ContentTemplate>
+    </NebulaDisclosure>
+    <output id="disclosure-value" class="example-output">Open: @_open</output>
+</div>
+
+@code {
+    private bool _open = true;
+}

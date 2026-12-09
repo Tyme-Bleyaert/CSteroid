@@ -1,0 +1,3527 @@
+{
+  "rows": [
+    {
+      "component": 6,
+      "part": 0,
+      "variant": 4,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-alert nebula-alert--danger",
+        "bootstrap5": "alert alert-danger",
+        "tailwind4": "rounded-lg border px-4 py-3 text-sm border-red-200 bg-red-50 text-red-800",
+        "bulma1": "notification is-danger"
+      }
+    },
+    {
+      "component": 6,
+      "part": 0,
+      "variant": 6,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-alert nebula-alert--info",
+        "bootstrap5": "alert alert-info",
+        "tailwind4": "rounded-lg border px-4 py-3 text-sm border-cyan-200 bg-cyan-50 text-cyan-800",
+        "bulma1": "notification is-info"
+      }
+    },
+    {
+      "component": 6,
+      "part": 0,
+      "variant": 0,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-alert",
+        "bootstrap5": "alert alert-secondary",
+        "tailwind4": "rounded-lg border px-4 py-3 text-sm border-gray-200 bg-gray-50 text-gray-800",
+        "bulma1": "notification is-light"
+      }
+    },
+    {
+      "component": 6,
+      "part": 0,
+      "variant": 1,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-alert nebula-alert--primary",
+        "bootstrap5": "alert alert-primary",
+        "tailwind4": "rounded-lg border px-4 py-3 text-sm border-blue-200 bg-blue-50 text-blue-800",
+        "bulma1": "notification is-primary"
+      }
+    },
+    {
+      "component": 6,
+      "part": 0,
+      "variant": 2,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-alert nebula-alert--secondary",
+        "bootstrap5": "alert alert-secondary",
+        "tailwind4": "rounded-lg border px-4 py-3 text-sm border-gray-300 bg-gray-100 text-gray-800",
+        "bulma1": "notification is-dark"
+      }
+    },
+    {
+      "component": 6,
+      "part": 0,
+      "variant": 3,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-alert nebula-alert--success",
+        "bootstrap5": "alert alert-success",
+        "tailwind4": "rounded-lg border px-4 py-3 text-sm border-green-200 bg-green-50 text-green-800",
+        "bulma1": "notification is-success"
+      }
+    },
+    {
+      "component": 6,
+      "part": 0,
+      "variant": 5,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-alert nebula-alert--warning",
+        "bootstrap5": "alert alert-warning",
+        "tailwind4": "rounded-lg border px-4 py-3 text-sm border-amber-200 bg-amber-50 text-amber-900",
+        "bulma1": "notification is-warning"
+      }
+    },
+    {
+      "component": 5,
+      "part": 0,
+      "variant": 4,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-badge nebula-badge--danger",
+        "bootstrap5": "badge text-bg-danger",
+        "tailwind4": "inline-flex items-center justify-center rounded-full font-medium bg-red-100 text-red-800 px-2.5 py-0.5 text-xs",
+        "bulma1": "tag is-danger"
+      }
+    },
+    {
+      "component": 5,
+      "part": 0,
+      "variant": 4,
+      "size": 2,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-badge nebula-badge--danger nebula-badge--large",
+        "bootstrap5": "badge text-bg-danger p-3 fs-5",
+        "tailwind4": "inline-flex items-center justify-center rounded-full font-medium bg-red-100 text-red-800 px-3 py-1 text-sm",
+        "bulma1": "tag is-danger is-large"
+      }
+    },
+    {
+      "component": 5,
+      "part": 0,
+      "variant": 4,
+      "size": 1,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-badge nebula-badge--danger nebula-badge--small",
+        "bootstrap5": "badge text-bg-danger p-1",
+        "tailwind4": "inline-flex items-center justify-center rounded-full font-medium bg-red-100 text-red-800 px-2 py-0.5 text-[0.625rem]",
+        "bulma1": "tag is-danger nebula-badge--small"
+      }
+    },
+    {
+      "component": 5,
+      "part": 0,
+      "variant": 6,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-badge nebula-badge--info",
+        "bootstrap5": "badge text-bg-info",
+        "tailwind4": "inline-flex items-center justify-center rounded-full font-medium bg-cyan-100 text-cyan-800 px-2.5 py-0.5 text-xs",
+        "bulma1": "tag is-info"
+      }
+    },
+    {
+      "component": 5,
+      "part": 0,
+      "variant": 6,
+      "size": 2,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-badge nebula-badge--info nebula-badge--large",
+        "bootstrap5": "badge text-bg-info p-3 fs-5",
+        "tailwind4": "inline-flex items-center justify-center rounded-full font-medium bg-cyan-100 text-cyan-800 px-3 py-1 text-sm",
+        "bulma1": "tag is-info is-large"
+      }
+    },
+    {
+      "component": 5,
+      "part": 0,
+      "variant": 6,
+      "size": 1,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-badge nebula-badge--info nebula-badge--small",
+        "bootstrap5": "badge text-bg-info p-1",
+        "tailwind4": "inline-flex items-center justify-center rounded-full font-medium bg-cyan-100 text-cyan-800 px-2 py-0.5 text-[0.625rem]",
+        "bulma1": "tag is-info nebula-badge--small"
+      }
+    },
+    {
+      "component": 5,
+      "part": 0,
+      "variant": 0,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-badge",
+        "bootstrap5": "badge text-bg-light",
+        "tailwind4": "inline-flex items-center justify-center rounded-full font-medium bg-gray-100 text-gray-800 px-2.5 py-0.5 text-xs",
+        "bulma1": "tag is-light"
+      }
+    },
+    {
+      "component": 5,
+      "part": 0,
+      "variant": 0,
+      "size": 2,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-badge nebula-badge--large",
+        "bootstrap5": "badge text-bg-light p-3 fs-5",
+        "tailwind4": "inline-flex items-center justify-center rounded-full font-medium bg-gray-100 text-gray-800 px-3 py-1 text-sm",
+        "bulma1": "tag is-light is-large"
+      }
+    },
+    {
+      "component": 5,
+      "part": 0,
+      "variant": 0,
+      "size": 1,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-badge nebula-badge--small",
+        "bootstrap5": "badge text-bg-light p-1",
+        "tailwind4": "inline-flex items-center justify-center rounded-full font-medium bg-gray-100 text-gray-800 px-2 py-0.5 text-[0.625rem]",
+        "bulma1": "tag is-light nebula-badge--small"
+      }
+    },
+    {
+      "component": 5,
+      "part": 0,
+      "variant": 1,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-badge nebula-badge--primary",
+        "bootstrap5": "badge text-bg-primary",
+        "tailwind4": "inline-flex items-center justify-center rounded-full font-medium bg-blue-100 text-blue-800 px-2.5 py-0.5 text-xs",
+        "bulma1": "tag is-primary"
+      }
+    },
+    {
+      "component": 5,
+      "part": 0,
+      "variant": 1,
+      "size": 2,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-badge nebula-badge--primary nebula-badge--large",
+        "bootstrap5": "badge text-bg-primary p-3 fs-5",
+        "tailwind4": "inline-flex items-center justify-center rounded-full font-medium bg-blue-100 text-blue-800 px-3 py-1 text-sm",
+        "bulma1": "tag is-primary is-large"
+      }
+    },
+    {
+      "component": 5,
+      "part": 0,
+      "variant": 1,
+      "size": 1,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-badge nebula-badge--primary nebula-badge--small",
+        "bootstrap5": "badge text-bg-primary p-1",
+        "tailwind4": "inline-flex items-center justify-center rounded-full font-medium bg-blue-100 text-blue-800 px-2 py-0.5 text-[0.625rem]",
+        "bulma1": "tag is-primary nebula-badge--small"
+      }
+    },
+    {
+      "component": 5,
+      "part": 0,
+      "variant": 2,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-badge nebula-badge--secondary",
+        "bootstrap5": "badge text-bg-secondary",
+        "tailwind4": "inline-flex items-center justify-center rounded-full font-medium bg-gray-600 text-white px-2.5 py-0.5 text-xs",
+        "bulma1": "tag is-dark"
+      }
+    },
+    {
+      "component": 5,
+      "part": 0,
+      "variant": 2,
+      "size": 2,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-badge nebula-badge--secondary nebula-badge--large",
+        "bootstrap5": "badge text-bg-secondary p-3 fs-5",
+        "tailwind4": "inline-flex items-center justify-center rounded-full font-medium bg-gray-600 text-white px-3 py-1 text-sm",
+        "bulma1": "tag is-dark is-large"
+      }
+    },
+    {
+      "component": 5,
+      "part": 0,
+      "variant": 2,
+      "size": 1,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-badge nebula-badge--secondary nebula-badge--small",
+        "bootstrap5": "badge text-bg-secondary p-1",
+        "tailwind4": "inline-flex items-center justify-center rounded-full font-medium bg-gray-600 text-white px-2 py-0.5 text-[0.625rem]",
+        "bulma1": "tag is-dark nebula-badge--small"
+      }
+    },
+    {
+      "component": 5,
+      "part": 0,
+      "variant": 3,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-badge nebula-badge--success",
+        "bootstrap5": "badge text-bg-success",
+        "tailwind4": "inline-flex items-center justify-center rounded-full font-medium bg-green-100 text-green-800 px-2.5 py-0.5 text-xs",
+        "bulma1": "tag is-success"
+      }
+    },
+    {
+      "component": 5,
+      "part": 0,
+      "variant": 3,
+      "size": 2,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-badge nebula-badge--success nebula-badge--large",
+        "bootstrap5": "badge text-bg-success p-3 fs-5",
+        "tailwind4": "inline-flex items-center justify-center rounded-full font-medium bg-green-100 text-green-800 px-3 py-1 text-sm",
+        "bulma1": "tag is-success is-large"
+      }
+    },
+    {
+      "component": 5,
+      "part": 0,
+      "variant": 3,
+      "size": 1,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-badge nebula-badge--success nebula-badge--small",
+        "bootstrap5": "badge text-bg-success p-1",
+        "tailwind4": "inline-flex items-center justify-center rounded-full font-medium bg-green-100 text-green-800 px-2 py-0.5 text-[0.625rem]",
+        "bulma1": "tag is-success nebula-badge--small"
+      }
+    },
+    {
+      "component": 5,
+      "part": 0,
+      "variant": 5,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-badge nebula-badge--warning",
+        "bootstrap5": "badge text-bg-warning",
+        "tailwind4": "inline-flex items-center justify-center rounded-full font-medium bg-amber-100 text-amber-800 px-2.5 py-0.5 text-xs",
+        "bulma1": "tag is-warning"
+      }
+    },
+    {
+      "component": 5,
+      "part": 0,
+      "variant": 5,
+      "size": 2,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-badge nebula-badge--warning nebula-badge--large",
+        "bootstrap5": "badge text-bg-warning p-3 fs-5",
+        "tailwind4": "inline-flex items-center justify-center rounded-full font-medium bg-amber-100 text-amber-800 px-3 py-1 text-sm",
+        "bulma1": "tag is-warning is-large"
+      }
+    },
+    {
+      "component": 5,
+      "part": 0,
+      "variant": 5,
+      "size": 1,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-badge nebula-badge--warning nebula-badge--small",
+        "bootstrap5": "badge text-bg-warning p-1",
+        "tailwind4": "inline-flex items-center justify-center rounded-full font-medium bg-amber-100 text-amber-800 px-2 py-0.5 text-[0.625rem]",
+        "bulma1": "tag is-warning nebula-badge--small"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 4,
+      "size": 0,
+      "state": 2,
+      "classes": {
+        "plain": "nebula-button nebula-button--danger is-busy",
+        "bootstrap5": "btn btn-danger",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-red-600 text-white hover:bg-red-700 min-h-10 px-4 py-2 text-sm aria-busy:cursor-wait",
+        "bulma1": "button is-danger is-loading"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 4,
+      "size": 0,
+      "state": 1,
+      "classes": {
+        "plain": "nebula-button nebula-button--danger is-disabled",
+        "bootstrap5": "btn btn-danger",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-red-600 text-white hover:bg-red-700 min-h-10 px-4 py-2 text-sm",
+        "bulma1": "button is-danger"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 4,
+      "size": 0,
+      "state": 3,
+      "classes": {
+        "plain": "nebula-button nebula-button--danger is-disabled is-busy",
+        "bootstrap5": "btn btn-danger",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-red-600 text-white hover:bg-red-700 min-h-10 px-4 py-2 text-sm aria-busy:cursor-wait",
+        "bulma1": "button is-danger is-loading"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 4,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-button nebula-button--danger",
+        "bootstrap5": "btn btn-danger",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-red-600 text-white hover:bg-red-700 min-h-10 px-4 py-2 text-sm",
+        "bulma1": "button is-danger"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 4,
+      "size": 2,
+      "state": 2,
+      "classes": {
+        "plain": "nebula-button nebula-button--danger nebula-button--large is-busy",
+        "bootstrap5": "btn btn-danger btn-lg",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-red-600 text-white hover:bg-red-700 min-h-12 px-6 py-3 text-lg aria-busy:cursor-wait",
+        "bulma1": "button is-danger is-large is-loading"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 4,
+      "size": 2,
+      "state": 1,
+      "classes": {
+        "plain": "nebula-button nebula-button--danger nebula-button--large is-disabled",
+        "bootstrap5": "btn btn-danger btn-lg",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-red-600 text-white hover:bg-red-700 min-h-12 px-6 py-3 text-lg",
+        "bulma1": "button is-danger is-large"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 4,
+      "size": 2,
+      "state": 3,
+      "classes": {
+        "plain": "nebula-button nebula-button--danger nebula-button--large is-disabled is-busy",
+        "bootstrap5": "btn btn-danger btn-lg",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-red-600 text-white hover:bg-red-700 min-h-12 px-6 py-3 text-lg aria-busy:cursor-wait",
+        "bulma1": "button is-danger is-large is-loading"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 4,
+      "size": 2,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-button nebula-button--danger nebula-button--large",
+        "bootstrap5": "btn btn-danger btn-lg",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-red-600 text-white hover:bg-red-700 min-h-12 px-6 py-3 text-lg",
+        "bulma1": "button is-danger is-large"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 4,
+      "size": 1,
+      "state": 2,
+      "classes": {
+        "plain": "nebula-button nebula-button--danger nebula-button--small is-busy",
+        "bootstrap5": "btn btn-danger btn-sm",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-red-600 text-white hover:bg-red-700 min-h-8 px-3 py-1.5 text-xs aria-busy:cursor-wait",
+        "bulma1": "button is-danger is-small is-loading"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 4,
+      "size": 1,
+      "state": 1,
+      "classes": {
+        "plain": "nebula-button nebula-button--danger nebula-button--small is-disabled",
+        "bootstrap5": "btn btn-danger btn-sm",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-red-600 text-white hover:bg-red-700 min-h-8 px-3 py-1.5 text-xs",
+        "bulma1": "button is-danger is-small"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 4,
+      "size": 1,
+      "state": 3,
+      "classes": {
+        "plain": "nebula-button nebula-button--danger nebula-button--small is-disabled is-busy",
+        "bootstrap5": "btn btn-danger btn-sm",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-red-600 text-white hover:bg-red-700 min-h-8 px-3 py-1.5 text-xs aria-busy:cursor-wait",
+        "bulma1": "button is-danger is-small is-loading"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 4,
+      "size": 1,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-button nebula-button--danger nebula-button--small",
+        "bootstrap5": "btn btn-danger btn-sm",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-red-600 text-white hover:bg-red-700 min-h-8 px-3 py-1.5 text-xs",
+        "bulma1": "button is-danger is-small"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 6,
+      "size": 0,
+      "state": 2,
+      "classes": {
+        "plain": "nebula-button nebula-button--info is-busy",
+        "bootstrap5": "btn btn-info",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-cyan-600 text-white hover:bg-cyan-700 min-h-10 px-4 py-2 text-sm aria-busy:cursor-wait",
+        "bulma1": "button is-info is-loading"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 6,
+      "size": 0,
+      "state": 1,
+      "classes": {
+        "plain": "nebula-button nebula-button--info is-disabled",
+        "bootstrap5": "btn btn-info",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-cyan-600 text-white hover:bg-cyan-700 min-h-10 px-4 py-2 text-sm",
+        "bulma1": "button is-info"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 6,
+      "size": 0,
+      "state": 3,
+      "classes": {
+        "plain": "nebula-button nebula-button--info is-disabled is-busy",
+        "bootstrap5": "btn btn-info",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-cyan-600 text-white hover:bg-cyan-700 min-h-10 px-4 py-2 text-sm aria-busy:cursor-wait",
+        "bulma1": "button is-info is-loading"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 6,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-button nebula-button--info",
+        "bootstrap5": "btn btn-info",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-cyan-600 text-white hover:bg-cyan-700 min-h-10 px-4 py-2 text-sm",
+        "bulma1": "button is-info"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 6,
+      "size": 2,
+      "state": 2,
+      "classes": {
+        "plain": "nebula-button nebula-button--info nebula-button--large is-busy",
+        "bootstrap5": "btn btn-info btn-lg",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-cyan-600 text-white hover:bg-cyan-700 min-h-12 px-6 py-3 text-lg aria-busy:cursor-wait",
+        "bulma1": "button is-info is-large is-loading"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 6,
+      "size": 2,
+      "state": 1,
+      "classes": {
+        "plain": "nebula-button nebula-button--info nebula-button--large is-disabled",
+        "bootstrap5": "btn btn-info btn-lg",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-cyan-600 text-white hover:bg-cyan-700 min-h-12 px-6 py-3 text-lg",
+        "bulma1": "button is-info is-large"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 6,
+      "size": 2,
+      "state": 3,
+      "classes": {
+        "plain": "nebula-button nebula-button--info nebula-button--large is-disabled is-busy",
+        "bootstrap5": "btn btn-info btn-lg",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-cyan-600 text-white hover:bg-cyan-700 min-h-12 px-6 py-3 text-lg aria-busy:cursor-wait",
+        "bulma1": "button is-info is-large is-loading"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 6,
+      "size": 2,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-button nebula-button--info nebula-button--large",
+        "bootstrap5": "btn btn-info btn-lg",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-cyan-600 text-white hover:bg-cyan-700 min-h-12 px-6 py-3 text-lg",
+        "bulma1": "button is-info is-large"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 6,
+      "size": 1,
+      "state": 2,
+      "classes": {
+        "plain": "nebula-button nebula-button--info nebula-button--small is-busy",
+        "bootstrap5": "btn btn-info btn-sm",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-cyan-600 text-white hover:bg-cyan-700 min-h-8 px-3 py-1.5 text-xs aria-busy:cursor-wait",
+        "bulma1": "button is-info is-small is-loading"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 6,
+      "size": 1,
+      "state": 1,
+      "classes": {
+        "plain": "nebula-button nebula-button--info nebula-button--small is-disabled",
+        "bootstrap5": "btn btn-info btn-sm",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-cyan-600 text-white hover:bg-cyan-700 min-h-8 px-3 py-1.5 text-xs",
+        "bulma1": "button is-info is-small"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 6,
+      "size": 1,
+      "state": 3,
+      "classes": {
+        "plain": "nebula-button nebula-button--info nebula-button--small is-disabled is-busy",
+        "bootstrap5": "btn btn-info btn-sm",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-cyan-600 text-white hover:bg-cyan-700 min-h-8 px-3 py-1.5 text-xs aria-busy:cursor-wait",
+        "bulma1": "button is-info is-small is-loading"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 6,
+      "size": 1,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-button nebula-button--info nebula-button--small",
+        "bootstrap5": "btn btn-info btn-sm",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-cyan-600 text-white hover:bg-cyan-700 min-h-8 px-3 py-1.5 text-xs",
+        "bulma1": "button is-info is-small"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 0,
+      "size": 0,
+      "state": 2,
+      "classes": {
+        "plain": "nebula-button is-busy",
+        "bootstrap5": "btn",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-gray-300 bg-white text-gray-900 hover:bg-gray-100 min-h-10 px-4 py-2 text-sm aria-busy:cursor-wait",
+        "bulma1": "button is-loading"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 0,
+      "size": 0,
+      "state": 1,
+      "classes": {
+        "plain": "nebula-button is-disabled",
+        "bootstrap5": "btn",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-gray-300 bg-white text-gray-900 hover:bg-gray-100 min-h-10 px-4 py-2 text-sm",
+        "bulma1": "button"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 0,
+      "size": 0,
+      "state": 3,
+      "classes": {
+        "plain": "nebula-button is-disabled is-busy",
+        "bootstrap5": "btn",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-gray-300 bg-white text-gray-900 hover:bg-gray-100 min-h-10 px-4 py-2 text-sm aria-busy:cursor-wait",
+        "bulma1": "button is-loading"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 0,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-button",
+        "bootstrap5": "btn",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-gray-300 bg-white text-gray-900 hover:bg-gray-100 min-h-10 px-4 py-2 text-sm",
+        "bulma1": "button"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 0,
+      "size": 2,
+      "state": 2,
+      "classes": {
+        "plain": "nebula-button nebula-button--large is-busy",
+        "bootstrap5": "btn btn-lg",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-gray-300 bg-white text-gray-900 hover:bg-gray-100 min-h-12 px-6 py-3 text-lg aria-busy:cursor-wait",
+        "bulma1": "button is-large is-loading"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 0,
+      "size": 2,
+      "state": 1,
+      "classes": {
+        "plain": "nebula-button nebula-button--large is-disabled",
+        "bootstrap5": "btn btn-lg",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-gray-300 bg-white text-gray-900 hover:bg-gray-100 min-h-12 px-6 py-3 text-lg",
+        "bulma1": "button is-large"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 0,
+      "size": 2,
+      "state": 3,
+      "classes": {
+        "plain": "nebula-button nebula-button--large is-disabled is-busy",
+        "bootstrap5": "btn btn-lg",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-gray-300 bg-white text-gray-900 hover:bg-gray-100 min-h-12 px-6 py-3 text-lg aria-busy:cursor-wait",
+        "bulma1": "button is-large is-loading"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 0,
+      "size": 2,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-button nebula-button--large",
+        "bootstrap5": "btn btn-lg",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-gray-300 bg-white text-gray-900 hover:bg-gray-100 min-h-12 px-6 py-3 text-lg",
+        "bulma1": "button is-large"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 0,
+      "size": 1,
+      "state": 2,
+      "classes": {
+        "plain": "nebula-button nebula-button--small is-busy",
+        "bootstrap5": "btn btn-sm",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-gray-300 bg-white text-gray-900 hover:bg-gray-100 min-h-8 px-3 py-1.5 text-xs aria-busy:cursor-wait",
+        "bulma1": "button is-small is-loading"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 0,
+      "size": 1,
+      "state": 1,
+      "classes": {
+        "plain": "nebula-button nebula-button--small is-disabled",
+        "bootstrap5": "btn btn-sm",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-gray-300 bg-white text-gray-900 hover:bg-gray-100 min-h-8 px-3 py-1.5 text-xs",
+        "bulma1": "button is-small"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 0,
+      "size": 1,
+      "state": 3,
+      "classes": {
+        "plain": "nebula-button nebula-button--small is-disabled is-busy",
+        "bootstrap5": "btn btn-sm",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-gray-300 bg-white text-gray-900 hover:bg-gray-100 min-h-8 px-3 py-1.5 text-xs aria-busy:cursor-wait",
+        "bulma1": "button is-small is-loading"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 0,
+      "size": 1,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-button nebula-button--small",
+        "bootstrap5": "btn btn-sm",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-gray-300 bg-white text-gray-900 hover:bg-gray-100 min-h-8 px-3 py-1.5 text-xs",
+        "bulma1": "button is-small"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 1,
+      "size": 0,
+      "state": 2,
+      "classes": {
+        "plain": "nebula-button nebula-button--primary is-busy",
+        "bootstrap5": "btn btn-primary",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-blue-600 text-white hover:bg-blue-700 min-h-10 px-4 py-2 text-sm aria-busy:cursor-wait",
+        "bulma1": "button is-primary is-loading"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 1,
+      "size": 0,
+      "state": 1,
+      "classes": {
+        "plain": "nebula-button nebula-button--primary is-disabled",
+        "bootstrap5": "btn btn-primary",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-blue-600 text-white hover:bg-blue-700 min-h-10 px-4 py-2 text-sm",
+        "bulma1": "button is-primary"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 1,
+      "size": 0,
+      "state": 3,
+      "classes": {
+        "plain": "nebula-button nebula-button--primary is-disabled is-busy",
+        "bootstrap5": "btn btn-primary",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-blue-600 text-white hover:bg-blue-700 min-h-10 px-4 py-2 text-sm aria-busy:cursor-wait",
+        "bulma1": "button is-primary is-loading"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 1,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-button nebula-button--primary",
+        "bootstrap5": "btn btn-primary",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-blue-600 text-white hover:bg-blue-700 min-h-10 px-4 py-2 text-sm",
+        "bulma1": "button is-primary"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 1,
+      "size": 2,
+      "state": 2,
+      "classes": {
+        "plain": "nebula-button nebula-button--primary nebula-button--large is-busy",
+        "bootstrap5": "btn btn-primary btn-lg",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-blue-600 text-white hover:bg-blue-700 min-h-12 px-6 py-3 text-lg aria-busy:cursor-wait",
+        "bulma1": "button is-primary is-large is-loading"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 1,
+      "size": 2,
+      "state": 1,
+      "classes": {
+        "plain": "nebula-button nebula-button--primary nebula-button--large is-disabled",
+        "bootstrap5": "btn btn-primary btn-lg",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-blue-600 text-white hover:bg-blue-700 min-h-12 px-6 py-3 text-lg",
+        "bulma1": "button is-primary is-large"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 1,
+      "size": 2,
+      "state": 3,
+      "classes": {
+        "plain": "nebula-button nebula-button--primary nebula-button--large is-disabled is-busy",
+        "bootstrap5": "btn btn-primary btn-lg",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-blue-600 text-white hover:bg-blue-700 min-h-12 px-6 py-3 text-lg aria-busy:cursor-wait",
+        "bulma1": "button is-primary is-large is-loading"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 1,
+      "size": 2,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-button nebula-button--primary nebula-button--large",
+        "bootstrap5": "btn btn-primary btn-lg",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-blue-600 text-white hover:bg-blue-700 min-h-12 px-6 py-3 text-lg",
+        "bulma1": "button is-primary is-large"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 1,
+      "size": 1,
+      "state": 2,
+      "classes": {
+        "plain": "nebula-button nebula-button--primary nebula-button--small is-busy",
+        "bootstrap5": "btn btn-primary btn-sm",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-blue-600 text-white hover:bg-blue-700 min-h-8 px-3 py-1.5 text-xs aria-busy:cursor-wait",
+        "bulma1": "button is-primary is-small is-loading"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 1,
+      "size": 1,
+      "state": 1,
+      "classes": {
+        "plain": "nebula-button nebula-button--primary nebula-button--small is-disabled",
+        "bootstrap5": "btn btn-primary btn-sm",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-blue-600 text-white hover:bg-blue-700 min-h-8 px-3 py-1.5 text-xs",
+        "bulma1": "button is-primary is-small"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 1,
+      "size": 1,
+      "state": 3,
+      "classes": {
+        "plain": "nebula-button nebula-button--primary nebula-button--small is-disabled is-busy",
+        "bootstrap5": "btn btn-primary btn-sm",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-blue-600 text-white hover:bg-blue-700 min-h-8 px-3 py-1.5 text-xs aria-busy:cursor-wait",
+        "bulma1": "button is-primary is-small is-loading"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 1,
+      "size": 1,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-button nebula-button--primary nebula-button--small",
+        "bootstrap5": "btn btn-primary btn-sm",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-blue-600 text-white hover:bg-blue-700 min-h-8 px-3 py-1.5 text-xs",
+        "bulma1": "button is-primary is-small"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 2,
+      "size": 0,
+      "state": 2,
+      "classes": {
+        "plain": "nebula-button nebula-button--secondary is-busy",
+        "bootstrap5": "btn btn-secondary",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-gray-600 text-white hover:bg-gray-700 min-h-10 px-4 py-2 text-sm aria-busy:cursor-wait",
+        "bulma1": "button is-dark is-loading"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 2,
+      "size": 0,
+      "state": 1,
+      "classes": {
+        "plain": "nebula-button nebula-button--secondary is-disabled",
+        "bootstrap5": "btn btn-secondary",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-gray-600 text-white hover:bg-gray-700 min-h-10 px-4 py-2 text-sm",
+        "bulma1": "button is-dark"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 2,
+      "size": 0,
+      "state": 3,
+      "classes": {
+        "plain": "nebula-button nebula-button--secondary is-disabled is-busy",
+        "bootstrap5": "btn btn-secondary",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-gray-600 text-white hover:bg-gray-700 min-h-10 px-4 py-2 text-sm aria-busy:cursor-wait",
+        "bulma1": "button is-dark is-loading"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 2,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-button nebula-button--secondary",
+        "bootstrap5": "btn btn-secondary",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-gray-600 text-white hover:bg-gray-700 min-h-10 px-4 py-2 text-sm",
+        "bulma1": "button is-dark"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 2,
+      "size": 2,
+      "state": 2,
+      "classes": {
+        "plain": "nebula-button nebula-button--secondary nebula-button--large is-busy",
+        "bootstrap5": "btn btn-secondary btn-lg",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-gray-600 text-white hover:bg-gray-700 min-h-12 px-6 py-3 text-lg aria-busy:cursor-wait",
+        "bulma1": "button is-dark is-large is-loading"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 2,
+      "size": 2,
+      "state": 1,
+      "classes": {
+        "plain": "nebula-button nebula-button--secondary nebula-button--large is-disabled",
+        "bootstrap5": "btn btn-secondary btn-lg",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-gray-600 text-white hover:bg-gray-700 min-h-12 px-6 py-3 text-lg",
+        "bulma1": "button is-dark is-large"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 2,
+      "size": 2,
+      "state": 3,
+      "classes": {
+        "plain": "nebula-button nebula-button--secondary nebula-button--large is-disabled is-busy",
+        "bootstrap5": "btn btn-secondary btn-lg",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-gray-600 text-white hover:bg-gray-700 min-h-12 px-6 py-3 text-lg aria-busy:cursor-wait",
+        "bulma1": "button is-dark is-large is-loading"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 2,
+      "size": 2,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-button nebula-button--secondary nebula-button--large",
+        "bootstrap5": "btn btn-secondary btn-lg",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-gray-600 text-white hover:bg-gray-700 min-h-12 px-6 py-3 text-lg",
+        "bulma1": "button is-dark is-large"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 2,
+      "size": 1,
+      "state": 2,
+      "classes": {
+        "plain": "nebula-button nebula-button--secondary nebula-button--small is-busy",
+        "bootstrap5": "btn btn-secondary btn-sm",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-gray-600 text-white hover:bg-gray-700 min-h-8 px-3 py-1.5 text-xs aria-busy:cursor-wait",
+        "bulma1": "button is-dark is-small is-loading"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 2,
+      "size": 1,
+      "state": 1,
+      "classes": {
+        "plain": "nebula-button nebula-button--secondary nebula-button--small is-disabled",
+        "bootstrap5": "btn btn-secondary btn-sm",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-gray-600 text-white hover:bg-gray-700 min-h-8 px-3 py-1.5 text-xs",
+        "bulma1": "button is-dark is-small"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 2,
+      "size": 1,
+      "state": 3,
+      "classes": {
+        "plain": "nebula-button nebula-button--secondary nebula-button--small is-disabled is-busy",
+        "bootstrap5": "btn btn-secondary btn-sm",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-gray-600 text-white hover:bg-gray-700 min-h-8 px-3 py-1.5 text-xs aria-busy:cursor-wait",
+        "bulma1": "button is-dark is-small is-loading"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 2,
+      "size": 1,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-button nebula-button--secondary nebula-button--small",
+        "bootstrap5": "btn btn-secondary btn-sm",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-gray-600 text-white hover:bg-gray-700 min-h-8 px-3 py-1.5 text-xs",
+        "bulma1": "button is-dark is-small"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 3,
+      "size": 0,
+      "state": 2,
+      "classes": {
+        "plain": "nebula-button nebula-button--success is-busy",
+        "bootstrap5": "btn btn-success",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-green-600 text-white hover:bg-green-700 min-h-10 px-4 py-2 text-sm aria-busy:cursor-wait",
+        "bulma1": "button is-success is-loading"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 3,
+      "size": 0,
+      "state": 1,
+      "classes": {
+        "plain": "nebula-button nebula-button--success is-disabled",
+        "bootstrap5": "btn btn-success",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-green-600 text-white hover:bg-green-700 min-h-10 px-4 py-2 text-sm",
+        "bulma1": "button is-success"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 3,
+      "size": 0,
+      "state": 3,
+      "classes": {
+        "plain": "nebula-button nebula-button--success is-disabled is-busy",
+        "bootstrap5": "btn btn-success",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-green-600 text-white hover:bg-green-700 min-h-10 px-4 py-2 text-sm aria-busy:cursor-wait",
+        "bulma1": "button is-success is-loading"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 3,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-button nebula-button--success",
+        "bootstrap5": "btn btn-success",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-green-600 text-white hover:bg-green-700 min-h-10 px-4 py-2 text-sm",
+        "bulma1": "button is-success"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 3,
+      "size": 2,
+      "state": 2,
+      "classes": {
+        "plain": "nebula-button nebula-button--success nebula-button--large is-busy",
+        "bootstrap5": "btn btn-success btn-lg",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-green-600 text-white hover:bg-green-700 min-h-12 px-6 py-3 text-lg aria-busy:cursor-wait",
+        "bulma1": "button is-success is-large is-loading"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 3,
+      "size": 2,
+      "state": 1,
+      "classes": {
+        "plain": "nebula-button nebula-button--success nebula-button--large is-disabled",
+        "bootstrap5": "btn btn-success btn-lg",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-green-600 text-white hover:bg-green-700 min-h-12 px-6 py-3 text-lg",
+        "bulma1": "button is-success is-large"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 3,
+      "size": 2,
+      "state": 3,
+      "classes": {
+        "plain": "nebula-button nebula-button--success nebula-button--large is-disabled is-busy",
+        "bootstrap5": "btn btn-success btn-lg",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-green-600 text-white hover:bg-green-700 min-h-12 px-6 py-3 text-lg aria-busy:cursor-wait",
+        "bulma1": "button is-success is-large is-loading"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 3,
+      "size": 2,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-button nebula-button--success nebula-button--large",
+        "bootstrap5": "btn btn-success btn-lg",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-green-600 text-white hover:bg-green-700 min-h-12 px-6 py-3 text-lg",
+        "bulma1": "button is-success is-large"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 3,
+      "size": 1,
+      "state": 2,
+      "classes": {
+        "plain": "nebula-button nebula-button--success nebula-button--small is-busy",
+        "bootstrap5": "btn btn-success btn-sm",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-green-600 text-white hover:bg-green-700 min-h-8 px-3 py-1.5 text-xs aria-busy:cursor-wait",
+        "bulma1": "button is-success is-small is-loading"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 3,
+      "size": 1,
+      "state": 1,
+      "classes": {
+        "plain": "nebula-button nebula-button--success nebula-button--small is-disabled",
+        "bootstrap5": "btn btn-success btn-sm",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-green-600 text-white hover:bg-green-700 min-h-8 px-3 py-1.5 text-xs",
+        "bulma1": "button is-success is-small"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 3,
+      "size": 1,
+      "state": 3,
+      "classes": {
+        "plain": "nebula-button nebula-button--success nebula-button--small is-disabled is-busy",
+        "bootstrap5": "btn btn-success btn-sm",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-green-600 text-white hover:bg-green-700 min-h-8 px-3 py-1.5 text-xs aria-busy:cursor-wait",
+        "bulma1": "button is-success is-small is-loading"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 3,
+      "size": 1,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-button nebula-button--success nebula-button--small",
+        "bootstrap5": "btn btn-success btn-sm",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-green-600 text-white hover:bg-green-700 min-h-8 px-3 py-1.5 text-xs",
+        "bulma1": "button is-success is-small"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 5,
+      "size": 0,
+      "state": 2,
+      "classes": {
+        "plain": "nebula-button nebula-button--warning is-busy",
+        "bootstrap5": "btn btn-warning",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-amber-400 text-gray-950 hover:bg-amber-500 min-h-10 px-4 py-2 text-sm aria-busy:cursor-wait",
+        "bulma1": "button is-warning is-loading"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 5,
+      "size": 0,
+      "state": 1,
+      "classes": {
+        "plain": "nebula-button nebula-button--warning is-disabled",
+        "bootstrap5": "btn btn-warning",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-amber-400 text-gray-950 hover:bg-amber-500 min-h-10 px-4 py-2 text-sm",
+        "bulma1": "button is-warning"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 5,
+      "size": 0,
+      "state": 3,
+      "classes": {
+        "plain": "nebula-button nebula-button--warning is-disabled is-busy",
+        "bootstrap5": "btn btn-warning",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-amber-400 text-gray-950 hover:bg-amber-500 min-h-10 px-4 py-2 text-sm aria-busy:cursor-wait",
+        "bulma1": "button is-warning is-loading"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 5,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-button nebula-button--warning",
+        "bootstrap5": "btn btn-warning",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-amber-400 text-gray-950 hover:bg-amber-500 min-h-10 px-4 py-2 text-sm",
+        "bulma1": "button is-warning"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 5,
+      "size": 2,
+      "state": 2,
+      "classes": {
+        "plain": "nebula-button nebula-button--warning nebula-button--large is-busy",
+        "bootstrap5": "btn btn-warning btn-lg",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-amber-400 text-gray-950 hover:bg-amber-500 min-h-12 px-6 py-3 text-lg aria-busy:cursor-wait",
+        "bulma1": "button is-warning is-large is-loading"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 5,
+      "size": 2,
+      "state": 1,
+      "classes": {
+        "plain": "nebula-button nebula-button--warning nebula-button--large is-disabled",
+        "bootstrap5": "btn btn-warning btn-lg",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-amber-400 text-gray-950 hover:bg-amber-500 min-h-12 px-6 py-3 text-lg",
+        "bulma1": "button is-warning is-large"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 5,
+      "size": 2,
+      "state": 3,
+      "classes": {
+        "plain": "nebula-button nebula-button--warning nebula-button--large is-disabled is-busy",
+        "bootstrap5": "btn btn-warning btn-lg",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-amber-400 text-gray-950 hover:bg-amber-500 min-h-12 px-6 py-3 text-lg aria-busy:cursor-wait",
+        "bulma1": "button is-warning is-large is-loading"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 5,
+      "size": 2,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-button nebula-button--warning nebula-button--large",
+        "bootstrap5": "btn btn-warning btn-lg",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-amber-400 text-gray-950 hover:bg-amber-500 min-h-12 px-6 py-3 text-lg",
+        "bulma1": "button is-warning is-large"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 5,
+      "size": 1,
+      "state": 2,
+      "classes": {
+        "plain": "nebula-button nebula-button--warning nebula-button--small is-busy",
+        "bootstrap5": "btn btn-warning btn-sm",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-amber-400 text-gray-950 hover:bg-amber-500 min-h-8 px-3 py-1.5 text-xs aria-busy:cursor-wait",
+        "bulma1": "button is-warning is-small is-loading"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 5,
+      "size": 1,
+      "state": 1,
+      "classes": {
+        "plain": "nebula-button nebula-button--warning nebula-button--small is-disabled",
+        "bootstrap5": "btn btn-warning btn-sm",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-amber-400 text-gray-950 hover:bg-amber-500 min-h-8 px-3 py-1.5 text-xs",
+        "bulma1": "button is-warning is-small"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 5,
+      "size": 1,
+      "state": 3,
+      "classes": {
+        "plain": "nebula-button nebula-button--warning nebula-button--small is-disabled is-busy",
+        "bootstrap5": "btn btn-warning btn-sm",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-amber-400 text-gray-950 hover:bg-amber-500 min-h-8 px-3 py-1.5 text-xs aria-busy:cursor-wait",
+        "bulma1": "button is-warning is-small is-loading"
+      }
+    },
+    {
+      "component": 0,
+      "part": 0,
+      "variant": 5,
+      "size": 1,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-button nebula-button--warning nebula-button--small",
+        "bootstrap5": "btn btn-warning btn-sm",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-amber-400 text-gray-950 hover:bg-amber-500 min-h-8 px-3 py-1.5 text-xs",
+        "bulma1": "button is-warning is-small"
+      }
+    },
+    {
+      "component": 7,
+      "part": 2,
+      "variant": 0,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-card__content",
+        "bootstrap5": "card-body",
+        "tailwind4": "px-4 py-4",
+        "bulma1": "card-content"
+      }
+    },
+    {
+      "component": 7,
+      "part": 8,
+      "variant": 0,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-card__footer",
+        "bootstrap5": "card-footer",
+        "tailwind4": "border-t border-gray-200 bg-gray-50 px-4 py-3",
+        "bulma1": "card-footer"
+      }
+    },
+    {
+      "component": 7,
+      "part": 7,
+      "variant": 0,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-card__header",
+        "bootstrap5": "card-header",
+        "tailwind4": "border-b border-gray-200 bg-gray-50 px-4 py-3 font-medium",
+        "bulma1": "card-header"
+      }
+    },
+    {
+      "component": 7,
+      "part": 0,
+      "variant": 0,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-card",
+        "bootstrap5": "card",
+        "tailwind4": "overflow-hidden rounded-lg border border-gray-200 bg-white text-gray-900 shadow-sm",
+        "bulma1": "card"
+      }
+    },
+    {
+      "component": 10,
+      "part": 4,
+      "variant": 0,
+      "size": 0,
+      "state": 1,
+      "classes": {
+        "plain": "nebula-checkbox__input is-disabled",
+        "bootstrap5": "form-check-input",
+        "tailwind4": "mt-0.5 h-4 w-4 shrink-0 accent-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
+        "bulma1": "nebula-checkbox__input"
+      }
+    },
+    {
+      "component": 10,
+      "part": 4,
+      "variant": 0,
+      "size": 0,
+      "state": 17,
+      "classes": {
+        "plain": "nebula-checkbox__input is-disabled is-invalid",
+        "bootstrap5": "form-check-input is-invalid",
+        "tailwind4": "mt-0.5 h-4 w-4 shrink-0 accent-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:outline-2 aria-invalid:outline-red-600",
+        "bulma1": "nebula-checkbox__input is-danger"
+      }
+    },
+    {
+      "component": 10,
+      "part": 4,
+      "variant": 0,
+      "size": 0,
+      "state": 16,
+      "classes": {
+        "plain": "nebula-checkbox__input is-invalid",
+        "bootstrap5": "form-check-input is-invalid",
+        "tailwind4": "mt-0.5 h-4 w-4 shrink-0 accent-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:outline-2 aria-invalid:outline-red-600",
+        "bulma1": "nebula-checkbox__input is-danger"
+      }
+    },
+    {
+      "component": 10,
+      "part": 4,
+      "variant": 0,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-checkbox__input",
+        "bootstrap5": "form-check-input",
+        "tailwind4": "mt-0.5 h-4 w-4 shrink-0 accent-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
+        "bulma1": "nebula-checkbox__input"
+      }
+    },
+    {
+      "component": 10,
+      "part": 3,
+      "variant": 0,
+      "size": 0,
+      "state": 1,
+      "classes": {
+        "plain": "nebula-checkbox__label",
+        "bootstrap5": "form-check-label",
+        "tailwind4": "cursor-pointer",
+        "bulma1": "checkbox"
+      }
+    },
+    {
+      "component": 10,
+      "part": 3,
+      "variant": 0,
+      "size": 0,
+      "state": 17,
+      "classes": {
+        "plain": "nebula-checkbox__label",
+        "bootstrap5": "form-check-label",
+        "tailwind4": "cursor-pointer",
+        "bulma1": "checkbox"
+      }
+    },
+    {
+      "component": 10,
+      "part": 3,
+      "variant": 0,
+      "size": 0,
+      "state": 16,
+      "classes": {
+        "plain": "nebula-checkbox__label",
+        "bootstrap5": "form-check-label",
+        "tailwind4": "cursor-pointer",
+        "bulma1": "checkbox"
+      }
+    },
+    {
+      "component": 10,
+      "part": 3,
+      "variant": 0,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-checkbox__label",
+        "bootstrap5": "form-check-label",
+        "tailwind4": "cursor-pointer",
+        "bulma1": "checkbox"
+      }
+    },
+    {
+      "component": 10,
+      "part": 0,
+      "variant": 0,
+      "size": 0,
+      "state": 1,
+      "classes": {
+        "plain": "nebula-checkbox is-disabled",
+        "bootstrap5": "form-check",
+        "tailwind4": "flex items-start gap-2 text-sm text-gray-900",
+        "bulma1": "field nebula-checkbox"
+      }
+    },
+    {
+      "component": 10,
+      "part": 0,
+      "variant": 0,
+      "size": 0,
+      "state": 17,
+      "classes": {
+        "plain": "nebula-checkbox is-disabled is-invalid",
+        "bootstrap5": "form-check",
+        "tailwind4": "flex items-start gap-2 text-sm text-gray-900",
+        "bulma1": "field nebula-checkbox"
+      }
+    },
+    {
+      "component": 10,
+      "part": 0,
+      "variant": 0,
+      "size": 0,
+      "state": 16,
+      "classes": {
+        "plain": "nebula-checkbox is-invalid",
+        "bootstrap5": "form-check",
+        "tailwind4": "flex items-start gap-2 text-sm text-gray-900",
+        "bulma1": "field nebula-checkbox"
+      }
+    },
+    {
+      "component": 10,
+      "part": 0,
+      "variant": 0,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-checkbox",
+        "bootstrap5": "form-check",
+        "tailwind4": "flex items-start gap-2 text-sm text-gray-900",
+        "bulma1": "field nebula-checkbox"
+      }
+    },
+    {
+      "component": 1,
+      "part": 2,
+      "variant": 0,
+      "size": 0,
+      "state": 4,
+      "classes": {
+        "plain": "nebula-disclosure__content is-expanded",
+        "bootstrap5": "card-body collapse show",
+        "tailwind4": "border-t border-gray-200 px-4 py-3 text-gray-700",
+        "bulma1": "card-content"
+      }
+    },
+    {
+      "component": 1,
+      "part": 2,
+      "variant": 0,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-disclosure__content",
+        "bootstrap5": "card-body collapse",
+        "tailwind4": "border-t border-gray-200 px-4 py-3 text-gray-700",
+        "bulma1": "card-content"
+      }
+    },
+    {
+      "component": 1,
+      "part": 0,
+      "variant": 0,
+      "size": 0,
+      "state": 4,
+      "classes": {
+        "plain": "nebula-disclosure is-expanded",
+        "bootstrap5": "card",
+        "tailwind4": "rounded-lg border border-gray-200 bg-white",
+        "bulma1": "card"
+      }
+    },
+    {
+      "component": 1,
+      "part": 0,
+      "variant": 0,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-disclosure",
+        "bootstrap5": "card",
+        "tailwind4": "rounded-lg border border-gray-200 bg-white",
+        "bulma1": "card"
+      }
+    },
+    {
+      "component": 1,
+      "part": 1,
+      "variant": 0,
+      "size": 0,
+      "state": 4,
+      "classes": {
+        "plain": "nebula-disclosure__trigger",
+        "bootstrap5": "btn btn-link text-start text-decoration-none",
+        "tailwind4": "flex w-full items-center justify-between gap-4 px-4 py-3 text-left font-medium text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2",
+        "bulma1": "button nebula-disclosure__trigger"
+      }
+    },
+    {
+      "component": 1,
+      "part": 1,
+      "variant": 0,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-disclosure__trigger",
+        "bootstrap5": "btn btn-link text-start text-decoration-none",
+        "tailwind4": "flex w-full items-center justify-between gap-4 px-4 py-3 text-left font-medium text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2",
+        "bulma1": "button nebula-disclosure__trigger"
+      }
+    },
+    {
+      "component": 3,
+      "part": 5,
+      "variant": 0,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-modal__backdrop",
+        "bootstrap5": "modal-backdrop",
+        "tailwind4": "absolute inset-0 bg-gray-950/60",
+        "bulma1": "modal-background"
+      }
+    },
+    {
+      "component": 3,
+      "part": 5,
+      "variant": 0,
+      "size": 0,
+      "state": 32,
+      "classes": {
+        "plain": "nebula-modal__backdrop",
+        "bootstrap5": "modal-backdrop show",
+        "tailwind4": "absolute inset-0 bg-gray-950/60",
+        "bulma1": "modal-background"
+      }
+    },
+    {
+      "component": 3,
+      "part": 6,
+      "variant": 0,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-modal__dialog",
+        "bootstrap5": "modal-dialog modal-content",
+        "tailwind4": "relative z-10 w-full max-w-lg rounded-lg bg-white p-6 text-gray-900 shadow-xl outline-none",
+        "bulma1": "modal-content box"
+      }
+    },
+    {
+      "component": 3,
+      "part": 6,
+      "variant": 0,
+      "size": 0,
+      "state": 32,
+      "classes": {
+        "plain": "nebula-modal__dialog",
+        "bootstrap5": "modal-dialog modal-content",
+        "tailwind4": "relative z-10 w-full max-w-lg rounded-lg bg-white p-6 text-gray-900 shadow-xl outline-none",
+        "bulma1": "modal-content box"
+      }
+    },
+    {
+      "component": 3,
+      "part": 0,
+      "variant": 0,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-modal",
+        "bootstrap5": "modal",
+        "tailwind4": "fixed inset-0 z-50 flex items-center justify-center p-4",
+        "bulma1": "modal"
+      }
+    },
+    {
+      "component": 3,
+      "part": 0,
+      "variant": 0,
+      "size": 0,
+      "state": 32,
+      "classes": {
+        "plain": "nebula-modal is-open",
+        "bootstrap5": "modal show d-block",
+        "tailwind4": "fixed inset-0 z-50 flex items-center justify-center p-4",
+        "bulma1": "modal is-active"
+      }
+    },
+    {
+      "component": 4,
+      "part": 0,
+      "variant": 4,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-button nebula-navigation-link nebula-button--danger nebula-navigation-link--danger",
+        "bootstrap5": "btn btn-danger",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 bg-red-600 text-white hover:bg-red-700 min-h-10 px-4 py-2 text-sm",
+        "bulma1": "button is-danger"
+      }
+    },
+    {
+      "component": 4,
+      "part": 0,
+      "variant": 4,
+      "size": 2,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-button nebula-navigation-link nebula-button--danger nebula-navigation-link--danger nebula-button--large nebula-navigation-link--large",
+        "bootstrap5": "btn btn-danger btn-lg",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 bg-red-600 text-white hover:bg-red-700 min-h-12 px-6 py-3 text-lg",
+        "bulma1": "button is-danger is-large"
+      }
+    },
+    {
+      "component": 4,
+      "part": 0,
+      "variant": 4,
+      "size": 1,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-button nebula-navigation-link nebula-button--danger nebula-navigation-link--danger nebula-button--small nebula-navigation-link--small",
+        "bootstrap5": "btn btn-danger btn-sm",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 bg-red-600 text-white hover:bg-red-700 min-h-8 px-3 py-1.5 text-xs",
+        "bulma1": "button is-danger is-small"
+      }
+    },
+    {
+      "component": 4,
+      "part": 0,
+      "variant": 6,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-button nebula-navigation-link nebula-button--info nebula-navigation-link--info",
+        "bootstrap5": "btn btn-info",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 bg-cyan-600 text-white hover:bg-cyan-700 min-h-10 px-4 py-2 text-sm",
+        "bulma1": "button is-info"
+      }
+    },
+    {
+      "component": 4,
+      "part": 0,
+      "variant": 6,
+      "size": 2,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-button nebula-navigation-link nebula-button--info nebula-navigation-link--info nebula-button--large nebula-navigation-link--large",
+        "bootstrap5": "btn btn-info btn-lg",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 bg-cyan-600 text-white hover:bg-cyan-700 min-h-12 px-6 py-3 text-lg",
+        "bulma1": "button is-info is-large"
+      }
+    },
+    {
+      "component": 4,
+      "part": 0,
+      "variant": 6,
+      "size": 1,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-button nebula-navigation-link nebula-button--info nebula-navigation-link--info nebula-button--small nebula-navigation-link--small",
+        "bootstrap5": "btn btn-info btn-sm",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 bg-cyan-600 text-white hover:bg-cyan-700 min-h-8 px-3 py-1.5 text-xs",
+        "bulma1": "button is-info is-small"
+      }
+    },
+    {
+      "component": 4,
+      "part": 0,
+      "variant": 0,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-button nebula-navigation-link",
+        "bootstrap5": "btn",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 border border-gray-300 bg-white text-gray-900 hover:bg-gray-100 min-h-10 px-4 py-2 text-sm",
+        "bulma1": "button"
+      }
+    },
+    {
+      "component": 4,
+      "part": 0,
+      "variant": 0,
+      "size": 2,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-button nebula-navigation-link nebula-button--large nebula-navigation-link--large",
+        "bootstrap5": "btn btn-lg",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 border border-gray-300 bg-white text-gray-900 hover:bg-gray-100 min-h-12 px-6 py-3 text-lg",
+        "bulma1": "button is-large"
+      }
+    },
+    {
+      "component": 4,
+      "part": 0,
+      "variant": 0,
+      "size": 1,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-button nebula-navigation-link nebula-button--small nebula-navigation-link--small",
+        "bootstrap5": "btn btn-sm",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 border border-gray-300 bg-white text-gray-900 hover:bg-gray-100 min-h-8 px-3 py-1.5 text-xs",
+        "bulma1": "button is-small"
+      }
+    },
+    {
+      "component": 4,
+      "part": 0,
+      "variant": 1,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-button nebula-navigation-link nebula-button--primary nebula-navigation-link--primary",
+        "bootstrap5": "btn btn-primary",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 bg-blue-600 text-white hover:bg-blue-700 min-h-10 px-4 py-2 text-sm",
+        "bulma1": "button is-primary"
+      }
+    },
+    {
+      "component": 4,
+      "part": 0,
+      "variant": 1,
+      "size": 2,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-button nebula-navigation-link nebula-button--primary nebula-navigation-link--primary nebula-button--large nebula-navigation-link--large",
+        "bootstrap5": "btn btn-primary btn-lg",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 bg-blue-600 text-white hover:bg-blue-700 min-h-12 px-6 py-3 text-lg",
+        "bulma1": "button is-primary is-large"
+      }
+    },
+    {
+      "component": 4,
+      "part": 0,
+      "variant": 1,
+      "size": 1,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-button nebula-navigation-link nebula-button--primary nebula-navigation-link--primary nebula-button--small nebula-navigation-link--small",
+        "bootstrap5": "btn btn-primary btn-sm",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 bg-blue-600 text-white hover:bg-blue-700 min-h-8 px-3 py-1.5 text-xs",
+        "bulma1": "button is-primary is-small"
+      }
+    },
+    {
+      "component": 4,
+      "part": 0,
+      "variant": 2,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-button nebula-navigation-link nebula-button--secondary nebula-navigation-link--secondary",
+        "bootstrap5": "btn btn-secondary",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 bg-gray-600 text-white hover:bg-gray-700 min-h-10 px-4 py-2 text-sm",
+        "bulma1": "button is-dark"
+      }
+    },
+    {
+      "component": 4,
+      "part": 0,
+      "variant": 2,
+      "size": 2,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-button nebula-navigation-link nebula-button--secondary nebula-navigation-link--secondary nebula-button--large nebula-navigation-link--large",
+        "bootstrap5": "btn btn-secondary btn-lg",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 bg-gray-600 text-white hover:bg-gray-700 min-h-12 px-6 py-3 text-lg",
+        "bulma1": "button is-dark is-large"
+      }
+    },
+    {
+      "component": 4,
+      "part": 0,
+      "variant": 2,
+      "size": 1,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-button nebula-navigation-link nebula-button--secondary nebula-navigation-link--secondary nebula-button--small nebula-navigation-link--small",
+        "bootstrap5": "btn btn-secondary btn-sm",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 bg-gray-600 text-white hover:bg-gray-700 min-h-8 px-3 py-1.5 text-xs",
+        "bulma1": "button is-dark is-small"
+      }
+    },
+    {
+      "component": 4,
+      "part": 0,
+      "variant": 3,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-button nebula-navigation-link nebula-button--success nebula-navigation-link--success",
+        "bootstrap5": "btn btn-success",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 bg-green-600 text-white hover:bg-green-700 min-h-10 px-4 py-2 text-sm",
+        "bulma1": "button is-success"
+      }
+    },
+    {
+      "component": 4,
+      "part": 0,
+      "variant": 3,
+      "size": 2,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-button nebula-navigation-link nebula-button--success nebula-navigation-link--success nebula-button--large nebula-navigation-link--large",
+        "bootstrap5": "btn btn-success btn-lg",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 bg-green-600 text-white hover:bg-green-700 min-h-12 px-6 py-3 text-lg",
+        "bulma1": "button is-success is-large"
+      }
+    },
+    {
+      "component": 4,
+      "part": 0,
+      "variant": 3,
+      "size": 1,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-button nebula-navigation-link nebula-button--success nebula-navigation-link--success nebula-button--small nebula-navigation-link--small",
+        "bootstrap5": "btn btn-success btn-sm",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 bg-green-600 text-white hover:bg-green-700 min-h-8 px-3 py-1.5 text-xs",
+        "bulma1": "button is-success is-small"
+      }
+    },
+    {
+      "component": 4,
+      "part": 0,
+      "variant": 5,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-button nebula-navigation-link nebula-button--warning nebula-navigation-link--warning",
+        "bootstrap5": "btn btn-warning",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 bg-amber-400 text-gray-950 hover:bg-amber-500 min-h-10 px-4 py-2 text-sm",
+        "bulma1": "button is-warning"
+      }
+    },
+    {
+      "component": 4,
+      "part": 0,
+      "variant": 5,
+      "size": 2,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-button nebula-navigation-link nebula-button--warning nebula-navigation-link--warning nebula-button--large nebula-navigation-link--large",
+        "bootstrap5": "btn btn-warning btn-lg",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 bg-amber-400 text-gray-950 hover:bg-amber-500 min-h-12 px-6 py-3 text-lg",
+        "bulma1": "button is-warning is-large"
+      }
+    },
+    {
+      "component": 4,
+      "part": 0,
+      "variant": 5,
+      "size": 1,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-button nebula-navigation-link nebula-button--warning nebula-navigation-link--warning nebula-button--small nebula-navigation-link--small",
+        "bootstrap5": "btn btn-warning btn-sm",
+        "tailwind4": "inline-flex items-center justify-center gap-2 rounded-md font-medium no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 bg-amber-400 text-gray-950 hover:bg-amber-500 min-h-8 px-3 py-1.5 text-xs",
+        "bulma1": "button is-warning is-small"
+      }
+    },
+    {
+      "component": 9,
+      "part": 9,
+      "variant": 4,
+      "size": 0,
+      "state": 2,
+      "classes": {
+        "plain": "nebula-progress__indicator nebula-progress__indicator--danger is-busy",
+        "bootstrap5": "progress-bar bg-danger w-100 progress-bar-striped progress-bar-animated",
+        "tailwind4": "h-full rounded-full transition-[width] bg-red-600 w-full animate-pulse",
+        "bulma1": "nebula-progress__indicator has-background-danger is-busy"
+      }
+    },
+    {
+      "component": 9,
+      "part": 9,
+      "variant": 4,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-progress__indicator nebula-progress__indicator--danger",
+        "bootstrap5": "progress-bar bg-danger",
+        "tailwind4": "h-full rounded-full transition-[width] bg-red-600",
+        "bulma1": "nebula-progress__indicator has-background-danger"
+      }
+    },
+    {
+      "component": 9,
+      "part": 9,
+      "variant": 6,
+      "size": 0,
+      "state": 2,
+      "classes": {
+        "plain": "nebula-progress__indicator nebula-progress__indicator--info is-busy",
+        "bootstrap5": "progress-bar bg-info w-100 progress-bar-striped progress-bar-animated",
+        "tailwind4": "h-full rounded-full transition-[width] bg-cyan-600 w-full animate-pulse",
+        "bulma1": "nebula-progress__indicator has-background-info is-busy"
+      }
+    },
+    {
+      "component": 9,
+      "part": 9,
+      "variant": 6,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-progress__indicator nebula-progress__indicator--info",
+        "bootstrap5": "progress-bar bg-info",
+        "tailwind4": "h-full rounded-full transition-[width] bg-cyan-600",
+        "bulma1": "nebula-progress__indicator has-background-info"
+      }
+    },
+    {
+      "component": 9,
+      "part": 9,
+      "variant": 0,
+      "size": 0,
+      "state": 2,
+      "classes": {
+        "plain": "nebula-progress__indicator is-busy",
+        "bootstrap5": "progress-bar w-100 progress-bar-striped progress-bar-animated",
+        "tailwind4": "h-full rounded-full transition-[width] bg-blue-600 w-full animate-pulse",
+        "bulma1": "nebula-progress__indicator has-background-primary is-busy"
+      }
+    },
+    {
+      "component": 9,
+      "part": 9,
+      "variant": 0,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-progress__indicator",
+        "bootstrap5": "progress-bar",
+        "tailwind4": "h-full rounded-full transition-[width] bg-blue-600",
+        "bulma1": "nebula-progress__indicator has-background-primary"
+      }
+    },
+    {
+      "component": 9,
+      "part": 9,
+      "variant": 1,
+      "size": 0,
+      "state": 2,
+      "classes": {
+        "plain": "nebula-progress__indicator nebula-progress__indicator--primary is-busy",
+        "bootstrap5": "progress-bar bg-primary w-100 progress-bar-striped progress-bar-animated",
+        "tailwind4": "h-full rounded-full transition-[width] bg-blue-600 w-full animate-pulse",
+        "bulma1": "nebula-progress__indicator has-background-primary is-busy"
+      }
+    },
+    {
+      "component": 9,
+      "part": 9,
+      "variant": 1,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-progress__indicator nebula-progress__indicator--primary",
+        "bootstrap5": "progress-bar bg-primary",
+        "tailwind4": "h-full rounded-full transition-[width] bg-blue-600",
+        "bulma1": "nebula-progress__indicator has-background-primary"
+      }
+    },
+    {
+      "component": 9,
+      "part": 9,
+      "variant": 2,
+      "size": 0,
+      "state": 2,
+      "classes": {
+        "plain": "nebula-progress__indicator nebula-progress__indicator--secondary is-busy",
+        "bootstrap5": "progress-bar bg-secondary w-100 progress-bar-striped progress-bar-animated",
+        "tailwind4": "h-full rounded-full transition-[width] bg-gray-600 w-full animate-pulse",
+        "bulma1": "nebula-progress__indicator has-background-dark is-busy"
+      }
+    },
+    {
+      "component": 9,
+      "part": 9,
+      "variant": 2,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-progress__indicator nebula-progress__indicator--secondary",
+        "bootstrap5": "progress-bar bg-secondary",
+        "tailwind4": "h-full rounded-full transition-[width] bg-gray-600",
+        "bulma1": "nebula-progress__indicator has-background-dark"
+      }
+    },
+    {
+      "component": 9,
+      "part": 9,
+      "variant": 3,
+      "size": 0,
+      "state": 2,
+      "classes": {
+        "plain": "nebula-progress__indicator nebula-progress__indicator--success is-busy",
+        "bootstrap5": "progress-bar bg-success w-100 progress-bar-striped progress-bar-animated",
+        "tailwind4": "h-full rounded-full transition-[width] bg-green-600 w-full animate-pulse",
+        "bulma1": "nebula-progress__indicator has-background-success is-busy"
+      }
+    },
+    {
+      "component": 9,
+      "part": 9,
+      "variant": 3,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-progress__indicator nebula-progress__indicator--success",
+        "bootstrap5": "progress-bar bg-success",
+        "tailwind4": "h-full rounded-full transition-[width] bg-green-600",
+        "bulma1": "nebula-progress__indicator has-background-success"
+      }
+    },
+    {
+      "component": 9,
+      "part": 9,
+      "variant": 5,
+      "size": 0,
+      "state": 2,
+      "classes": {
+        "plain": "nebula-progress__indicator nebula-progress__indicator--warning is-busy",
+        "bootstrap5": "progress-bar bg-warning w-100 progress-bar-striped progress-bar-animated",
+        "tailwind4": "h-full rounded-full transition-[width] bg-amber-400 w-full animate-pulse",
+        "bulma1": "nebula-progress__indicator has-background-warning is-busy"
+      }
+    },
+    {
+      "component": 9,
+      "part": 9,
+      "variant": 5,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-progress__indicator nebula-progress__indicator--warning",
+        "bootstrap5": "progress-bar bg-warning",
+        "tailwind4": "h-full rounded-full transition-[width] bg-amber-400",
+        "bulma1": "nebula-progress__indicator has-background-warning"
+      }
+    },
+    {
+      "component": 9,
+      "part": 0,
+      "variant": 0,
+      "size": 0,
+      "state": 2,
+      "classes": {
+        "plain": "nebula-progress is-busy",
+        "bootstrap5": "progress",
+        "tailwind4": "w-full overflow-hidden rounded-full bg-gray-200 h-2.5",
+        "bulma1": "nebula-progress"
+      }
+    },
+    {
+      "component": 9,
+      "part": 0,
+      "variant": 0,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-progress",
+        "bootstrap5": "progress",
+        "tailwind4": "w-full overflow-hidden rounded-full bg-gray-200 h-2.5",
+        "bulma1": "nebula-progress"
+      }
+    },
+    {
+      "component": 9,
+      "part": 0,
+      "variant": 0,
+      "size": 2,
+      "state": 2,
+      "classes": {
+        "plain": "nebula-progress nebula-progress--large is-busy",
+        "bootstrap5": "progress nebula-progress--large",
+        "tailwind4": "w-full overflow-hidden rounded-full bg-gray-200 h-4",
+        "bulma1": "nebula-progress nebula-progress--large"
+      }
+    },
+    {
+      "component": 9,
+      "part": 0,
+      "variant": 0,
+      "size": 2,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-progress nebula-progress--large",
+        "bootstrap5": "progress nebula-progress--large",
+        "tailwind4": "w-full overflow-hidden rounded-full bg-gray-200 h-4",
+        "bulma1": "nebula-progress nebula-progress--large"
+      }
+    },
+    {
+      "component": 9,
+      "part": 0,
+      "variant": 0,
+      "size": 1,
+      "state": 2,
+      "classes": {
+        "plain": "nebula-progress nebula-progress--small is-busy",
+        "bootstrap5": "progress nebula-progress--small",
+        "tailwind4": "w-full overflow-hidden rounded-full bg-gray-200 h-1.5",
+        "bulma1": "nebula-progress nebula-progress--small"
+      }
+    },
+    {
+      "component": 9,
+      "part": 0,
+      "variant": 0,
+      "size": 1,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-progress nebula-progress--small",
+        "bootstrap5": "progress nebula-progress--small",
+        "tailwind4": "w-full overflow-hidden rounded-full bg-gray-200 h-1.5",
+        "bulma1": "nebula-progress nebula-progress--small"
+      }
+    },
+    {
+      "component": 11,
+      "part": 4,
+      "variant": 0,
+      "size": 0,
+      "state": 1,
+      "classes": {
+        "plain": "nebula-radio__input is-disabled",
+        "bootstrap5": "form-check-input",
+        "tailwind4": "mt-0.5 h-4 w-4 shrink-0 accent-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50 rounded-full",
+        "bulma1": "nebula-radio__input"
+      }
+    },
+    {
+      "component": 11,
+      "part": 4,
+      "variant": 0,
+      "size": 0,
+      "state": 17,
+      "classes": {
+        "plain": "nebula-radio__input is-disabled is-invalid",
+        "bootstrap5": "form-check-input is-invalid",
+        "tailwind4": "mt-0.5 h-4 w-4 shrink-0 accent-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50 rounded-full aria-invalid:outline-2 aria-invalid:outline-red-600",
+        "bulma1": "nebula-radio__input is-danger"
+      }
+    },
+    {
+      "component": 11,
+      "part": 4,
+      "variant": 0,
+      "size": 0,
+      "state": 16,
+      "classes": {
+        "plain": "nebula-radio__input is-invalid",
+        "bootstrap5": "form-check-input is-invalid",
+        "tailwind4": "mt-0.5 h-4 w-4 shrink-0 accent-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50 rounded-full aria-invalid:outline-2 aria-invalid:outline-red-600",
+        "bulma1": "nebula-radio__input is-danger"
+      }
+    },
+    {
+      "component": 11,
+      "part": 4,
+      "variant": 0,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-radio__input",
+        "bootstrap5": "form-check-input",
+        "tailwind4": "mt-0.5 h-4 w-4 shrink-0 accent-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50 rounded-full",
+        "bulma1": "nebula-radio__input"
+      }
+    },
+    {
+      "component": 11,
+      "part": 3,
+      "variant": 0,
+      "size": 0,
+      "state": 1,
+      "classes": {
+        "plain": "nebula-radio__label",
+        "bootstrap5": "form-check-label",
+        "tailwind4": "cursor-pointer",
+        "bulma1": "radio"
+      }
+    },
+    {
+      "component": 11,
+      "part": 3,
+      "variant": 0,
+      "size": 0,
+      "state": 17,
+      "classes": {
+        "plain": "nebula-radio__label",
+        "bootstrap5": "form-check-label",
+        "tailwind4": "cursor-pointer",
+        "bulma1": "radio"
+      }
+    },
+    {
+      "component": 11,
+      "part": 3,
+      "variant": 0,
+      "size": 0,
+      "state": 16,
+      "classes": {
+        "plain": "nebula-radio__label",
+        "bootstrap5": "form-check-label",
+        "tailwind4": "cursor-pointer",
+        "bulma1": "radio"
+      }
+    },
+    {
+      "component": 11,
+      "part": 3,
+      "variant": 0,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-radio__label",
+        "bootstrap5": "form-check-label",
+        "tailwind4": "cursor-pointer",
+        "bulma1": "radio"
+      }
+    },
+    {
+      "component": 11,
+      "part": 0,
+      "variant": 0,
+      "size": 0,
+      "state": 1,
+      "classes": {
+        "plain": "nebula-radio is-disabled",
+        "bootstrap5": "form-check",
+        "tailwind4": "flex items-start gap-2 text-sm text-gray-900",
+        "bulma1": "field nebula-radio"
+      }
+    },
+    {
+      "component": 11,
+      "part": 0,
+      "variant": 0,
+      "size": 0,
+      "state": 17,
+      "classes": {
+        "plain": "nebula-radio is-disabled is-invalid",
+        "bootstrap5": "form-check",
+        "tailwind4": "flex items-start gap-2 text-sm text-gray-900",
+        "bulma1": "field nebula-radio"
+      }
+    },
+    {
+      "component": 11,
+      "part": 0,
+      "variant": 0,
+      "size": 0,
+      "state": 16,
+      "classes": {
+        "plain": "nebula-radio is-invalid",
+        "bootstrap5": "form-check",
+        "tailwind4": "flex items-start gap-2 text-sm text-gray-900",
+        "bulma1": "field nebula-radio"
+      }
+    },
+    {
+      "component": 11,
+      "part": 0,
+      "variant": 0,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-radio",
+        "bootstrap5": "form-check",
+        "tailwind4": "flex items-start gap-2 text-sm text-gray-900",
+        "bulma1": "field nebula-radio"
+      }
+    },
+    {
+      "component": 13,
+      "part": 4,
+      "variant": 0,
+      "size": 0,
+      "state": 1,
+      "classes": {
+        "plain": "nebula-select__input is-disabled",
+        "bootstrap5": "form-select",
+        "tailwind4": "block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm outline-none transition-colors focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:opacity-70",
+        "bulma1": "select nebula-select__input"
+      }
+    },
+    {
+      "component": 13,
+      "part": 4,
+      "variant": 0,
+      "size": 0,
+      "state": 17,
+      "classes": {
+        "plain": "nebula-select__input is-disabled is-invalid",
+        "bootstrap5": "form-select is-invalid",
+        "tailwind4": "block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm outline-none transition-colors focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:opacity-70 aria-invalid:border-red-600 aria-invalid:focus:border-red-600 aria-invalid:focus:ring-red-600/20",
+        "bulma1": "select nebula-select__input is-danger"
+      }
+    },
+    {
+      "component": 13,
+      "part": 4,
+      "variant": 0,
+      "size": 0,
+      "state": 16,
+      "classes": {
+        "plain": "nebula-select__input is-invalid",
+        "bootstrap5": "form-select is-invalid",
+        "tailwind4": "block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm outline-none transition-colors focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:opacity-70 aria-invalid:border-red-600 aria-invalid:focus:border-red-600 aria-invalid:focus:ring-red-600/20",
+        "bulma1": "select nebula-select__input is-danger"
+      }
+    },
+    {
+      "component": 13,
+      "part": 4,
+      "variant": 0,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-select__input",
+        "bootstrap5": "form-select",
+        "tailwind4": "block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm outline-none transition-colors focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:opacity-70",
+        "bulma1": "select nebula-select__input"
+      }
+    },
+    {
+      "component": 13,
+      "part": 3,
+      "variant": 0,
+      "size": 0,
+      "state": 1,
+      "classes": {
+        "plain": "nebula-select__label",
+        "bootstrap5": "form-label",
+        "tailwind4": "block text-sm font-medium text-gray-900",
+        "bulma1": "label"
+      }
+    },
+    {
+      "component": 13,
+      "part": 3,
+      "variant": 0,
+      "size": 0,
+      "state": 17,
+      "classes": {
+        "plain": "nebula-select__label",
+        "bootstrap5": "form-label",
+        "tailwind4": "block text-sm font-medium text-gray-900",
+        "bulma1": "label"
+      }
+    },
+    {
+      "component": 13,
+      "part": 3,
+      "variant": 0,
+      "size": 0,
+      "state": 16,
+      "classes": {
+        "plain": "nebula-select__label",
+        "bootstrap5": "form-label",
+        "tailwind4": "block text-sm font-medium text-gray-900",
+        "bulma1": "label"
+      }
+    },
+    {
+      "component": 13,
+      "part": 3,
+      "variant": 0,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-select__label",
+        "bootstrap5": "form-label",
+        "tailwind4": "block text-sm font-medium text-gray-900",
+        "bulma1": "label"
+      }
+    },
+    {
+      "component": 13,
+      "part": 0,
+      "variant": 0,
+      "size": 0,
+      "state": 1,
+      "classes": {
+        "plain": "nebula-select is-disabled",
+        "bootstrap5": "mb-3",
+        "tailwind4": "space-y-1.5",
+        "bulma1": "field"
+      }
+    },
+    {
+      "component": 13,
+      "part": 0,
+      "variant": 0,
+      "size": 0,
+      "state": 17,
+      "classes": {
+        "plain": "nebula-select is-disabled is-invalid",
+        "bootstrap5": "mb-3",
+        "tailwind4": "space-y-1.5",
+        "bulma1": "field"
+      }
+    },
+    {
+      "component": 13,
+      "part": 0,
+      "variant": 0,
+      "size": 0,
+      "state": 16,
+      "classes": {
+        "plain": "nebula-select is-invalid",
+        "bootstrap5": "mb-3",
+        "tailwind4": "space-y-1.5",
+        "bulma1": "field"
+      }
+    },
+    {
+      "component": 13,
+      "part": 0,
+      "variant": 0,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-select",
+        "bootstrap5": "mb-3",
+        "tailwind4": "space-y-1.5",
+        "bulma1": "field"
+      }
+    },
+    {
+      "component": 8,
+      "part": 0,
+      "variant": 4,
+      "size": 0,
+      "state": 2,
+      "classes": {
+        "plain": "nebula-spinner nebula-spinner--danger is-busy",
+        "bootstrap5": "spinner-border text-danger",
+        "tailwind4": "inline-block animate-spin rounded-full border-2 border-current border-r-transparent align-middle text-red-600 h-8 w-8",
+        "bulma1": "loader has-text-danger"
+      }
+    },
+    {
+      "component": 8,
+      "part": 0,
+      "variant": 4,
+      "size": 2,
+      "state": 2,
+      "classes": {
+        "plain": "nebula-spinner nebula-spinner--danger nebula-spinner--large is-busy",
+        "bootstrap5": "spinner-border text-danger nebula-spinner--large",
+        "tailwind4": "inline-block animate-spin rounded-full border-2 border-current border-r-transparent align-middle text-red-600 h-12 w-12 border-4",
+        "bulma1": "loader has-text-danger nebula-spinner--large"
+      }
+    },
+    {
+      "component": 8,
+      "part": 0,
+      "variant": 4,
+      "size": 1,
+      "state": 2,
+      "classes": {
+        "plain": "nebula-spinner nebula-spinner--danger nebula-spinner--small is-busy",
+        "bootstrap5": "spinner-border text-danger spinner-border-sm",
+        "tailwind4": "inline-block animate-spin rounded-full border-2 border-current border-r-transparent align-middle text-red-600 h-4 w-4",
+        "bulma1": "loader has-text-danger nebula-spinner--small"
+      }
+    },
+    {
+      "component": 8,
+      "part": 0,
+      "variant": 6,
+      "size": 0,
+      "state": 2,
+      "classes": {
+        "plain": "nebula-spinner nebula-spinner--info is-busy",
+        "bootstrap5": "spinner-border text-info",
+        "tailwind4": "inline-block animate-spin rounded-full border-2 border-current border-r-transparent align-middle text-cyan-600 h-8 w-8",
+        "bulma1": "loader has-text-info"
+      }
+    },
+    {
+      "component": 8,
+      "part": 0,
+      "variant": 6,
+      "size": 2,
+      "state": 2,
+      "classes": {
+        "plain": "nebula-spinner nebula-spinner--info nebula-spinner--large is-busy",
+        "bootstrap5": "spinner-border text-info nebula-spinner--large",
+        "tailwind4": "inline-block animate-spin rounded-full border-2 border-current border-r-transparent align-middle text-cyan-600 h-12 w-12 border-4",
+        "bulma1": "loader has-text-info nebula-spinner--large"
+      }
+    },
+    {
+      "component": 8,
+      "part": 0,
+      "variant": 6,
+      "size": 1,
+      "state": 2,
+      "classes": {
+        "plain": "nebula-spinner nebula-spinner--info nebula-spinner--small is-busy",
+        "bootstrap5": "spinner-border text-info spinner-border-sm",
+        "tailwind4": "inline-block animate-spin rounded-full border-2 border-current border-r-transparent align-middle text-cyan-600 h-4 w-4",
+        "bulma1": "loader has-text-info nebula-spinner--small"
+      }
+    },
+    {
+      "component": 8,
+      "part": 0,
+      "variant": 0,
+      "size": 0,
+      "state": 2,
+      "classes": {
+        "plain": "nebula-spinner is-busy",
+        "bootstrap5": "spinner-border text-secondary",
+        "tailwind4": "inline-block animate-spin rounded-full border-2 border-current border-r-transparent align-middle text-gray-600 h-8 w-8",
+        "bulma1": "loader has-text-dark"
+      }
+    },
+    {
+      "component": 8,
+      "part": 0,
+      "variant": 0,
+      "size": 2,
+      "state": 2,
+      "classes": {
+        "plain": "nebula-spinner nebula-spinner--large is-busy",
+        "bootstrap5": "spinner-border text-secondary nebula-spinner--large",
+        "tailwind4": "inline-block animate-spin rounded-full border-2 border-current border-r-transparent align-middle text-gray-600 h-12 w-12 border-4",
+        "bulma1": "loader has-text-dark nebula-spinner--large"
+      }
+    },
+    {
+      "component": 8,
+      "part": 0,
+      "variant": 0,
+      "size": 1,
+      "state": 2,
+      "classes": {
+        "plain": "nebula-spinner nebula-spinner--small is-busy",
+        "bootstrap5": "spinner-border text-secondary spinner-border-sm",
+        "tailwind4": "inline-block animate-spin rounded-full border-2 border-current border-r-transparent align-middle text-gray-600 h-4 w-4",
+        "bulma1": "loader has-text-dark nebula-spinner--small"
+      }
+    },
+    {
+      "component": 8,
+      "part": 0,
+      "variant": 1,
+      "size": 0,
+      "state": 2,
+      "classes": {
+        "plain": "nebula-spinner nebula-spinner--primary is-busy",
+        "bootstrap5": "spinner-border text-primary",
+        "tailwind4": "inline-block animate-spin rounded-full border-2 border-current border-r-transparent align-middle text-blue-600 h-8 w-8",
+        "bulma1": "loader has-text-primary"
+      }
+    },
+    {
+      "component": 8,
+      "part": 0,
+      "variant": 1,
+      "size": 2,
+      "state": 2,
+      "classes": {
+        "plain": "nebula-spinner nebula-spinner--primary nebula-spinner--large is-busy",
+        "bootstrap5": "spinner-border text-primary nebula-spinner--large",
+        "tailwind4": "inline-block animate-spin rounded-full border-2 border-current border-r-transparent align-middle text-blue-600 h-12 w-12 border-4",
+        "bulma1": "loader has-text-primary nebula-spinner--large"
+      }
+    },
+    {
+      "component": 8,
+      "part": 0,
+      "variant": 1,
+      "size": 1,
+      "state": 2,
+      "classes": {
+        "plain": "nebula-spinner nebula-spinner--primary nebula-spinner--small is-busy",
+        "bootstrap5": "spinner-border text-primary spinner-border-sm",
+        "tailwind4": "inline-block animate-spin rounded-full border-2 border-current border-r-transparent align-middle text-blue-600 h-4 w-4",
+        "bulma1": "loader has-text-primary nebula-spinner--small"
+      }
+    },
+    {
+      "component": 8,
+      "part": 0,
+      "variant": 2,
+      "size": 0,
+      "state": 2,
+      "classes": {
+        "plain": "nebula-spinner nebula-spinner--secondary is-busy",
+        "bootstrap5": "spinner-border text-secondary",
+        "tailwind4": "inline-block animate-spin rounded-full border-2 border-current border-r-transparent align-middle text-gray-600 h-8 w-8",
+        "bulma1": "loader has-text-dark"
+      }
+    },
+    {
+      "component": 8,
+      "part": 0,
+      "variant": 2,
+      "size": 2,
+      "state": 2,
+      "classes": {
+        "plain": "nebula-spinner nebula-spinner--secondary nebula-spinner--large is-busy",
+        "bootstrap5": "spinner-border text-secondary nebula-spinner--large",
+        "tailwind4": "inline-block animate-spin rounded-full border-2 border-current border-r-transparent align-middle text-gray-600 h-12 w-12 border-4",
+        "bulma1": "loader has-text-dark nebula-spinner--large"
+      }
+    },
+    {
+      "component": 8,
+      "part": 0,
+      "variant": 2,
+      "size": 1,
+      "state": 2,
+      "classes": {
+        "plain": "nebula-spinner nebula-spinner--secondary nebula-spinner--small is-busy",
+        "bootstrap5": "spinner-border text-secondary spinner-border-sm",
+        "tailwind4": "inline-block animate-spin rounded-full border-2 border-current border-r-transparent align-middle text-gray-600 h-4 w-4",
+        "bulma1": "loader has-text-dark nebula-spinner--small"
+      }
+    },
+    {
+      "component": 8,
+      "part": 0,
+      "variant": 3,
+      "size": 0,
+      "state": 2,
+      "classes": {
+        "plain": "nebula-spinner nebula-spinner--success is-busy",
+        "bootstrap5": "spinner-border text-success",
+        "tailwind4": "inline-block animate-spin rounded-full border-2 border-current border-r-transparent align-middle text-green-600 h-8 w-8",
+        "bulma1": "loader has-text-success"
+      }
+    },
+    {
+      "component": 8,
+      "part": 0,
+      "variant": 3,
+      "size": 2,
+      "state": 2,
+      "classes": {
+        "plain": "nebula-spinner nebula-spinner--success nebula-spinner--large is-busy",
+        "bootstrap5": "spinner-border text-success nebula-spinner--large",
+        "tailwind4": "inline-block animate-spin rounded-full border-2 border-current border-r-transparent align-middle text-green-600 h-12 w-12 border-4",
+        "bulma1": "loader has-text-success nebula-spinner--large"
+      }
+    },
+    {
+      "component": 8,
+      "part": 0,
+      "variant": 3,
+      "size": 1,
+      "state": 2,
+      "classes": {
+        "plain": "nebula-spinner nebula-spinner--success nebula-spinner--small is-busy",
+        "bootstrap5": "spinner-border text-success spinner-border-sm",
+        "tailwind4": "inline-block animate-spin rounded-full border-2 border-current border-r-transparent align-middle text-green-600 h-4 w-4",
+        "bulma1": "loader has-text-success nebula-spinner--small"
+      }
+    },
+    {
+      "component": 8,
+      "part": 0,
+      "variant": 5,
+      "size": 0,
+      "state": 2,
+      "classes": {
+        "plain": "nebula-spinner nebula-spinner--warning is-busy",
+        "bootstrap5": "spinner-border text-warning",
+        "tailwind4": "inline-block animate-spin rounded-full border-2 border-current border-r-transparent align-middle text-amber-500 h-8 w-8",
+        "bulma1": "loader has-text-warning"
+      }
+    },
+    {
+      "component": 8,
+      "part": 0,
+      "variant": 5,
+      "size": 2,
+      "state": 2,
+      "classes": {
+        "plain": "nebula-spinner nebula-spinner--warning nebula-spinner--large is-busy",
+        "bootstrap5": "spinner-border text-warning nebula-spinner--large",
+        "tailwind4": "inline-block animate-spin rounded-full border-2 border-current border-r-transparent align-middle text-amber-500 h-12 w-12 border-4",
+        "bulma1": "loader has-text-warning nebula-spinner--large"
+      }
+    },
+    {
+      "component": 8,
+      "part": 0,
+      "variant": 5,
+      "size": 1,
+      "state": 2,
+      "classes": {
+        "plain": "nebula-spinner nebula-spinner--warning nebula-spinner--small is-busy",
+        "bootstrap5": "spinner-border text-warning spinner-border-sm",
+        "tailwind4": "inline-block animate-spin rounded-full border-2 border-current border-r-transparent align-middle text-amber-500 h-4 w-4",
+        "bulma1": "loader has-text-warning nebula-spinner--small"
+      }
+    },
+    {
+      "component": 12,
+      "part": 4,
+      "variant": 0,
+      "size": 0,
+      "state": 1,
+      "classes": {
+        "plain": "nebula-switch__input is-disabled",
+        "bootstrap5": "form-check-input",
+        "tailwind4": "relative m-0 h-6 w-11 shrink-0 appearance-none rounded-full bg-gray-300 transition-colors checked:bg-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50 after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:transition-transform checked:after:translate-x-5",
+        "bulma1": "nebula-switch__input"
+      }
+    },
+    {
+      "component": 12,
+      "part": 4,
+      "variant": 0,
+      "size": 0,
+      "state": 17,
+      "classes": {
+        "plain": "nebula-switch__input is-disabled is-invalid",
+        "bootstrap5": "form-check-input is-invalid",
+        "tailwind4": "relative m-0 h-6 w-11 shrink-0 appearance-none rounded-full bg-gray-300 transition-colors checked:bg-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50 after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:transition-transform checked:after:translate-x-5 aria-invalid:outline-2 aria-invalid:outline-red-600",
+        "bulma1": "nebula-switch__input is-danger"
+      }
+    },
+    {
+      "component": 12,
+      "part": 4,
+      "variant": 0,
+      "size": 0,
+      "state": 16,
+      "classes": {
+        "plain": "nebula-switch__input is-invalid",
+        "bootstrap5": "form-check-input is-invalid",
+        "tailwind4": "relative m-0 h-6 w-11 shrink-0 appearance-none rounded-full bg-gray-300 transition-colors checked:bg-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50 after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:transition-transform checked:after:translate-x-5 aria-invalid:outline-2 aria-invalid:outline-red-600",
+        "bulma1": "nebula-switch__input is-danger"
+      }
+    },
+    {
+      "component": 12,
+      "part": 4,
+      "variant": 0,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-switch__input",
+        "bootstrap5": "form-check-input",
+        "tailwind4": "relative m-0 h-6 w-11 shrink-0 appearance-none rounded-full bg-gray-300 transition-colors checked:bg-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50 after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:transition-transform checked:after:translate-x-5",
+        "bulma1": "nebula-switch__input"
+      }
+    },
+    {
+      "component": 12,
+      "part": 3,
+      "variant": 0,
+      "size": 0,
+      "state": 1,
+      "classes": {
+        "plain": "nebula-switch__label",
+        "bootstrap5": "form-check-label",
+        "tailwind4": "cursor-pointer",
+        "bulma1": "nebula-switch__label"
+      }
+    },
+    {
+      "component": 12,
+      "part": 3,
+      "variant": 0,
+      "size": 0,
+      "state": 17,
+      "classes": {
+        "plain": "nebula-switch__label",
+        "bootstrap5": "form-check-label",
+        "tailwind4": "cursor-pointer",
+        "bulma1": "nebula-switch__label"
+      }
+    },
+    {
+      "component": 12,
+      "part": 3,
+      "variant": 0,
+      "size": 0,
+      "state": 16,
+      "classes": {
+        "plain": "nebula-switch__label",
+        "bootstrap5": "form-check-label",
+        "tailwind4": "cursor-pointer",
+        "bulma1": "nebula-switch__label"
+      }
+    },
+    {
+      "component": 12,
+      "part": 3,
+      "variant": 0,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-switch__label",
+        "bootstrap5": "form-check-label",
+        "tailwind4": "cursor-pointer",
+        "bulma1": "nebula-switch__label"
+      }
+    },
+    {
+      "component": 12,
+      "part": 0,
+      "variant": 0,
+      "size": 0,
+      "state": 1,
+      "classes": {
+        "plain": "nebula-switch is-disabled",
+        "bootstrap5": "form-check form-switch",
+        "tailwind4": "flex items-start gap-2 text-sm text-gray-900",
+        "bulma1": "field nebula-switch"
+      }
+    },
+    {
+      "component": 12,
+      "part": 0,
+      "variant": 0,
+      "size": 0,
+      "state": 17,
+      "classes": {
+        "plain": "nebula-switch is-disabled is-invalid",
+        "bootstrap5": "form-check form-switch",
+        "tailwind4": "flex items-start gap-2 text-sm text-gray-900",
+        "bulma1": "field nebula-switch"
+      }
+    },
+    {
+      "component": 12,
+      "part": 0,
+      "variant": 0,
+      "size": 0,
+      "state": 16,
+      "classes": {
+        "plain": "nebula-switch is-invalid",
+        "bootstrap5": "form-check form-switch",
+        "tailwind4": "flex items-start gap-2 text-sm text-gray-900",
+        "bulma1": "field nebula-switch"
+      }
+    },
+    {
+      "component": 12,
+      "part": 0,
+      "variant": 0,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-switch",
+        "bootstrap5": "form-check form-switch",
+        "tailwind4": "flex items-start gap-2 text-sm text-gray-900",
+        "bulma1": "field nebula-switch"
+      }
+    },
+    {
+      "component": 15,
+      "part": 10,
+      "variant": 0,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-tabs__list",
+        "bootstrap5": "nav nav-tabs",
+        "tailwind4": "flex flex-wrap gap-1 border-b border-gray-200",
+        "bulma1": "tabs nebula-tabs__list"
+      }
+    },
+    {
+      "component": 15,
+      "part": 12,
+      "variant": 0,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-tabs__panel",
+        "bootstrap5": "p-3 border border-top-0 rounded-bottom",
+        "tailwind4": "border border-t-0 border-gray-200 p-4",
+        "bulma1": "nebula-tabs__panel"
+      }
+    },
+    {
+      "component": 15,
+      "part": 0,
+      "variant": 0,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-tabs",
+        "bootstrap5": "nebula-tabs",
+        "tailwind4": "w-full",
+        "bulma1": "nebula-tabs"
+      }
+    },
+    {
+      "component": 15,
+      "part": 11,
+      "variant": 0,
+      "size": 0,
+      "state": 1,
+      "classes": {
+        "plain": "nebula-tabs__tab is-disabled",
+        "bootstrap5": "nav-link disabled",
+        "tailwind4": "rounded-t-md px-4 py-2 text-sm font-medium text-gray-600 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
+        "bulma1": "nebula-tabs__tab is-disabled"
+      }
+    },
+    {
+      "component": 15,
+      "part": 11,
+      "variant": 0,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-tabs__tab",
+        "bootstrap5": "nav-link",
+        "tailwind4": "rounded-t-md px-4 py-2 text-sm font-medium text-gray-600 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
+        "bulma1": "nebula-tabs__tab"
+      }
+    },
+    {
+      "component": 15,
+      "part": 11,
+      "variant": 0,
+      "size": 0,
+      "state": 8,
+      "classes": {
+        "plain": "nebula-tabs__tab is-selected",
+        "bootstrap5": "nav-link active",
+        "tailwind4": "rounded-t-md px-4 py-2 text-sm font-medium text-gray-600 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50 border-b-2 border-blue-600 text-blue-600",
+        "bulma1": "nebula-tabs__tab is-active"
+      }
+    },
+    {
+      "component": 14,
+      "part": 4,
+      "variant": 0,
+      "size": 0,
+      "state": 1,
+      "classes": {
+        "plain": "nebula-text-area__input is-disabled",
+        "bootstrap5": "form-control",
+        "tailwind4": "block min-h-20 w-full resize-y rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm outline-none transition-colors placeholder:text-gray-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:opacity-70",
+        "bulma1": "textarea"
+      }
+    },
+    {
+      "component": 14,
+      "part": 4,
+      "variant": 0,
+      "size": 0,
+      "state": 17,
+      "classes": {
+        "plain": "nebula-text-area__input is-disabled is-invalid",
+        "bootstrap5": "form-control is-invalid",
+        "tailwind4": "block min-h-20 w-full resize-y rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm outline-none transition-colors placeholder:text-gray-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:opacity-70 aria-invalid:border-red-600 aria-invalid:focus:border-red-600 aria-invalid:focus:ring-red-600/20",
+        "bulma1": "textarea is-danger"
+      }
+    },
+    {
+      "component": 14,
+      "part": 4,
+      "variant": 0,
+      "size": 0,
+      "state": 16,
+      "classes": {
+        "plain": "nebula-text-area__input is-invalid",
+        "bootstrap5": "form-control is-invalid",
+        "tailwind4": "block min-h-20 w-full resize-y rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm outline-none transition-colors placeholder:text-gray-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:opacity-70 aria-invalid:border-red-600 aria-invalid:focus:border-red-600 aria-invalid:focus:ring-red-600/20",
+        "bulma1": "textarea is-danger"
+      }
+    },
+    {
+      "component": 14,
+      "part": 4,
+      "variant": 0,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-text-area__input",
+        "bootstrap5": "form-control",
+        "tailwind4": "block min-h-20 w-full resize-y rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm outline-none transition-colors placeholder:text-gray-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:opacity-70",
+        "bulma1": "textarea"
+      }
+    },
+    {
+      "component": 14,
+      "part": 3,
+      "variant": 0,
+      "size": 0,
+      "state": 1,
+      "classes": {
+        "plain": "nebula-text-area__label",
+        "bootstrap5": "form-label",
+        "tailwind4": "block text-sm font-medium text-gray-900",
+        "bulma1": "label"
+      }
+    },
+    {
+      "component": 14,
+      "part": 3,
+      "variant": 0,
+      "size": 0,
+      "state": 17,
+      "classes": {
+        "plain": "nebula-text-area__label",
+        "bootstrap5": "form-label",
+        "tailwind4": "block text-sm font-medium text-gray-900",
+        "bulma1": "label"
+      }
+    },
+    {
+      "component": 14,
+      "part": 3,
+      "variant": 0,
+      "size": 0,
+      "state": 16,
+      "classes": {
+        "plain": "nebula-text-area__label",
+        "bootstrap5": "form-label",
+        "tailwind4": "block text-sm font-medium text-gray-900",
+        "bulma1": "label"
+      }
+    },
+    {
+      "component": 14,
+      "part": 3,
+      "variant": 0,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-text-area__label",
+        "bootstrap5": "form-label",
+        "tailwind4": "block text-sm font-medium text-gray-900",
+        "bulma1": "label"
+      }
+    },
+    {
+      "component": 14,
+      "part": 0,
+      "variant": 0,
+      "size": 0,
+      "state": 1,
+      "classes": {
+        "plain": "nebula-text-area is-disabled",
+        "bootstrap5": "mb-3",
+        "tailwind4": "space-y-1.5",
+        "bulma1": "field"
+      }
+    },
+    {
+      "component": 14,
+      "part": 0,
+      "variant": 0,
+      "size": 0,
+      "state": 17,
+      "classes": {
+        "plain": "nebula-text-area is-disabled is-invalid",
+        "bootstrap5": "mb-3",
+        "tailwind4": "space-y-1.5",
+        "bulma1": "field"
+      }
+    },
+    {
+      "component": 14,
+      "part": 0,
+      "variant": 0,
+      "size": 0,
+      "state": 16,
+      "classes": {
+        "plain": "nebula-text-area is-invalid",
+        "bootstrap5": "mb-3",
+        "tailwind4": "space-y-1.5",
+        "bulma1": "field"
+      }
+    },
+    {
+      "component": 14,
+      "part": 0,
+      "variant": 0,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-text-area",
+        "bootstrap5": "mb-3",
+        "tailwind4": "space-y-1.5",
+        "bulma1": "field"
+      }
+    },
+    {
+      "component": 2,
+      "part": 4,
+      "variant": 0,
+      "size": 0,
+      "state": 1,
+      "classes": {
+        "plain": "nebula-text-input__input is-disabled",
+        "bootstrap5": "form-control",
+        "tailwind4": "block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm outline-none transition-colors placeholder:text-gray-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:opacity-70",
+        "bulma1": "input"
+      }
+    },
+    {
+      "component": 2,
+      "part": 4,
+      "variant": 0,
+      "size": 0,
+      "state": 17,
+      "classes": {
+        "plain": "nebula-text-input__input is-disabled is-invalid",
+        "bootstrap5": "form-control is-invalid",
+        "tailwind4": "block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm outline-none transition-colors placeholder:text-gray-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:opacity-70 aria-invalid:border-red-600 aria-invalid:focus:border-red-600 aria-invalid:focus:ring-red-600/20",
+        "bulma1": "input is-danger"
+      }
+    },
+    {
+      "component": 2,
+      "part": 4,
+      "variant": 0,
+      "size": 0,
+      "state": 16,
+      "classes": {
+        "plain": "nebula-text-input__input is-invalid",
+        "bootstrap5": "form-control is-invalid",
+        "tailwind4": "block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm outline-none transition-colors placeholder:text-gray-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:opacity-70 aria-invalid:border-red-600 aria-invalid:focus:border-red-600 aria-invalid:focus:ring-red-600/20",
+        "bulma1": "input is-danger"
+      }
+    },
+    {
+      "component": 2,
+      "part": 4,
+      "variant": 0,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-text-input__input",
+        "bootstrap5": "form-control",
+        "tailwind4": "block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm outline-none transition-colors placeholder:text-gray-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:opacity-70",
+        "bulma1": "input"
+      }
+    },
+    {
+      "component": 2,
+      "part": 3,
+      "variant": 0,
+      "size": 0,
+      "state": 1,
+      "classes": {
+        "plain": "nebula-text-input__label",
+        "bootstrap5": "form-label",
+        "tailwind4": "block text-sm font-medium text-gray-900",
+        "bulma1": "label"
+      }
+    },
+    {
+      "component": 2,
+      "part": 3,
+      "variant": 0,
+      "size": 0,
+      "state": 17,
+      "classes": {
+        "plain": "nebula-text-input__label",
+        "bootstrap5": "form-label",
+        "tailwind4": "block text-sm font-medium text-gray-900",
+        "bulma1": "label"
+      }
+    },
+    {
+      "component": 2,
+      "part": 3,
+      "variant": 0,
+      "size": 0,
+      "state": 16,
+      "classes": {
+        "plain": "nebula-text-input__label",
+        "bootstrap5": "form-label",
+        "tailwind4": "block text-sm font-medium text-gray-900",
+        "bulma1": "label"
+      }
+    },
+    {
+      "component": 2,
+      "part": 3,
+      "variant": 0,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-text-input__label",
+        "bootstrap5": "form-label",
+        "tailwind4": "block text-sm font-medium text-gray-900",
+        "bulma1": "label"
+      }
+    },
+    {
+      "component": 2,
+      "part": 0,
+      "variant": 0,
+      "size": 0,
+      "state": 1,
+      "classes": {
+        "plain": "nebula-text-input is-disabled",
+        "bootstrap5": "mb-3",
+        "tailwind4": "space-y-1.5",
+        "bulma1": "field"
+      }
+    },
+    {
+      "component": 2,
+      "part": 0,
+      "variant": 0,
+      "size": 0,
+      "state": 17,
+      "classes": {
+        "plain": "nebula-text-input is-disabled is-invalid",
+        "bootstrap5": "mb-3",
+        "tailwind4": "space-y-1.5",
+        "bulma1": "field"
+      }
+    },
+    {
+      "component": 2,
+      "part": 0,
+      "variant": 0,
+      "size": 0,
+      "state": 16,
+      "classes": {
+        "plain": "nebula-text-input is-invalid",
+        "bootstrap5": "mb-3",
+        "tailwind4": "space-y-1.5",
+        "bulma1": "field"
+      }
+    },
+    {
+      "component": 2,
+      "part": 0,
+      "variant": 0,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-text-input",
+        "bootstrap5": "mb-3",
+        "tailwind4": "space-y-1.5",
+        "bulma1": "field"
+      }
+    },
+    {
+      "component": 16,
+      "part": 2,
+      "variant": 0,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-tooltip__content",
+        "bootstrap5": "nebula-tooltip__content",
+        "tailwind4": "rounded-md bg-gray-950 px-2 py-1 text-xs text-white shadow-lg",
+        "bulma1": "nebula-tooltip__content"
+      }
+    },
+    {
+      "component": 16,
+      "part": 0,
+      "variant": 0,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-tooltip",
+        "bootstrap5": "d-inline-flex",
+        "tailwind4": "relative inline-flex",
+        "bulma1": "is-inline-flex"
+      }
+    },
+    {
+      "component": 16,
+      "part": 1,
+      "variant": 0,
+      "size": 0,
+      "state": 0,
+      "classes": {
+        "plain": "nebula-tooltip__trigger",
+        "bootstrap5": "",
+        "tailwind4": "",
+        "bulma1": ""
+      }
+    }
+  ]
+}
