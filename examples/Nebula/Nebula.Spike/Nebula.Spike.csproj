@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <NebulaCssFramework Condition="'$(NebulaCssFramework)' == ''">Plain</NebulaCssFramework>
+    <NebulaCssFrameworkVersion Condition="'$(NebulaCssFrameworkVersion)' == '' and '$(NebulaCssFramework)' == 'Plain'">0</NebulaCssFrameworkVersion>
+    <NebulaCssFrameworkVersion Condition="'$(NebulaCssFrameworkVersion)' == '' and '$(NebulaCssFramework)' == 'Bootstrap'">5</NebulaCssFrameworkVersion>
+    <NebulaCssFrameworkVersion Condition="'$(NebulaCssFrameworkVersion)' == '' and '$(NebulaCssFramework)' == 'Tailwind'">4</NebulaCssFrameworkVersion>
+    <NebulaCssFrameworkVersion Condition="'$(NebulaCssFrameworkVersion)' == '' and '$(NebulaCssFramework)' == 'Bulma'">1</NebulaCssFrameworkVersion>
+    <DefineConstants Condition="'$(NebulaCssFramework)' == 'Plain'">$(DefineConstants);NEBULA_PLAIN</DefineConstants>
+    <DefineConstants Condition="'$(NebulaCssFramework)' == 'Bootstrap'">$(DefineConstants);NEBULA_BOOTSTRAP</DefineConstants>
+    <DefineConstants Condition="'$(NebulaCssFramework)' == 'Tailwind'">$(DefineConstants);NEBULA_TAILWIND</DefineConstants>
+    <DefineConstants Condition="'$(NebulaCssFramework)' == 'Bulma'">$(DefineConstants);NEBULA_BULMA</DefineConstants>
+
+  </PropertyGroup>
+
+
+  <ItemGroup Condition="'$(NebulaUseProjectReference)' == 'true'">
+    <ProjectReference Include="..\..\..\src\CSteroid\CSteroid.Nebula\CSteroid.Nebula.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(NebulaUseProjectReference)' != 'true'">
+    <PackageReference Include="CSteroid.Nebula" Version="1.0.0-m2" />
+  </ItemGroup>
+
+  <Import Project="..\..\..\src\CSteroid\CSteroid.Nebula\CSteroid.Nebula.ProjectReference.targets"
+          Condition="'$(NebulaUseProjectReference)' == 'true'" />
+
+</Project>

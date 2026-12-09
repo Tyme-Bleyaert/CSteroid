@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="/" />
+    <link rel="icon" href="data:," />
+    @if (FrameworkHref is string frameworkHref)
+    {
+        <link rel="stylesheet" href="@frameworkHref" />
+    }
+    <NebulaStyles />
+    <link rel="stylesheet" href="@AppHref" />
+    <HeadOutlet @rendermode="InteractiveServer" />
+    <title>Nebula M2 components</title>
+</head>
+<body>
+    <Routes @rendermode="InteractiveServer" />
+    <script src="_framework/blazor.web.js"></script>
+</body>
+</html>
+
+@code {
+    private string? FrameworkStylesheet =>
+#if NEBULA_BOOTSTRAP
+        "bootstrap/bootstrap.min.css";
+#elif NEBULA_BULMA
+        "bulma/bulma.min.css";
+#else
+        null;
+#endif
+
+    private string? FrameworkHref =>
+#if NET10_0
+        FrameworkStylesheet is null ? null : Assets[FrameworkStylesheet];
+#else
+        FrameworkStylesheet;
+#endif
+
+    private string AppHref =>
+#if NET10_0
+        Assets["app.css"];
+#else
+        "app.css";
+#endif
+}

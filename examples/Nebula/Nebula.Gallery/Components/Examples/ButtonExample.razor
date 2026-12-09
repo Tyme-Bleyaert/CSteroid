@@ -1,0 +1,18 @@
+<div class="example-stack">
+    <div class="example-row">
+        <NebulaButton Variant="NebulaVariant.Primary" OnClick="IncrementClickCount">Save changes</NebulaButton>
+        <NebulaButton Variant="NebulaVariant.Secondary" Size="NebulaSize.Small">Small action</NebulaButton>
+        <NebulaButton Variant="NebulaVariant.Danger" Disabled="true">Disabled</NebulaButton>
+        <NebulaButton Variant="NebulaVariant.Info" Busy="true">Saving</NebulaButton>
+    </div>
+    <output id="button-click-count" class="example-output">Save clicks: @_clickCount</output>
+</div>
+
+@code {
+    private int _clickCount;
+
+    private void IncrementClickCount()
+    {
+        _clickCount++;
+    }
+}

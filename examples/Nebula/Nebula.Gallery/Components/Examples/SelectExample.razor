@@ -1,0 +1,12 @@
+<div class="example-stack">
+    <NebulaSelect @bind-Value="_theme" Label="Theme" Placeholder="Choose a theme">
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="system">System</option>
+    </NebulaSelect>
+    <output id="select-value" class="example-output">Selected theme: @_theme</output>
+</div>
+
+@code {
+    private string? _theme = "light";
+}

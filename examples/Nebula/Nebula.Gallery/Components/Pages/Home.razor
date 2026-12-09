@@ -1,0 +1,33 @@
+@page "/"
+@inject GalleryComponentCatalog Catalog
+
+<PageTitle>Nebula components</PageTitle>
+
+<section class="gallery-hero">
+    <span class="gallery-eyebrow">Blazor components, your design system</span>
+    <h1>One component API. Four ways to style it.</h1>
+    <p>Explore accessible Nebula components with Plain CSS, Bootstrap 5, Tailwind 4, and Bulma 1. Switch frameworks at any time and compare the same live examples.</p>
+    <a class="gallery-hero-action" href="/components/button">Explore components</a>
+</section>
+
+<section class="gallery-home-section" aria-labelledby="components-heading">
+    <div class="gallery-section-heading">
+        <h2 id="components-heading">Components</h2>
+        <span>@Catalog.Components.Count available</span>
+    </div>
+    <div class="gallery-component-grid">
+        @foreach (var component in Catalog.Components)
+        {
+            <a class="gallery-component-card" href="@($"/components/{component.Slug}")">
+                <span class="gallery-component-card-name">@component.Name</span>
+                <span class="gallery-component-card-description">@component.Description</span>
+                <span class="gallery-component-card-link">View example <span aria-hidden="true">→</span></span>
+            </a>
+        }
+    </div>
+</section>
+
+<section class="gallery-home-note" aria-labelledby="selection-heading">
+    <h2 id="selection-heading">Build-time selection for your app</h2>
+    <p>This gallery switches profiles for comparison. A normal Nebula application selects one framework during compilation and calls <code>AddNebula()</code>, so it ships only its selected generated profile.</p>
+</section>

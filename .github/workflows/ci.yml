@@ -19,7 +19,7 @@ concurrency:
 jobs:
   build-test:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
 
     steps:
       - name: Checkout
@@ -31,19 +31,151 @@ jobs:
         uses: actions/setup-dotnet@v6
         with:
           dotnet-version: |
+            8.0.x
             10.0.x
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            src/CSteroid/CSteroid.Nebula/package-lock.json
+            src/CSteroid/CSteroid.Nebula.BrowserBenchmarks/package-lock.json
+            examples/Nebula/Nebula.Spike/package-lock.json
+
+      - name: Install Nebula catalog dependencies
+        working-directory: src/CSteroid/CSteroid.Nebula
+        run: npm ci --no-audit --no-fund
+
+      - name: Install browser benchmark dependencies
+        working-directory: src/CSteroid/CSteroid.Nebula.BrowserBenchmarks
+        run: npm ci --no-audit --no-fund
+
+      - name: Verify Nebula catalog and CSS
+        working-directory: src/CSteroid/CSteroid.Nebula
+        run: npm run test:catalog && npm run test:release && npm run check:css
 
       - name: Restore
         run: dotnet restore src/CSteroid/CSteroid.slnx
 
-      - name: Restore examples
-        run: dotnet restore examples/Examples.slnx
-
       - name: Build
         run: dotnet build src/CSteroid/CSteroid.slnx -c Release --no-restore -p:ContinuousIntegrationBuild=true
+
+      - name: Pack Nebula M2
+        run: dotnet pack src/CSteroid/CSteroid.Nebula/CSteroid.Nebula.csproj -c Release --no-restore -p:packable=true -p:Version=1.0.0-m2 -o artifacts/nebula-m2/packages
+
+      - name: Inspect Nebula M2 package
+        run: |
+          set -euo pipefail
+          unzip -Z1 artifacts/nebula-m2/packages/CSteroid.Nebula.1.0.0-m2.nupkg | grep -Fx lib/net8.0/CSteroid.Nebula.dll
+          unzip -Z1 artifacts/nebula-m2/packages/CSteroid.Nebula.1.0.0-m2.nupkg | grep -Fx lib/net10.0/CSteroid.Nebula.dll
+          unzip -Z1 artifacts/nebula-m2/packages/CSteroid.Nebula.1.0.0-m2.nupkg | grep -Fx analyzers/dotnet/cs/CSteroid.Nebula.Generator.dll
+          unzip -Z1 artifacts/nebula-m2/packages/CSteroid.Nebula.1.0.0-m2.nupkg | grep -Fx analyzers/dotnet/cs/CSteroid.Nebula.CodeFixes.dll
+          unzip -Z1 artifacts/nebula-m2/packages/CSteroid.Nebula.1.0.0-m2.nupkg | grep -Fx buildTransitive/CSteroid.Nebula.targets
+          unzip -Z1 artifacts/nebula-m2/packages/CSteroid.Nebula.1.0.0-m2.nupkg | grep -Fx buildTransitive/CSteroid.Nebula.Detection.props
+          unzip -Z1 artifacts/nebula-m2/packages/CSteroid.Nebula.1.0.0-m2.nupkg | grep -Fx staticwebassets/css/nebula.plain.css
+          unzip -Z1 artifacts/nebula-m2/packages/CSteroid.Nebula.1.0.0-m2.nupkg | grep -Fx staticwebassets/css/nebula.bootstrap5.css
+          unzip -Z1 artifacts/nebula-m2/packages/CSteroid.Nebula.1.0.0-m2.nupkg | grep -Fx staticwebassets/css/nebula.tailwind4.css
+          unzip -Z1 artifacts/nebula-m2/packages/CSteroid.Nebula.1.0.0-m2.nupkg | grep -Fx staticwebassets/css/nebula.bulma1.css
+          unzip -Z1 artifacts/nebula-m2/packages/CSteroid.Nebula.1.0.0-m2.nupkg | grep -Fx staticwebassets/NebulaModal.razor.js
+          unzip -p artifacts/nebula-m2/packages/CSteroid.Nebula.1.0.0-m2.nupkg CSteroid.Nebula.nuspec | grep -F 'id="TailwindMerge.NET" version="1.5.0"'
+          ! unzip -Z1 artifacts/nebula-m2/packages/CSteroid.Nebula.1.0.0-m2.nupkg | grep -E '(^|/)CSteroid\.Generator'
+          ! unzip -p artifacts/nebula-m2/packages/CSteroid.Nebula.1.0.0-m2.nupkg CSteroid.Nebula.nuspec | grep -E 'id="CSteroid\.(Core|Generator)'
+          ! unzip -p artifacts/nebula-m2/packages/CSteroid.Nebula.1.0.0-m2.nupkg buildTransitive/CSteroid.Nebula.targets | grep -F 'NebulaAnalyzerDirectory'
+
+      - name: Measure Nebula publish-size delta
+        run: node src/CSteroid/CSteroid.Nebula/scripts/measure-publish-size.mjs --package artifacts/nebula-m2/packages/CSteroid.Nebula.1.0.0-m2.nupkg --package-version 1.0.0-m2
+
+      - name: Verify Nebula release budgets
+        run: node src/CSteroid/CSteroid.Nebula/scripts/check-release-budgets.mjs --package artifacts/nebula-m2/packages/CSteroid.Nebula.1.0.0-m2.nupkg --publish-report artifacts/nebula-m6/publish-size/report.json
+
+      - name: Verify Native AOT profiles
+        run: node src/CSteroid/CSteroid.Nebula/scripts/verify-native-aot.mjs --package artifacts/nebula-m2/packages/CSteroid.Nebula.1.0.0-m2.nupkg --package-version 1.0.0-m2 --rid linux-x64
+
+      - name: Verify Nebula M2 real consumers
+        run: node examples/Nebula/verify-m2-consumers.mjs
+
+      - name: Restore examples
+        run: dotnet restore examples/Examples.slnx
 
       - name: Build examples
         run: dotnet build examples/Examples.slnx -c Release --no-restore -p:ContinuousIntegrationBuild=true
 
       - name: Test
         run: dotnet test src/CSteroid/CSteroid.slnx -c Release --no-build --verbosity normal
+
+      - name: Install browser checks
+        working-directory: examples/Nebula/Nebula.Spike
+        run: npm ci --no-audit --no-fund
+
+      - name: Install browsers
+        working-directory: examples/Nebula/Nebula.Spike
+        run: npx playwright install --with-deps chromium firefox webkit
+
+      - name: Verify trimmed WebAssembly publish in Chromium
+        working-directory: src/CSteroid/CSteroid.Nebula.BrowserBenchmarks
+        run: npm run verify:publish
+
+      - name: Verify Nebula net10 in real browsers
+        working-directory: examples/Nebula/Nebula.Spike
+        run: npm run verify:browser
+
+      - name: Verify Nebula net8 in real browsers
+        working-directory: examples/Nebula/Nebula.Spike
+        run: NEBULA_TFM=net8.0 npm run verify:browser
+
+      - name: Upload Nebula browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nebula-m2-browser
+          path: artifacts/nebula-m2-browser/
+          if-no-files-found: ignore
+
+  visual-regression:
+    runs-on: windows-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: examples/Nebula/Nebula.Spike/package-lock.json
+
+      - name: Install gallery dependencies
+        working-directory: examples/Nebula/Nebula.Spike
+        run: npm ci --no-audit --no-fund
+
+      - name: Install Chromium
+        working-directory: examples/Nebula/Nebula.Spike
+        run: npx playwright install chromium
+
+      - name: Restore examples
+        run: dotnet restore examples/Examples.slnx
+
+      - name: Verify gallery visual baselines
+        working-directory: examples/Nebula/Nebula.Spike
+        env:
+          NEBULA_BROWSER: chromium
+        run: npm run verify:browser -- --visual
+
+      - name: Upload visual failure evidence
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nebula-visual-failure
+          path: artifacts/nebula-m2-browser/net10.0/
+          if-no-files-found: ignore

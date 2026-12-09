@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <NebulaCssFramework>Plain</NebulaCssFramework>
+    <NebulaCssFrameworkVersion>0</NebulaCssFrameworkVersion>
+
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="10.0.15" />
+    <ProjectReference Include="..\Nebula.BrowserBenchmarks.Client\Nebula.BrowserBenchmarks.Client.csproj" />
+  </ItemGroup>
+
+  <Import Project="..\..\CSteroid.Nebula\CSteroid.Nebula.ProjectReference.targets" />
+
+</Project>

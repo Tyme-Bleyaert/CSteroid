@@ -1,0 +1,26 @@
+@namespace CSteroid.Nebula
+@inherits NebulaStyledComponent
+
+<span @attributes="AdditionalAttributes"
+      class="@RootClasses"
+      style="@Style"
+      tabindex="0"
+      aria-describedby="@TooltipId"
+      data-nebula-component="tooltip"
+      data-nebula-part="root"
+      data-nebula-state="none">
+    <span class="@TriggerClasses"
+          data-nebula-component="tooltip"
+          data-nebula-part="trigger"
+          data-nebula-state="none">
+        @ChildContent
+    </span>
+    <span id="@TooltipId"
+          role="tooltip"
+          class="@ContentClasses"
+          data-nebula-component="tooltip"
+          data-nebula-part="content"
+          data-nebula-state="none">
+        @Text
+    </span>
+</span>

@@ -33,7 +33,6 @@ dotnet pack src/CSteroid/CSteroid.Generator.EFCore/CSteroid.Generator.EFCore.csp
 
 ## Rules
 
-- Use the `code-graph-rag` MCP server for "where is X defined/used" before broad repo scans.
 - Do not change attribute constructor signatures — they are the public API.
 - Core and generators compile against `netstandard2.0`; modern framework targets belong in dedicated adapters such as `CSteroid.BlazorValidator`.
 - Keep generator output deterministic: sort collections with `StringComparer.Ordinal`.

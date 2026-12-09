@@ -5,6 +5,9 @@
   <Project Path="CSteroid.Benchmarks/CSteroid.Benchmarks.csproj" />
   <Project Path="CSteroid.Core/CSteroid.Core.csproj" />
   <Project Path="CSteroid.BlazorValidator/CSteroid.BlazorValidator.csproj" />
+  <Project Path="CSteroid.Nebula/CSteroid.Nebula.csproj" />
+  <Project Path="CSteroid.Nebula.Generator/CSteroid.Nebula.Generator.csproj" />
+  <Project Path="CSteroid.Nebula.CodeFixes/CSteroid.Nebula.CodeFixes.csproj" />
   <Project Path="CSteroid.Orm/CSteroid.Orm.csproj" />
   <Project Path="CSteroid.Medium/CSteroid.Medium.csproj" />
   <Project Path="CSteroid.Generator/CSteroid.Generator.csproj" />
@@ -29,6 +32,8 @@
   <Project Path="CSteroid.Generator.Medium.Tests/CSteroid.Generator.Medium.Tests.csproj" />
   <Project Path="CSteroid.Generator.Validation.Tests/CSteroid.Generator.Validation.Tests.csproj" />
   <Project Path="CSteroid.Blazor.Tests/CSteroid.Blazor.Tests.csproj" />
+  <Project Path="CSteroid.Nebula.Tests/CSteroid.Nebula.Tests.csproj" />
+  <Project Path="CSteroid.Nebula.Generator.Tests/CSteroid.Nebula.Generator.Tests.csproj" />
   <Project Path="CSteroid/CSteroid.csproj" />
 
 </Solution>

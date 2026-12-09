@@ -1,0 +1,271 @@
+rounded-lg border px-4 py-3 text-sm border-red-200 bg-red-50 text-red-800
+rounded-lg border px-4 py-3 text-sm border-cyan-200 bg-cyan-50 text-cyan-800
+rounded-lg border px-4 py-3 text-sm border-gray-200 bg-gray-50 text-gray-800
+rounded-lg border px-4 py-3 text-sm border-blue-200 bg-blue-50 text-blue-800
+rounded-lg border px-4 py-3 text-sm border-gray-300 bg-gray-100 text-gray-800
+rounded-lg border px-4 py-3 text-sm border-green-200 bg-green-50 text-green-800
+rounded-lg border px-4 py-3 text-sm border-amber-200 bg-amber-50 text-amber-900
+inline-flex items-center justify-center rounded-full font-medium bg-red-100 text-red-800 px-2.5 py-0.5 text-xs
+inline-flex items-center justify-center rounded-full font-medium bg-red-100 text-red-800 px-3 py-1 text-sm
+inline-flex items-center justify-center rounded-full font-medium bg-red-100 text-red-800 px-2 py-0.5 text-[0.625rem]
+inline-flex items-center justify-center rounded-full font-medium bg-cyan-100 text-cyan-800 px-2.5 py-0.5 text-xs
+inline-flex items-center justify-center rounded-full font-medium bg-cyan-100 text-cyan-800 px-3 py-1 text-sm
+inline-flex items-center justify-center rounded-full font-medium bg-cyan-100 text-cyan-800 px-2 py-0.5 text-[0.625rem]
+inline-flex items-center justify-center rounded-full font-medium bg-gray-100 text-gray-800 px-2.5 py-0.5 text-xs
+inline-flex items-center justify-center rounded-full font-medium bg-gray-100 text-gray-800 px-3 py-1 text-sm
+inline-flex items-center justify-center rounded-full font-medium bg-gray-100 text-gray-800 px-2 py-0.5 text-[0.625rem]
+inline-flex items-center justify-center rounded-full font-medium bg-blue-100 text-blue-800 px-2.5 py-0.5 text-xs
+inline-flex items-center justify-center rounded-full font-medium bg-blue-100 text-blue-800 px-3 py-1 text-sm
+inline-flex items-center justify-center rounded-full font-medium bg-blue-100 text-blue-800 px-2 py-0.5 text-[0.625rem]
+inline-flex items-center justify-center rounded-full font-medium bg-gray-600 text-white px-2.5 py-0.5 text-xs
+inline-flex items-center justify-center rounded-full font-medium bg-gray-600 text-white px-3 py-1 text-sm
+inline-flex items-center justify-center rounded-full font-medium bg-gray-600 text-white px-2 py-0.5 text-[0.625rem]
+inline-flex items-center justify-center rounded-full font-medium bg-green-100 text-green-800 px-2.5 py-0.5 text-xs
+inline-flex items-center justify-center rounded-full font-medium bg-green-100 text-green-800 px-3 py-1 text-sm
+inline-flex items-center justify-center rounded-full font-medium bg-green-100 text-green-800 px-2 py-0.5 text-[0.625rem]
+inline-flex items-center justify-center rounded-full font-medium bg-amber-100 text-amber-800 px-2.5 py-0.5 text-xs
+inline-flex items-center justify-center rounded-full font-medium bg-amber-100 text-amber-800 px-3 py-1 text-sm
+inline-flex items-center justify-center rounded-full font-medium bg-amber-100 text-amber-800 px-2 py-0.5 text-[0.625rem]
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-red-600 text-white hover:bg-red-700 min-h-10 px-4 py-2 text-sm aria-busy:cursor-wait
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-red-600 text-white hover:bg-red-700 min-h-10 px-4 py-2 text-sm
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-red-600 text-white hover:bg-red-700 min-h-10 px-4 py-2 text-sm aria-busy:cursor-wait
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-red-600 text-white hover:bg-red-700 min-h-10 px-4 py-2 text-sm
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-red-600 text-white hover:bg-red-700 min-h-12 px-6 py-3 text-lg aria-busy:cursor-wait
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-red-600 text-white hover:bg-red-700 min-h-12 px-6 py-3 text-lg
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-red-600 text-white hover:bg-red-700 min-h-12 px-6 py-3 text-lg aria-busy:cursor-wait
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-red-600 text-white hover:bg-red-700 min-h-12 px-6 py-3 text-lg
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-red-600 text-white hover:bg-red-700 min-h-8 px-3 py-1.5 text-xs aria-busy:cursor-wait
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-red-600 text-white hover:bg-red-700 min-h-8 px-3 py-1.5 text-xs
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-red-600 text-white hover:bg-red-700 min-h-8 px-3 py-1.5 text-xs aria-busy:cursor-wait
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-red-600 text-white hover:bg-red-700 min-h-8 px-3 py-1.5 text-xs
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-cyan-600 text-white hover:bg-cyan-700 min-h-10 px-4 py-2 text-sm aria-busy:cursor-wait
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-cyan-600 text-white hover:bg-cyan-700 min-h-10 px-4 py-2 text-sm
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-cyan-600 text-white hover:bg-cyan-700 min-h-10 px-4 py-2 text-sm aria-busy:cursor-wait
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-cyan-600 text-white hover:bg-cyan-700 min-h-10 px-4 py-2 text-sm
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-cyan-600 text-white hover:bg-cyan-700 min-h-12 px-6 py-3 text-lg aria-busy:cursor-wait
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-cyan-600 text-white hover:bg-cyan-700 min-h-12 px-6 py-3 text-lg
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-cyan-600 text-white hover:bg-cyan-700 min-h-12 px-6 py-3 text-lg aria-busy:cursor-wait
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-cyan-600 text-white hover:bg-cyan-700 min-h-12 px-6 py-3 text-lg
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-cyan-600 text-white hover:bg-cyan-700 min-h-8 px-3 py-1.5 text-xs aria-busy:cursor-wait
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-cyan-600 text-white hover:bg-cyan-700 min-h-8 px-3 py-1.5 text-xs
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-cyan-600 text-white hover:bg-cyan-700 min-h-8 px-3 py-1.5 text-xs aria-busy:cursor-wait
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-cyan-600 text-white hover:bg-cyan-700 min-h-8 px-3 py-1.5 text-xs
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-gray-300 bg-white text-gray-900 hover:bg-gray-100 min-h-10 px-4 py-2 text-sm aria-busy:cursor-wait
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-gray-300 bg-white text-gray-900 hover:bg-gray-100 min-h-10 px-4 py-2 text-sm
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-gray-300 bg-white text-gray-900 hover:bg-gray-100 min-h-10 px-4 py-2 text-sm aria-busy:cursor-wait
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-gray-300 bg-white text-gray-900 hover:bg-gray-100 min-h-10 px-4 py-2 text-sm
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-gray-300 bg-white text-gray-900 hover:bg-gray-100 min-h-12 px-6 py-3 text-lg aria-busy:cursor-wait
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-gray-300 bg-white text-gray-900 hover:bg-gray-100 min-h-12 px-6 py-3 text-lg
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-gray-300 bg-white text-gray-900 hover:bg-gray-100 min-h-12 px-6 py-3 text-lg aria-busy:cursor-wait
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-gray-300 bg-white text-gray-900 hover:bg-gray-100 min-h-12 px-6 py-3 text-lg
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-gray-300 bg-white text-gray-900 hover:bg-gray-100 min-h-8 px-3 py-1.5 text-xs aria-busy:cursor-wait
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-gray-300 bg-white text-gray-900 hover:bg-gray-100 min-h-8 px-3 py-1.5 text-xs
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-gray-300 bg-white text-gray-900 hover:bg-gray-100 min-h-8 px-3 py-1.5 text-xs aria-busy:cursor-wait
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-gray-300 bg-white text-gray-900 hover:bg-gray-100 min-h-8 px-3 py-1.5 text-xs
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-blue-600 text-white hover:bg-blue-700 min-h-10 px-4 py-2 text-sm aria-busy:cursor-wait
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-blue-600 text-white hover:bg-blue-700 min-h-10 px-4 py-2 text-sm
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-blue-600 text-white hover:bg-blue-700 min-h-10 px-4 py-2 text-sm aria-busy:cursor-wait
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-blue-600 text-white hover:bg-blue-700 min-h-10 px-4 py-2 text-sm
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-blue-600 text-white hover:bg-blue-700 min-h-12 px-6 py-3 text-lg aria-busy:cursor-wait
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-blue-600 text-white hover:bg-blue-700 min-h-12 px-6 py-3 text-lg
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-blue-600 text-white hover:bg-blue-700 min-h-12 px-6 py-3 text-lg aria-busy:cursor-wait
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-blue-600 text-white hover:bg-blue-700 min-h-12 px-6 py-3 text-lg
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-blue-600 text-white hover:bg-blue-700 min-h-8 px-3 py-1.5 text-xs aria-busy:cursor-wait
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-blue-600 text-white hover:bg-blue-700 min-h-8 px-3 py-1.5 text-xs
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-blue-600 text-white hover:bg-blue-700 min-h-8 px-3 py-1.5 text-xs aria-busy:cursor-wait
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-blue-600 text-white hover:bg-blue-700 min-h-8 px-3 py-1.5 text-xs
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-gray-600 text-white hover:bg-gray-700 min-h-10 px-4 py-2 text-sm aria-busy:cursor-wait
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-gray-600 text-white hover:bg-gray-700 min-h-10 px-4 py-2 text-sm
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-gray-600 text-white hover:bg-gray-700 min-h-10 px-4 py-2 text-sm aria-busy:cursor-wait
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-gray-600 text-white hover:bg-gray-700 min-h-10 px-4 py-2 text-sm
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-gray-600 text-white hover:bg-gray-700 min-h-12 px-6 py-3 text-lg aria-busy:cursor-wait
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-gray-600 text-white hover:bg-gray-700 min-h-12 px-6 py-3 text-lg
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-gray-600 text-white hover:bg-gray-700 min-h-12 px-6 py-3 text-lg aria-busy:cursor-wait
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-gray-600 text-white hover:bg-gray-700 min-h-12 px-6 py-3 text-lg
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-gray-600 text-white hover:bg-gray-700 min-h-8 px-3 py-1.5 text-xs aria-busy:cursor-wait
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-gray-600 text-white hover:bg-gray-700 min-h-8 px-3 py-1.5 text-xs
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-gray-600 text-white hover:bg-gray-700 min-h-8 px-3 py-1.5 text-xs aria-busy:cursor-wait
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-gray-600 text-white hover:bg-gray-700 min-h-8 px-3 py-1.5 text-xs
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-green-600 text-white hover:bg-green-700 min-h-10 px-4 py-2 text-sm aria-busy:cursor-wait
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-green-600 text-white hover:bg-green-700 min-h-10 px-4 py-2 text-sm
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-green-600 text-white hover:bg-green-700 min-h-10 px-4 py-2 text-sm aria-busy:cursor-wait
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-green-600 text-white hover:bg-green-700 min-h-10 px-4 py-2 text-sm
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-green-600 text-white hover:bg-green-700 min-h-12 px-6 py-3 text-lg aria-busy:cursor-wait
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-green-600 text-white hover:bg-green-700 min-h-12 px-6 py-3 text-lg
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-green-600 text-white hover:bg-green-700 min-h-12 px-6 py-3 text-lg aria-busy:cursor-wait
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-green-600 text-white hover:bg-green-700 min-h-12 px-6 py-3 text-lg
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-green-600 text-white hover:bg-green-700 min-h-8 px-3 py-1.5 text-xs aria-busy:cursor-wait
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-green-600 text-white hover:bg-green-700 min-h-8 px-3 py-1.5 text-xs
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-green-600 text-white hover:bg-green-700 min-h-8 px-3 py-1.5 text-xs aria-busy:cursor-wait
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-green-600 text-white hover:bg-green-700 min-h-8 px-3 py-1.5 text-xs
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-amber-400 text-gray-950 hover:bg-amber-500 min-h-10 px-4 py-2 text-sm aria-busy:cursor-wait
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-amber-400 text-gray-950 hover:bg-amber-500 min-h-10 px-4 py-2 text-sm
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-amber-400 text-gray-950 hover:bg-amber-500 min-h-10 px-4 py-2 text-sm aria-busy:cursor-wait
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-amber-400 text-gray-950 hover:bg-amber-500 min-h-10 px-4 py-2 text-sm
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-amber-400 text-gray-950 hover:bg-amber-500 min-h-12 px-6 py-3 text-lg aria-busy:cursor-wait
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-amber-400 text-gray-950 hover:bg-amber-500 min-h-12 px-6 py-3 text-lg
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-amber-400 text-gray-950 hover:bg-amber-500 min-h-12 px-6 py-3 text-lg aria-busy:cursor-wait
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-amber-400 text-gray-950 hover:bg-amber-500 min-h-12 px-6 py-3 text-lg
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-amber-400 text-gray-950 hover:bg-amber-500 min-h-8 px-3 py-1.5 text-xs aria-busy:cursor-wait
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-amber-400 text-gray-950 hover:bg-amber-500 min-h-8 px-3 py-1.5 text-xs
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-amber-400 text-gray-950 hover:bg-amber-500 min-h-8 px-3 py-1.5 text-xs aria-busy:cursor-wait
+inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-amber-400 text-gray-950 hover:bg-amber-500 min-h-8 px-3 py-1.5 text-xs
+px-4 py-4
+border-t border-gray-200 bg-gray-50 px-4 py-3
+border-b border-gray-200 bg-gray-50 px-4 py-3 font-medium
+overflow-hidden rounded-lg border border-gray-200 bg-white text-gray-900 shadow-sm
+mt-0.5 h-4 w-4 shrink-0 accent-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50
+mt-0.5 h-4 w-4 shrink-0 accent-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:outline-2 aria-invalid:outline-red-600
+mt-0.5 h-4 w-4 shrink-0 accent-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:outline-2 aria-invalid:outline-red-600
+mt-0.5 h-4 w-4 shrink-0 accent-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50
+cursor-pointer
+cursor-pointer
+cursor-pointer
+cursor-pointer
+flex items-start gap-2 text-sm text-gray-900
+flex items-start gap-2 text-sm text-gray-900
+flex items-start gap-2 text-sm text-gray-900
+flex items-start gap-2 text-sm text-gray-900
+border-t border-gray-200 px-4 py-3 text-gray-700
+border-t border-gray-200 px-4 py-3 text-gray-700
+rounded-lg border border-gray-200 bg-white
+rounded-lg border border-gray-200 bg-white
+flex w-full items-center justify-between gap-4 px-4 py-3 text-left font-medium text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2
+flex w-full items-center justify-between gap-4 px-4 py-3 text-left font-medium text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2
+absolute inset-0 bg-gray-950/60
+absolute inset-0 bg-gray-950/60
+relative z-10 w-full max-w-lg rounded-lg bg-white p-6 text-gray-900 shadow-xl outline-none
+relative z-10 w-full max-w-lg rounded-lg bg-white p-6 text-gray-900 shadow-xl outline-none
+fixed inset-0 z-50 flex items-center justify-center p-4
+fixed inset-0 z-50 flex items-center justify-center p-4
+inline-flex items-center justify-center gap-2 rounded-md font-medium no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 bg-red-600 text-white hover:bg-red-700 min-h-10 px-4 py-2 text-sm
+inline-flex items-center justify-center gap-2 rounded-md font-medium no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 bg-red-600 text-white hover:bg-red-700 min-h-12 px-6 py-3 text-lg
+inline-flex items-center justify-center gap-2 rounded-md font-medium no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 bg-red-600 text-white hover:bg-red-700 min-h-8 px-3 py-1.5 text-xs
+inline-flex items-center justify-center gap-2 rounded-md font-medium no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 bg-cyan-600 text-white hover:bg-cyan-700 min-h-10 px-4 py-2 text-sm
+inline-flex items-center justify-center gap-2 rounded-md font-medium no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 bg-cyan-600 text-white hover:bg-cyan-700 min-h-12 px-6 py-3 text-lg
+inline-flex items-center justify-center gap-2 rounded-md font-medium no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 bg-cyan-600 text-white hover:bg-cyan-700 min-h-8 px-3 py-1.5 text-xs
+inline-flex items-center justify-center gap-2 rounded-md font-medium no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 border border-gray-300 bg-white text-gray-900 hover:bg-gray-100 min-h-10 px-4 py-2 text-sm
+inline-flex items-center justify-center gap-2 rounded-md font-medium no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 border border-gray-300 bg-white text-gray-900 hover:bg-gray-100 min-h-12 px-6 py-3 text-lg
+inline-flex items-center justify-center gap-2 rounded-md font-medium no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 border border-gray-300 bg-white text-gray-900 hover:bg-gray-100 min-h-8 px-3 py-1.5 text-xs
+inline-flex items-center justify-center gap-2 rounded-md font-medium no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 bg-blue-600 text-white hover:bg-blue-700 min-h-10 px-4 py-2 text-sm
+inline-flex items-center justify-center gap-2 rounded-md font-medium no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 bg-blue-600 text-white hover:bg-blue-700 min-h-12 px-6 py-3 text-lg
+inline-flex items-center justify-center gap-2 rounded-md font-medium no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 bg-blue-600 text-white hover:bg-blue-700 min-h-8 px-3 py-1.5 text-xs
+inline-flex items-center justify-center gap-2 rounded-md font-medium no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 bg-gray-600 text-white hover:bg-gray-700 min-h-10 px-4 py-2 text-sm
+inline-flex items-center justify-center gap-2 rounded-md font-medium no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 bg-gray-600 text-white hover:bg-gray-700 min-h-12 px-6 py-3 text-lg
+inline-flex items-center justify-center gap-2 rounded-md font-medium no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 bg-gray-600 text-white hover:bg-gray-700 min-h-8 px-3 py-1.5 text-xs
+inline-flex items-center justify-center gap-2 rounded-md font-medium no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 bg-green-600 text-white hover:bg-green-700 min-h-10 px-4 py-2 text-sm
+inline-flex items-center justify-center gap-2 rounded-md font-medium no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 bg-green-600 text-white hover:bg-green-700 min-h-12 px-6 py-3 text-lg
+inline-flex items-center justify-center gap-2 rounded-md font-medium no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 bg-green-600 text-white hover:bg-green-700 min-h-8 px-3 py-1.5 text-xs
+inline-flex items-center justify-center gap-2 rounded-md font-medium no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 bg-amber-400 text-gray-950 hover:bg-amber-500 min-h-10 px-4 py-2 text-sm
+inline-flex items-center justify-center gap-2 rounded-md font-medium no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 bg-amber-400 text-gray-950 hover:bg-amber-500 min-h-12 px-6 py-3 text-lg
+inline-flex items-center justify-center gap-2 rounded-md font-medium no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 bg-amber-400 text-gray-950 hover:bg-amber-500 min-h-8 px-3 py-1.5 text-xs
+h-full rounded-full transition-[width] bg-red-600 w-full animate-pulse
+h-full rounded-full transition-[width] bg-red-600
+h-full rounded-full transition-[width] bg-cyan-600 w-full animate-pulse
+h-full rounded-full transition-[width] bg-cyan-600
+h-full rounded-full transition-[width] bg-blue-600 w-full animate-pulse
+h-full rounded-full transition-[width] bg-blue-600
+h-full rounded-full transition-[width] bg-blue-600 w-full animate-pulse
+h-full rounded-full transition-[width] bg-blue-600
+h-full rounded-full transition-[width] bg-gray-600 w-full animate-pulse
+h-full rounded-full transition-[width] bg-gray-600
+h-full rounded-full transition-[width] bg-green-600 w-full animate-pulse
+h-full rounded-full transition-[width] bg-green-600
+h-full rounded-full transition-[width] bg-amber-400 w-full animate-pulse
+h-full rounded-full transition-[width] bg-amber-400
+w-full overflow-hidden rounded-full bg-gray-200 h-2.5
+w-full overflow-hidden rounded-full bg-gray-200 h-2.5
+w-full overflow-hidden rounded-full bg-gray-200 h-4
+w-full overflow-hidden rounded-full bg-gray-200 h-4
+w-full overflow-hidden rounded-full bg-gray-200 h-1.5
+w-full overflow-hidden rounded-full bg-gray-200 h-1.5
+mt-0.5 h-4 w-4 shrink-0 accent-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50 rounded-full
+mt-0.5 h-4 w-4 shrink-0 accent-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50 rounded-full aria-invalid:outline-2 aria-invalid:outline-red-600
+mt-0.5 h-4 w-4 shrink-0 accent-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50 rounded-full aria-invalid:outline-2 aria-invalid:outline-red-600
+mt-0.5 h-4 w-4 shrink-0 accent-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50 rounded-full
+cursor-pointer
+cursor-pointer
+cursor-pointer
+cursor-pointer
+flex items-start gap-2 text-sm text-gray-900
+flex items-start gap-2 text-sm text-gray-900
+flex items-start gap-2 text-sm text-gray-900
+flex items-start gap-2 text-sm text-gray-900
+block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm outline-none transition-colors focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:opacity-70
+block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm outline-none transition-colors focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:opacity-70 aria-invalid:border-red-600 aria-invalid:focus:border-red-600 aria-invalid:focus:ring-red-600/20
+block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm outline-none transition-colors focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:opacity-70 aria-invalid:border-red-600 aria-invalid:focus:border-red-600 aria-invalid:focus:ring-red-600/20
+block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm outline-none transition-colors focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:opacity-70
+block text-sm font-medium text-gray-900
+block text-sm font-medium text-gray-900
+block text-sm font-medium text-gray-900
+block text-sm font-medium text-gray-900
+space-y-1.5
+space-y-1.5
+space-y-1.5
+space-y-1.5
+inline-block animate-spin rounded-full border-2 border-current border-r-transparent align-middle text-red-600 h-8 w-8
+inline-block animate-spin rounded-full border-2 border-current border-r-transparent align-middle text-red-600 h-12 w-12 border-4
+inline-block animate-spin rounded-full border-2 border-current border-r-transparent align-middle text-red-600 h-4 w-4
+inline-block animate-spin rounded-full border-2 border-current border-r-transparent align-middle text-cyan-600 h-8 w-8
+inline-block animate-spin rounded-full border-2 border-current border-r-transparent align-middle text-cyan-600 h-12 w-12 border-4
+inline-block animate-spin rounded-full border-2 border-current border-r-transparent align-middle text-cyan-600 h-4 w-4
+inline-block animate-spin rounded-full border-2 border-current border-r-transparent align-middle text-gray-600 h-8 w-8
+inline-block animate-spin rounded-full border-2 border-current border-r-transparent align-middle text-gray-600 h-12 w-12 border-4
+inline-block animate-spin rounded-full border-2 border-current border-r-transparent align-middle text-gray-600 h-4 w-4
+inline-block animate-spin rounded-full border-2 border-current border-r-transparent align-middle text-blue-600 h-8 w-8
+inline-block animate-spin rounded-full border-2 border-current border-r-transparent align-middle text-blue-600 h-12 w-12 border-4
+inline-block animate-spin rounded-full border-2 border-current border-r-transparent align-middle text-blue-600 h-4 w-4
+inline-block animate-spin rounded-full border-2 border-current border-r-transparent align-middle text-gray-600 h-8 w-8
+inline-block animate-spin rounded-full border-2 border-current border-r-transparent align-middle text-gray-600 h-12 w-12 border-4
+inline-block animate-spin rounded-full border-2 border-current border-r-transparent align-middle text-gray-600 h-4 w-4
+inline-block animate-spin rounded-full border-2 border-current border-r-transparent align-middle text-green-600 h-8 w-8
+inline-block animate-spin rounded-full border-2 border-current border-r-transparent align-middle text-green-600 h-12 w-12 border-4
+inline-block animate-spin rounded-full border-2 border-current border-r-transparent align-middle text-green-600 h-4 w-4
+inline-block animate-spin rounded-full border-2 border-current border-r-transparent align-middle text-amber-500 h-8 w-8
+inline-block animate-spin rounded-full border-2 border-current border-r-transparent align-middle text-amber-500 h-12 w-12 border-4
+inline-block animate-spin rounded-full border-2 border-current border-r-transparent align-middle text-amber-500 h-4 w-4
+relative m-0 h-6 w-11 shrink-0 appearance-none rounded-full bg-gray-300 transition-colors checked:bg-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50 after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:transition-transform checked:after:translate-x-5
+relative m-0 h-6 w-11 shrink-0 appearance-none rounded-full bg-gray-300 transition-colors checked:bg-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50 after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:transition-transform checked:after:translate-x-5 aria-invalid:outline-2 aria-invalid:outline-red-600
+relative m-0 h-6 w-11 shrink-0 appearance-none rounded-full bg-gray-300 transition-colors checked:bg-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50 after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:transition-transform checked:after:translate-x-5 aria-invalid:outline-2 aria-invalid:outline-red-600
+relative m-0 h-6 w-11 shrink-0 appearance-none rounded-full bg-gray-300 transition-colors checked:bg-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50 after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:transition-transform checked:after:translate-x-5
+cursor-pointer
+cursor-pointer
+cursor-pointer
+cursor-pointer
+flex items-start gap-2 text-sm text-gray-900
+flex items-start gap-2 text-sm text-gray-900
+flex items-start gap-2 text-sm text-gray-900
+flex items-start gap-2 text-sm text-gray-900
+flex flex-wrap gap-1 border-b border-gray-200
+border border-t-0 border-gray-200 p-4
+w-full
+rounded-t-md px-4 py-2 text-sm font-medium text-gray-600 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50
+rounded-t-md px-4 py-2 text-sm font-medium text-gray-600 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50
+rounded-t-md px-4 py-2 text-sm font-medium text-gray-600 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50 border-b-2 border-blue-600 text-blue-600
+block min-h-20 w-full resize-y rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm outline-none transition-colors placeholder:text-gray-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:opacity-70
+block min-h-20 w-full resize-y rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm outline-none transition-colors placeholder:text-gray-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:opacity-70 aria-invalid:border-red-600 aria-invalid:focus:border-red-600 aria-invalid:focus:ring-red-600/20
+block min-h-20 w-full resize-y rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm outline-none transition-colors placeholder:text-gray-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:opacity-70 aria-invalid:border-red-600 aria-invalid:focus:border-red-600 aria-invalid:focus:ring-red-600/20
+block min-h-20 w-full resize-y rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm outline-none transition-colors placeholder:text-gray-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:opacity-70
+block text-sm font-medium text-gray-900
+block text-sm font-medium text-gray-900
+block text-sm font-medium text-gray-900
+block text-sm font-medium text-gray-900
+space-y-1.5
+space-y-1.5
+space-y-1.5
+space-y-1.5
+block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm outline-none transition-colors placeholder:text-gray-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:opacity-70
+block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm outline-none transition-colors placeholder:text-gray-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:opacity-70 aria-invalid:border-red-600 aria-invalid:focus:border-red-600 aria-invalid:focus:ring-red-600/20
+block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm outline-none transition-colors placeholder:text-gray-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:opacity-70 aria-invalid:border-red-600 aria-invalid:focus:border-red-600 aria-invalid:focus:ring-red-600/20
+block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm outline-none transition-colors placeholder:text-gray-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:opacity-70
+block text-sm font-medium text-gray-900
+block text-sm font-medium text-gray-900
+block text-sm font-medium text-gray-900
+block text-sm font-medium text-gray-900
+space-y-1.5
+space-y-1.5
+space-y-1.5
+space-y-1.5
+rounded-md bg-gray-950 px-2 py-1 text-xs text-white shadow-lg
+relative inline-flex
+

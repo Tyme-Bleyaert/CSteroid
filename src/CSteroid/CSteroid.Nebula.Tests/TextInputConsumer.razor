@@ -1,0 +1,40 @@
+<EditForm EditContext="_editContext">
+    <DataAnnotationsValidator />
+    <NebulaTextInput @bind-Value="_model.Name"
+                     Label="Customer name"
+                     Placeholder="Ada Lovelace"
+                     DescribedBy="name-help"
+                     Disabled="Disabled"
+                     Class="customer-name"
+                     LabelClass="customer-name__label"
+                     InputClass="customer-name__input"
+                     Style="--nebula-input-radius: 11px" />
+    <span id="name-help">Enter the display name.</span>
+    <ValidationMessage For="() => _model.Name" />
+    <button id="validate-name" type="button" @onclick="Validate">Validate</button>
+    <output id="name-value">@_model.Name</output>
+</EditForm>
+
+@code {
+    private readonly CustomerModel _model = new();
+    private EditContext _editContext = default!;
+
+    [Parameter]
+    public bool Disabled { get; set; }
+
+    protected override void OnInitialized()
+    {
+        _editContext = new EditContext(_model);
+    }
+
+    private void Validate()
+    {
+        _editContext.Validate();
+    }
+
+    private sealed class CustomerModel
+    {
+        [Required]
+        public string? Name { get; set; }
+    }
+}

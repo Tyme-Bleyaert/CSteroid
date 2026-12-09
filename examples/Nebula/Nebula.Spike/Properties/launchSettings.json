@@ -1,0 +1,12 @@
+{
+  "profiles": {
+    "Nebula.Spike": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "applicationUrl": "https://localhost:57763;http://localhost:57764"
+    }
+  }
+}

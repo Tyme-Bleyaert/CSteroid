@@ -1,0 +1,83 @@
+.spike-page {
+    font-family: sans-serif;
+    margin: 2rem auto;
+    max-width: 52rem;
+}
+
+.spike-page section {
+    margin-block: 2rem;
+}
+
+.spike-action {
+    border-radius: var(--nebula-radius);
+    border-style: dashed;
+}
+
+.gallery-alert,
+.gallery-badge,
+.account-card {
+    border-style: dashed;
+}
+
+.gallery-progress {
+    margin-block: 0.5rem;
+}
+
+.spike-disclosure {
+    border-radius: var(--nebula-radius);
+}
+
+.spike-disclosure__trigger {
+    letter-spacing: 0.04em;
+}
+
+.spike-disclosure__content {
+    background-color: #fffacd;
+}
+
+.customer-name__input,
+.gallery-theme__input,
+.gallery-notes__input {
+    border-style: dashed;
+}
+
+.gallery-field {
+    margin-block: 1rem;
+}
+
+.gallery-choice__input {
+    outline-offset: 4px;
+}
+
+.gallery-tabs__tab {
+    letter-spacing: 0.04em;
+}
+
+.gallery-tabs__panel {
+    background-color: #fffacd;
+}
+
+.gallery-tooltip__content {
+    border: 1px dashed #fbbf24;
+}
+
+.customer-modal__dialog {
+    border: 3px solid #7c3aed;
+}
+
+#click-count,
+#disabled-click-count,
+#busy-click-count,
+#disclosure-state,
+#customer-name-value,
+#terms-value,
+#plan-value,
+#notifications-value,
+#theme-value,
+#notes-value,
+#selected-tab,
+#modal-state {
+    display: block;
+    margin-block-start: 0.75rem;
+}
+

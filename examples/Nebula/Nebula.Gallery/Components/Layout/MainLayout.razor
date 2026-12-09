@@ -1,0 +1,72 @@
+@inherits LayoutComponentBase
+@implements IDisposable
+@inject GalleryFrameworkState FrameworkState
+@inject GalleryComponentCatalog Catalog
+
+<HeadContent>
+    @if (FrameworkState.Selected.FrameworkStylesheet is string frameworkStylesheet)
+    {
+        <link id="gallery-framework-styles" @key="FrameworkState.Selected.Id" rel="stylesheet" href="@Assets[frameworkStylesheet]" />
+    }
+    <link id="gallery-nebula-styles" @key="FrameworkState.Selected.Profile" rel="stylesheet" href="@Assets[FrameworkState.Selected.Profile.StylesheetPath]" />
+    <link id="gallery-app-styles" rel="stylesheet" href="@Assets["app.css"]" />
+</HeadContent>
+
+<div class="gallery-shell">
+    <header class="gallery-header">
+        <a class="gallery-brand" href="/" aria-label="Nebula home">
+            <span class="gallery-brand-mark" aria-hidden="true">N</span>
+            <span>Nebula</span>
+        </a>
+        <label class="gallery-framework-label" for="framework-select">
+            <span>CSS framework</span>
+            <select id="framework-select" class="gallery-framework-select" value="@FrameworkState.Selected.Id" @onchange="SelectFramework">
+                @foreach (var framework in FrameworkState.Frameworks)
+                {
+                    <option value="@framework.Id">@framework.DisplayName</option>
+                }
+            </select>
+        </label>
+    </header>
+
+    <div class="gallery-workspace">
+        <aside class="gallery-sidebar">
+            <nav class="gallery-nav" aria-label="Component documentation">
+                <NavLink class="gallery-nav-link" href="/" Match="NavLinkMatch.All">Overview</NavLink>
+                <span class="gallery-nav-heading">Components</span>
+                @foreach (var component in Catalog.Components)
+                {
+                    <NavLink class="gallery-nav-link" href="@($"/components/{component.Slug}")">@component.Name</NavLink>
+                }
+            </nav>
+        </aside>
+        <main id="main-content" class="gallery-main">
+            @Body
+        </main>
+    </div>
+</div>
+
+@code {
+    protected override void OnInitialized()
+    {
+        FrameworkState.Changed += HandleFrameworkChanged;
+    }
+
+    private void SelectFramework(ChangeEventArgs args)
+    {
+        if (args.Value is string id)
+        {
+            FrameworkState.Select(id);
+        }
+    }
+
+    private void HandleFrameworkChanged()
+    {
+        _ = InvokeAsync(StateHasChanged);
+    }
+
+    public void Dispose()
+    {
+        FrameworkState.Changed -= HandleFrameworkChanged;
+    }
+}
