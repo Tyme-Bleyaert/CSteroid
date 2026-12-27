@@ -1,0 +1,103 @@
+@page "/docs/blazor-validation"
+
+<DocHeader Eyebrow="Interface-first"
+           Title="Async-safe validation for Blazor forms"
+           Lead="Connect generated validators to EditContext with field messages, nested paths, awaited submission, and stale-result suppression."
+           Package="CSteroid.BlazorValidator"
+           SourcePath="src/CSteroid/CSteroid.BlazorValidator" />
+
+<section class="doc-section">
+    <h2>Attach one validator inside EditForm</h2>
+    <p>Place <code>CSteroidValidator&lt;TModel&gt;</code> inside the form, pass your caller-owned validator, and capture the component reference. Use <code>OnSubmit</code> with its awaited <code>ValidateAsync()</code> gate for both synchronous and asynchronous validators.</p>
+    <CodeBlock Title="CustomerForm.razor" Language="razor" Code="@Form" />
+</section>
+
+<section class="doc-section">
+    <h2>Why OnSubmit instead of OnValidSubmit</h2>
+    <p>Blazor's validation events are synchronous. <code>OnValidSubmit</code> and the immediate return from <code>EditContext.Validate()</code> cannot await an asynchronous CSteroid run. The explicit gate returns after the current whole-model run completes, so your save operation cannot race validation.</p>
+    <div class="comparison-grid">
+        <div><span class="comparison-label">Avoid as an async gate</span><h3>OnValidSubmit</h3><p>Blazor decides whether to invoke it from its synchronous validation flow. It cannot represent an outstanding CSteroid async run.</p></div>
+        <div><span class="comparison-label recommended-label">Use for every CSteroid form</span><h3>OnSubmit + ValidateAsync</h3><p>You explicitly await the component's current run and save only when no EditContext errors remain.</p></div>
+    </div>
+</section>
+
+<section class="doc-section">
+    <h2>What the adapter owns</h2>
+    <ul>
+        <li>One Error-only <code>ValidationMessageStore</code> and its event subscriptions.</li>
+        <li>Whole-model synchronous or asynchronous validation for field and form notifications.</li>
+        <li>Translation from structural property paths to Blazor <code>FieldIdentifier</code> instances.</li>
+        <li>Cancellation and stale-result suppression. Only the latest run replaces messages.</li>
+        <li>Cleanup through component disposal.</li>
+    </ul>
+    <p>Whole-model validation matters because a cross-property rule can change a message on an unrelated field. Synchronous validators commit synchronously when the renderer is available, so ordinary <code>EditContext.Validate()</code> remains useful.</p>
+</section>
+
+<section class="doc-section">
+    <h2>Errors, warnings, and information</h2>
+    <p>Only Error failures enter Blazor's message store because every store message contributes to Blazor's invalid state. Supply <code>ValidationCompleted</code> to observe the complete result, including Warning and Info failures, after messages have been updated.</p>
+    <CodeBlock Title="Observe all severities" Language="razor" Code="@Completion" />
+</section>
+
+<section class="doc-section">
+    <h2>Nested fields and other message stores</h2>
+    <p>The adapter resolves the actual runtime owner of nested properties and indexed collection elements. It preserves foreign message stores and includes their remaining messages in the final validity check. If a path is malformed or cannot be resolved safely, an Error falls back to the root validation summary rather than disappearing.</p>
+    <Callout Title="Mixed asynchronous validators" Kind="warning">
+        <p>The gate awaits its own CSteroid run. It cannot await unrelated asynchronous validators hidden behind other frameworks' synchronous events. It observes their committed messages only.</p>
+    </Callout>
+</section>
+
+<section class="doc-section">
+    <h2>Compiler integration</h2>
+    <p><code>CSteroid.BlazorValidator</code> is a runtime component library for .NET 8 and .NET 10. It has no project-specific source generator, diagnostic analyzer, or code fix. Generate the validator with <a href="/docs/validation">CSteroid.Generator.Validation</a>, then attach it here.</p>
+</section>
+
+@code {
+    private const string Form = """
+        @using CSteroid.BlazorValidator
+
+        <EditForm Model="_model" OnSubmit="SubmitAsync">
+            <CSteroidValidator TModel="Customer"
+                               Validator="_validator"
+                               @ref="_validation" />
+
+            <label for="name">Name</label>
+            <InputText id="name" @bind-Value="_model.Name" />
+            <ValidationMessage For="@(() => _model.Name)" />
+
+            <button type="submit">Save</button>
+        </EditForm>
+
+        @code {
+            private readonly Customer _model = new();
+            private readonly CustomerValidator _validator = new();
+            private CSteroidValidator<Customer> _validation = default!;
+
+            private async Task SubmitAsync(EditContext context)
+            {
+                if (!await _validation.ValidateAsync())
+                    return;
+
+                await SaveCustomer(_model);
+            }
+        }
+        """;
+
+    private const string Completion = """
+        <CSteroidValidator TModel="Customer"
+                           Validator="_validator"
+                           ValidationCompleted="OnValidationCompleted"
+                           @ref="_validation" />
+
+        @code {
+            private void OnValidationCompleted(ValidationResult result)
+            {
+                foreach (var advisory in result.Failures.Where(
+                    failure => failure.Severity != ValidationSeverity.Error))
+                {
+                    // Render Warning and Info through your own advisory UI.
+                }
+            }
+        }
+        """;
+}

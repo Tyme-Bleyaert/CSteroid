@@ -29,7 +29,7 @@ dotnet pack src/CSteroid/CSteroid.Generator.EFCore/CSteroid.Generator.EFCore.csp
 - `CSteroid.Generator.Testing` + `*.Tests` — shared xUnit harness and one test project per generator
 - `CSteroid.Blazor.Tests` — bUnit tests for `EditContext` integration
 - `CSteroid.Benchmarks` — BenchmarkDotNet suite (mapping vs Mapperly, validation vs hand-written)
-- `../examples/HexagonalDdd` — metadata-lib DDD sample: interfaces in metadata projects, each layer project generates only the namespaces it claims via `GeneratorConfig.GenerateOnlyNamespaces`
+- `../examples/Documentation` — self-contained .NET 10 Blazor static SSR documentation website
 
 ## Rules
 

@@ -469,9 +469,6 @@ export function emitCatalog(catalog) {
         outputs.set(
             `../CSteroid.Nebula.Tests/Generated/${fileName}`,
             emitProfile(catalog, adapter.id, "CSteroid.Nebula.Tests.Profiles"));
-        outputs.set(
-            `../../../examples/Nebula/Nebula.Gallery/Profiles/Generated/${fileName}`,
-            emitProfile(catalog, adapter.id, "Nebula.Gallery.Profiles"));
     }
     outputs.set("../CSteroid.Nebula.Generator/Generated/NebulaCatalog.g.cs", emitGeneratorCatalog(catalog));
     outputs.set("wwwroot/css/nebula.plain.css", emitCss(catalog, "plain"));

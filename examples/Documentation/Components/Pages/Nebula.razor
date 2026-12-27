@@ -1,0 +1,122 @@
+@page "/docs/nebula"
+
+<DocHeader Eyebrow="Application building blocks"
+           Title="Nebula for Blazor"
+           Lead="Seventeen accessible components with one behavioral contract across Plain CSS, Bootstrap 5, Tailwind 4, and Bulma 1."
+           Package="CSteroid.Nebula"
+           SourcePath="src/CSteroid/CSteroid.Nebula" />
+
+<section class="doc-section">
+    <h2>One API, your CSS framework</h2>
+    <p>Nebula owns semantic markup, component behavior, accessibility relationships, and stable styling hooks. A generated adapter supplies the classes for your selected framework. It does not replace component markup or require framework JavaScript.</p>
+    <div class="adapter-table doc-table-wrap">
+        <table class="doc-table">
+            <thead><tr><th scope="col">Adapter</th><th scope="col">Tested range</th><th scope="col">Nebula asset</th><th scope="col">Application provides</th></tr></thead>
+            <tbody>
+                <tr><td>Plain</td><td>No external framework</td><td><code>nebula.plain.css</code></td><td>Your custom CSS.</td></tr>
+                <tr><td>Bootstrap</td><td>5.3</td><td><code>nebula.bootstrap5.css</code></td><td>Bootstrap stylesheet.</td></tr>
+                <tr><td>Tailwind</td><td>4.0 through 4.3</td><td><code>nebula.tailwind4.css</code></td><td>Compiled Tailwind stylesheet.</td></tr>
+                <tr><td>Bulma</td><td>1.0</td><td><code>nebula.bulma1.css</code></td><td>Bulma stylesheet.</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <Callout Title="Selection happens at build time" Kind="note">
+        <p>A normal application selects one CSS family per compiled host. Runtime framework switching is not supported. Nebula does not silently replace an invalid explicit selection with Plain.</p>
+    </Callout>
+</section>
+
+<section class="doc-section">
+    <div class="step-heading"><span>1</span><h2>Install and import</h2></div>
+    <CodeBlock Title="Install" Language="bash" Code="dotnet add package CSteroid.Nebula" />
+    <p>Add the namespace to <code>_Imports.razor</code>. Install the package in each executable host, including both projects in an Auto solution.</p>
+    <CodeBlock Title="_Imports.razor" Language="razor" Code="@NebulaImport" />
+</section>
+
+<section class="doc-section">
+    <div class="step-heading"><span>2</span><h2>Configure the CSS adapter</h2></div>
+    <p>Explicit MSBuild configuration is recommended for bundled assets and required for Auto Server and <code>.Client</code> projects in v1. The stylesheet path points to your actual framework source CSS.</p>
+    <CodeBlock Title="YourApp.csproj" Language="xml" Code="@MsBuild" />
+    <p>Use <code>Bootstrap</code> with version <code>5</code>, <code>Bulma</code> with <code>1</code>, or <code>Plain</code> with <code>0</code>. Plain does not require a stylesheet path.</p>
+</section>
+
+<section class="doc-section">
+    <div class="step-heading"><span>3</span><h2>Register Nebula</h2></div>
+    <CodeBlock Title="Program.cs" Code="@Registration" />
+    <p>The generated <code>AddNebula()</code> registers the selected profile. Auto solutions call it in both Server and Client programs with identical explicit Nebula properties.</p>
+</section>
+
+<section class="doc-section">
+    <div class="step-heading"><span>4</span><h2>Order the stylesheets</h2></div>
+    <p>Place the application framework first, Nebula's supplementary component CSS second, and application overrides last. Omit the framework link for Plain.</p>
+    <CodeBlock Title="Components/App.razor" Language="razor" Code="@Head" />
+    <p>Standalone WebAssembly also registers a <code>HeadOutlet</code> in <code>Program.cs</code>. Keep its configured head outlet when adding these assets.</p>
+    <Callout Title="Clean build after configuration changes" Kind="warning">
+        <p>Hot Reload does not reevaluate MSBuild items or replace a profile already registered in a running host. After changing links, evidence, or Nebula properties, run a clean build and restart every host.</p>
+    </Callout>
+</section>
+
+<section class="doc-section">
+    <h2>Use and customize components</h2>
+    <CodeBlock Title="Customer actions" Language="razor" Code="@Components" />
+    <p>Components expose five customization seams without giving up behavior.</p>
+    <ol>
+        <li><code>Class</code> customizes the root. Named parameters such as <code>DialogClass</code> and <code>InputClass</code> customize exposed parts.</li>
+        <li><code>Style</code>, Nebula CSS variables, and stable data hooks support application styling.</li>
+        <li>Typed content parameters customize content inside the canonical structure.</li>
+        <li>Plain preserves semantic Nebula classes for application-owned visual design.</li>
+        <li>Unmatched HTML attributes render on the canonical root. Nebula-owned attributes take precedence.</li>
+    </ol>
+    <p>Stable <code>data-nebula-component</code>, <code>data-nebula-part</code>, and <code>data-nebula-state</code> hooks are safe styling targets. For Tailwind, custom utilities still need to exist in your compiled application CSS or Nebula's precompiled subset.</p>
+</section>
+
+<section class="doc-section">
+    <h2>Behavior and accessibility stay with the component</h2>
+    <p>Modal manages initial focus, Tab trapping, Escape, and focus restoration. Tabs support Arrow keys, Home, and End. Tooltips respond to hover and keyboard focus. Shipped animations honor reduced-motion preferences.</p>
+    <p>Your application still owns meaningful labels, accessible names, content, contrast, and override CSS. Automated browser and Axe checks do not establish WCAG conformance.</p>
+    <a class="text-link" href="/docs/nebula/components">Browse all 17 components <span>→</span></a>
+</section>
+
+<section class="doc-section">
+    <h2>Compiler integration</h2>
+    <p>The Nebula package includes a source generator for adapter selection and registration, plus diagnostic analyzers for missing registration, fluent mismatches, lifecycle correctness, and supported dynamic component parameter checks. Eligible <code>NEB008</code> mismatches have an IDE fix.</p>
+    <a class="text-link" href="/docs/nebula/configuration">Configuration and reliability diagnostics <span>→</span></a>
+</section>
+
+@code {
+    private const string NebulaImport = "@using CSteroid.Nebula;";
+
+    private const string MsBuild = """
+        <PropertyGroup>
+          <NebulaCssFramework>Tailwind</NebulaCssFramework>
+          <NebulaCssFrameworkVersion>4</NebulaCssFrameworkVersion>
+          <NebulaCssStylesheet>wwwroot/css/framework.css</NebulaCssStylesheet>
+        </PropertyGroup>
+        """;
+
+    private const string Registration = """
+        using CSteroid.Nebula;
+
+        builder.Services.AddNebula();
+        """;
+
+    private const string Head = """
+        <head>
+            <link rel="stylesheet" href="css/framework.css" />
+            <NebulaStyles />
+            <link rel="stylesheet" href="css/app.css" />
+            <HeadOutlet />
+        </head>
+        """;
+
+    private const string Components = """
+        <NebulaTextInput @bind-Value="_name"
+                         Label="Customer name"
+                         Placeholder="Ada Lovelace" />
+
+        <NebulaButton Text="Save"
+                      Variant="NebulaVariant.Primary"
+                      Class="save-action"
+                      OnClick="SaveAsync"
+                      data-testid="save-button" />
+        """;
+}

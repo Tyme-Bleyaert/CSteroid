@@ -1,0 +1,133 @@
+@page "/search"
+
+<PageTitle>@PageTitleText</PageTitle>
+<HeadContent>
+    <meta name="description" content="Search CSteroid guides, project documentation, analyzer diagnostics, and compiler integration notes." />
+    <meta name="robots" content="noindex,follow" />
+</HeadContent>
+
+<header class="doc-header search-header">
+    <div class="doc-breadcrumb"><a href="/">CSteroid</a><span aria-hidden="true">/</span><span>Search</span></div>
+    <h1>Search the documentation</h1>
+    <p class="doc-lead">Find a product guide, public API, project, diagnostic ID, or compiler integration detail.</p>
+</header>
+
+<section class="doc-section search-section">
+    <form class="search-form" method="get" action="/search" role="search">
+        <label for="documentation-query">What are you looking for?</label>
+        <div class="search-form-row">
+            <input id="documentation-query"
+                   type="search"
+                   name="q"
+                   value="@Query"
+                   placeholder="Try mapping, NEB008, or EF Core"
+                   autocomplete="off" />
+            <button class="button button-primary" type="submit">Search</button>
+        </div>
+    </form>
+
+    @if (string.IsNullOrEmpty(NormalizedQuery))
+    {
+        <div class="search-empty-state">
+            <span class="section-kicker">Popular destinations</span>
+            <h2>Start with a product or task</h2>
+            <div class="next-card-grid">
+                <a href="/docs/getting-started"><strong>Quickstart</strong><span>Install CSteroid and generate your first model.</span></a>
+                <a href="/docs/mapping"><strong>Mapping</strong><span>Methods, casts, DI, and queryable projections.</span></a>
+                <a href="/docs/nebula"><strong>Nebula</strong><span>Accessible components for your CSS framework.</span></a>
+                <a href="/docs/analyzers"><strong>Diagnostics</strong><span>Browse every CSG, CSM, and NEB rule.</span></a>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="search-summary" aria-live="polite">
+            <h2>@ResultText</h2>
+            <p>Matching guides, diagnostics, and project notes for <strong>“@NormalizedQuery”</strong>.</p>
+        </div>
+
+        @if (_results.Count > 0)
+        {
+            <ol class="search-results">
+                @foreach (var result in _results)
+                {
+                    <li>
+                        <article class="search-result">
+                            <div class="search-result-meta"><span>@result.Kind</span><span>@result.Category</span></div>
+                            <h3><a href="@result.Url">@result.Title</a></h3>
+                            <p>@result.Description</p>
+                            <a class="text-link" href="@result.Url">Open result <span>→</span></a>
+                        </article>
+                    </li>
+                }
+            </ol>
+        }
+        else
+        {
+            <div class="search-no-results">
+                <div class="not-found-code" aria-hidden="true">0</div>
+                <h2>No matching documentation</h2>
+                <p>Try a shorter phrase, a product name such as <a href="/search?q=Medium">Medium</a>, or a diagnostic ID such as <a href="/search?q=CSG101">CSG101</a>.</p>
+                <a class="button button-secondary" href="/search">Clear search</a>
+            </div>
+        }
+    }
+</section>
+
+@code {
+    private IReadOnlyList<SearchResult> _results = Array.Empty<SearchResult>();
+
+    [SupplyParameterFromQuery(Name = "q")]
+    public string? Query { get; set; }
+
+    private string NormalizedQuery => Query?.Trim() ?? string.Empty;
+
+    private string PageTitleText => string.IsNullOrEmpty(NormalizedQuery)
+        ? "Search · CSteroid"
+        : $"Search: {NormalizedQuery} · CSteroid";
+
+    private string ResultText => _results.Count == 1 ? "1 result" : $"{_results.Count} results";
+
+    protected override void OnParametersSet()
+    {
+        _results = string.IsNullOrEmpty(NormalizedQuery)
+            ? Array.Empty<SearchResult>()
+            : FindResults(NormalizedQuery).ToArray();
+    }
+
+    private static IEnumerable<SearchResult> FindResults(string query)
+    {
+        var pages = DocumentationCatalog.SearchEntries
+            .Where(entry => Matches(query, entry.Title, entry.Category, entry.Description, entry.Keywords))
+            .Select(entry => new SearchResult(entry.Title, "Guide", entry.Category, entry.Description, entry.Url));
+
+        var diagnostics = DocumentationCatalog.Diagnostics
+            .Where(entry => Matches(query, entry.Id, entry.Product, entry.Title, entry.Explanation, entry.Origin, entry.Fix))
+            .Select(entry => new SearchResult(
+                $"{entry.Id} · {entry.Title}",
+                "Diagnostic",
+                entry.Product,
+                entry.Explanation,
+                $"/docs/analyzers#{entry.AnchorId}"));
+
+        var projects = DocumentationCatalog.Projects
+            .Where(entry => Matches(query, entry.Name, entry.Category, entry.Target, entry.Description, entry.Analyzer))
+            .Select(entry => new SearchResult(
+                entry.Name,
+                "Project",
+                entry.Category,
+                entry.Description,
+                $"/docs/projects#{entry.AnchorId}"));
+
+        return pages.Concat(diagnostics).Concat(projects);
+    }
+
+    private static bool Matches(string query, params string[] values)
+    {
+        var searchableText = string.Join(" ", values);
+        var terms = query.Split(' ', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        return terms.All(term => searchableText.Contains(term, StringComparison.OrdinalIgnoreCase));
+    }
+
+    private sealed record SearchResult(string Title, string Kind, string Category, string Description, string Url);
+}

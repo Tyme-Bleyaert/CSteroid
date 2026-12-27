@@ -1,6 +1,6 @@
 # CSteroid.Nebula roadmap
 
-**Status:** M0, M1, M2, M3, and M5 are complete. M2R remains paused after the browser gate rejected the current adaptive-rendering design. M4 is paused after NEB2002. M6 is active, starting with explicit performance, allocation, asset-size, and publish-size baselines.
+**Status:** M0, M1, M2, M3, and M5 are complete. M2R remains paused after the browser gate rejected the current adaptive-rendering design. M4 has shipped NEB2002 and NEB2006, while its broader lifecycle work remains paused. M6 is active, starting with explicit performance, allocation, asset-size, and publish-size baselines.
 
 ## 1. Recommended road
 
@@ -165,7 +165,7 @@ MSBuild properties + bounded AdditionalFiles
 | `src/CSteroid/CSteroid.Nebula.Tests` | Multi-TFM bUnit behavior and adapter contract tests. Test-only handwritten profiles may be registered directly; this is not a second public setup path. |
 | `src/CSteroid/CSteroid.Nebula.RenderBenchmarks` | Separate non-packable BenchmarkDotNet host for renderer CPU and allocation measurements. |
 | `src/CSteroid/CSteroid.Nebula.BrowserBenchmarks` | Separate non-packable Server and WebAssembly host with external Playwright timing, tracing, DOM parity, and payload checks. |
-| `examples/Nebula` | Real Server, standalone WASM, Auto Server + `.Client`, gallery, and packed-package consumer fixtures, included in `Examples.slnx`. |
+
 
 Add the projects to the existing `src/CSteroid/CSteroid.slnx` so current build, test, and release automation includes them. Follow the `CSteroid.Medium` packaging precedent: the generator and code-fix projects are non-packable, and the normal Nebula RCL package explicitly places their DLLs and required analyzer dependencies under `analyzers/dotnet/cs`. Do not reference `CSteroid.Core` or `CSteroid.Generator.Shared`; their model-generation dependencies and packing rules do not belong to Nebula.
 
@@ -402,6 +402,7 @@ First inventory the analyzers already shipped by the supported .NET/Razor SDKs a
 | `NEB2003` | Discarded/fire-and-forget tasks started from component lifecycle methods | Warning | No general automatic fix. Explain awaiting, owned background work, cancellation, and exception observation. |
 | `NEB2004` | Overlapping async work or completion after disposal with a credible stale-update path | Warning | No general automatic fix. Show cancellation/generation-token and disposal patterns; Nebula's own components implement and test those patterns. |
 | `NEB2005` | JavaScript interop or undisposed JS module usage with a lifecycle/prerender hazard not already covered by the SDK | Warning | Fix only a proven one-time initialization/disposal shape; otherwise provide guidance. |
+| `NEB2006` | A statically incompatible inline dictionary value supplied to a `DynamicComponent` target `[Parameter]` | Warning | No code fix. Report only known runtime assignment mismatches and leave unknown shapes silent. |
 
 For direct C# fluent calls, a separate configuration code fix can change `UseTailwind()` to the detected supported family when that is unambiguous. Every fix needs negative tests so it does not rewrite conditional or indirect user logic.
 
@@ -589,10 +590,10 @@ Warm timing starts at click capture and includes event delivery, rendering, DOM 
 
 **Goal:** help developers diagnose framework edge cases without pretending static analysis can repair arbitrary state machines.
 
-**Current progress (2026-12-06):** M4 is paused after NEB2002. The .NET 8 and .NET 10 SDK inventory and baseline fixtures found no built-in diagnostic for the sampled NEB2001/NEB2002 patterns. NEB2002 detects direct and indirect `async void` overrides of `OnInitialized`, `OnParametersSet`, and `OnAfterRender`, including Razor `@code` with mapped source locations. No code fix is offered because the safe lifecycle transformation is not mechanical. See `docs/nebula-reliability.md`.
+**Current progress (2026-12-18):** M4 has shipped NEB2002 and NEB2006. Broader lifecycle work remains paused after NEB2002. The .NET 8 and .NET 10 SDK inventory and baseline fixtures found no built-in diagnostic for the sampled NEB2001/NEB2002 patterns. NEB2002 detects direct and indirect `async void` overrides of `OnInitialized`, `OnParametersSet`, and `OnAfterRender`, including Razor `@code` with mapped source locations. NEB2006 detects statically incompatible values in supported inline `DynamicComponent` dictionaries, including Razor-shaped generated C# with mapped value locations. Neither diagnostic has a code fix. See `docs/nebula-reliability.md`.
 
 - Inventory Microsoft/Razor SDK diagnostics across supported TFMs and suppress only demonstrated duplicates, with fixture evidence.
-- Implement `NEB2001`–`NEB2005` incrementally, starting with the highest-confidence/lowest-false-positive rules.
+- Implement the remaining `NEB2001` and `NEB2003`–`NEB2005` lifecycle diagnostics only when broader M4 work resumes, starting with the highest-confidence/lowest-false-positive rules.
 - Add analyzer positive/negative tests for render re-entry, `async void`, discarded tasks, overlapping/stale async completions, disposal, and prerender/JS-interop hazards.
 - Ship only code fixes proven to preserve behavior: direct fluent mismatch correction and narrowly safe `async Task` or one-time initialization transformations.
 - Harden Nebula-owned asynchronous components with cancellation, stale-result suppression, and deterministic disposal tests.
@@ -628,9 +629,9 @@ Add components in small batches—for example Alert, Card, Checkbox, Select, Tab
 - The packed, trimmed WebAssembly consumer passes Chromium runtime smoke. It verifies form binding, a button click, modal focus and Escape dismissal, the navigation link, Nebula JavaScript, and the generated stylesheet link in `HeadContent`. CI installs the isolated browser dependencies and runs this post-publish check.
 - Packed .NET 10 `win-x64` Native AOT Minimal API consumers pass for Plain and Tailwind with zero trim or AOT warnings. They prove generated registration, DI, profile selection, class resolution, and Tailwind merging. They do not claim Blazor component rendering under Native AOT. CI runs the same profile checks on `linux-x64`.
 - The packed-NuGet consumer matrix passes 12 clean scenarios and four incremental builds after adding explicit Bulma WASM and a detected Bootstrap-to-Bulma switch. The paused Razor transformer is internal, the packaged targets use their fixed analyzer path, and a reflection test locks the reviewed runtime type surface on `net8.0` and `net10.0`.
-- Twelve reviewed .NET 10 Chromium visual baselines cover Plain, Bootstrap 5, Tailwind 4, and Bulma 1 at desktop, mobile, and open-modal states. Local comparison runs matched all twelve exactly. The browser gallery also passed all 12 framework/engine combinations on both .NET 8 and .NET 10. Bulma contributes 271 catalog entries, bringing the generated total to 1,084. The Windows visual CI job is configured but has not yet been verified on a hosted runner.
-- Installation, detection, reliability, performance, support, and accessibility documentation is present. `docs/nebula-accessibility.md` contains the manual release checklist and records that screen-reader review is not signed off. Browser timing remains a reviewed controlled-machine baseline rather than a portable absolute CI threshold. Manual overlay and screen-reader sign-off plus hosted visual CI validation remain open.
-- The hostable .NET 10 documentation gallery in `examples/Nebula/Nebula.Gallery` covers all 17 components with live examples, reflected parameter tables, and a circuit-scoped Plain/Bootstrap/Tailwind/Bulma selector. Its runtime switching is gallery-only; keyed previews resolve the selected immutable profile without changing the normal build-time registration contract. On 2026-12-09, the Release-published gallery passed Playwright verification across all 68 component/framework pages, live interactions, stylesheet isolation, circuit isolation, and mobile overflow. Catalog determinism and CSS freshness checks passed.
+
+- Installation, detection, reliability, performance, support, and accessibility documentation is present. `docs/nebula-accessibility.md` contains the manual release checklist and records that screen-reader review is not signed off. Browser timing remains a reviewed controlled-machine baseline rather than a portable absolute CI threshold. Manual overlay and screen-reader sign-off remain open.
+
 
 #### Detection-first registration
 
@@ -721,7 +722,7 @@ The detection-first API preserves that synthesis. `AddNebula()` registers the se
 
 ## 8. Immediate next step
 
-Finish M6 with manual overlay keyboard and screen-reader sign-off plus verification of the Windows visual baselines on hosted CI. Do not claim accessibility sign-off from automated checks alone. The packed trimmed WebAssembly smoke, Native AOT profile checks, visual comparisons, and public-API guard are implemented. Browser timing uses the existing controlled-machine baseline because absolute navigation-to-paint thresholds are not portable across CI hosts. Rerun the same workload after renderer or runtime changes and review medians, ranges, traces, and payloads before accepting a new baseline. Review the measured TailwindMerge payload before considering a packaging or merger redesign. Keep benchmarks out of the examples. Keep M4 paused after NEB2002 and keep normal components as the production rendering path. Reopen M2R only with new whole-page evidence that can clear its browser gates.
+Finish M6 with manual overlay keyboard and screen-reader sign-off plus verification of the Windows visual baselines on hosted CI. Do not claim accessibility sign-off from automated checks alone. The packed trimmed WebAssembly smoke, Native AOT profile checks, visual comparisons, and public-API guard are implemented. Browser timing uses the existing controlled-machine baseline because absolute navigation-to-paint thresholds are not portable across CI hosts. Rerun the same workload after renderer or runtime changes and review medians, ranges, traces, and payloads before accepting a new baseline. Review the measured TailwindMerge payload before considering a packaging or merger redesign. Keep benchmarks out of the examples. Keep broader M4 lifecycle work paused after NEB2002, with NEB2006 limited to supported inline `DynamicComponent` dictionaries. Keep normal components as the production rendering path. Reopen M2R only with new whole-page evidence that can clear its browser gates.
 
 ## Reference sources
 

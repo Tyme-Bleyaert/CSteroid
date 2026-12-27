@@ -1,0 +1,54 @@
+@page "/docs/analyzers"
+
+<DocHeader Eyebrow="Reference"
+           Title="Analyzers and diagnostics"
+           Lead="Compiler diagnostics from CSteroid model generators, Medium, and Nebula, with repair guidance and code-fix coverage." />
+
+<section class="doc-section">
+    <h2>How compiler integration differs</h2>
+    <p>A source generator adds source to a compilation and can report diagnostics while it generates that source. A <code>DiagnosticAnalyzer</code> examines existing code without adding source. A <code>CodeFixProvider</code> supplies IDE edits for selected diagnostics.</p>
+    <p>These roles can ship in the same package or assembly. A source generator is not automatically a <code>DiagnosticAnalyzer</code>, and a diagnostic does not automatically have a code fix.</p>
+</section>
+
+<Callout Title="Code fix coverage" Kind="note">
+    <p>Medium offers handler fixes for eligible <code>CSM001</code>, <code>CSM018</code>, and <code>CSM021</code> diagnostics. Assembly-attribute fixes cover eligible <code>CSM019</code> and <code>CSM020</code> diagnostics.</p>
+    <p>Nebula offers a fix only for eligible <code>NEB008</code> diagnostics. The declaration must be direct and singular, with explicit or corroborated framework evidence. No other diagnostic listed here has a CSteroid code fix.</p>
+    <p>No CSteroid code-fix provider offers Fix All.</p>
+</Callout>
+
+<section class="doc-section" id="models">
+    <h2>Models</h2>
+    <p>The base model generator reports conflicting ORM selections.</p>
+    <DiagnosticsTable Product="Models" />
+</section>
+
+<section class="doc-section" id="mapping">
+    <h2>Mapping</h2>
+    <p>The mapping generator reports circular model graphs and incompatible projection flags.</p>
+    <DiagnosticsTable Product="Mapping" />
+</section>
+
+<section class="doc-section" id="shared-generators">
+    <h2>Shared generators</h2>
+    <p>Shared discovery code reports namespace configuration problems and unhandled generator failures.</p>
+    <DiagnosticsTable Product="Shared generators" />
+</section>
+
+<section class="doc-section" id="medium">
+    <h2>Medium</h2>
+    <p><code>MediumDiagnosticAnalyzer</code> owns every current CSM diagnostic. <code>MediumGenerator</code> does not report these rules.</p>
+    <DiagnosticsTable Product="Medium" />
+    <Callout Title="Retired Medium IDs" Kind="note">
+        <p><code>CSM003</code>, <code>CSM004</code>, <code>CSM005</code>, <code>CSM007</code>, <code>CSM008</code>, <code>CSM009</code>, and <code>CSM010</code> are retired. Medium does not reuse these IDs for unrelated rules.</p>
+    </Callout>
+</section>
+
+<section class="doc-section" id="nebula">
+    <h2>Nebula</h2>
+    <p>Nebula uses generator diagnostics for CSS selection and diagnostic analyzers for registration, lifecycle, and component parameter checks.</p>
+    <DiagnosticsTable Product="Nebula" />
+    <Callout Title="Current rule status" Kind="note">
+        <p><code>NEB006</code>, <code>NEB2001</code>, <code>NEB2003</code>, <code>NEB2004</code>, and <code>NEB2005</code> are not implemented.</p>
+        <p><code>NEB2006</code> documents current working-tree content that is not committed.</p>
+    </Callout>
+</section>

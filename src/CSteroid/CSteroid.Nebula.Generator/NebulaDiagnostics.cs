@@ -7,6 +7,7 @@ namespace CSteroid.Nebula.Generator
         public const string MissingRegistrationId = "NEB007";
         public const string FluentMismatchId = "NEB008";
         public const string AsyncVoidLifecycleId = "NEB2002";
+        public const string DynamicComponentParameterMismatchId = "NEB2006";
         public const string SelectedFrameworkProperty = "SelectedFramework";
         public const string CanFixProperty = "CanFix";
 
@@ -88,6 +89,14 @@ namespace CSteroid.Nebula.Generator
             AsyncVoidLifecycleId,
             "Avoid async void component lifecycle methods",
             "Blazor cannot await async void lifecycle method '{0}', so completion and exceptions are not reliably observed. Override '{1}' instead.",
+            "CSteroid.Nebula",
+            DiagnosticSeverity.Warning,
+            true);
+
+        public static readonly DiagnosticDescriptor DynamicComponentParameterMismatch = new DiagnosticDescriptor(
+            DynamicComponentParameterMismatchId,
+            "Incompatible DynamicComponent parameter value",
+            "DynamicComponent dictionary entry '{0}' supplies '{1}', which cannot be assigned to component '{2}' parameter type '{3}'",
             "CSteroid.Nebula",
             DiagnosticSeverity.Warning,
             true);

@@ -1,0 +1,203 @@
+@page "/docs/medium"
+
+<DocHeader Eyebrow="Application building blocks"
+           Title="Medium, the compile-time mediator"
+           Lead="Send commands, publish messages, stream results, and compose behaviors with generated dispatch and dependency-injection registration."
+           Package="CSteroid.Medium"
+           SourcePath="src/CSteroid/CSteroid.Medium" />
+
+<section class="doc-section">
+    <h2>Declare the composition root</h2>
+    <p>The composition root is the project that configures your services. Mark its assembly once. The generated <code>AddMedium()</code> registers discovered handlers and dispatch without scanning assemblies at runtime.</p>
+    <CodeBlock Title="AssemblyInfo.cs" Code="@CompositionRoot" />
+    <p>A console application also needs <code>Microsoft.Extensions.DependencyInjection</code>. ASP.NET Core already supplies the required DI services.</p>
+</section>
+
+<section class="doc-section">
+    <h2>Define messages and handlers</h2>
+    <p>A command has exactly one handler. Use <code>ICommand&lt;TResponse&gt;</code> when it returns a response and <code>ICommand</code> when it does not. Use <code>IMessage</code> for publication to ordered handlers.</p>
+    <CodeBlock Title="Orders.cs" Code="@Messages" />
+    <CodeBlock Title="CreateOrderHandler.cs" Code="@Handler" />
+    <p>Handlers can request application services through public constructor injection, including on internal handler classes. Return <code>ValueTask</code> or <code>ValueTask&lt;T&gt;</code>, using their async forms when the handler awaits work.</p>
+</section>
+
+<section class="doc-section">
+    <h2>Register and send</h2>
+    <CodeBlock Title="Program.cs" Code="@Send" />
+    <p>Inject <code>ISender</code> when a consumer only sends commands, <code>IPublisher</code> when it only publishes, <code>IStreamSender</code> for streams, or <code>IMedium</code> for the combined surface.</p>
+</section>
+
+<section class="doc-section">
+    <h2>Publish in a deterministic order</h2>
+    <p>Publication calls every valid message handler. Handlers default to <code>Order = 0</code>. Lower values run first. Equal values are ordered by ordinal, assembly-aware type identities.</p>
+    <CodeBlock Title="Ordered message handler" Code="@OrderedHandler" />
+</section>
+
+<section class="doc-section">
+    <h2>Stream items as they become available</h2>
+    <p><code>IStreamCommand&lt;T&gt;</code> describes a stream of <code>T</code> items. Its single handler returns <code>IAsyncEnumerable&lt;T&gt;</code>. The iterator body runs as the caller enumerates it.</p>
+    <CodeBlock Title="OrderLines.cs" Code="@Stream" />
+    <CodeBlock Title="Read the stream" Code="@ReadStream" />
+</section>
+
+<section class="doc-section">
+    <h2>Add a pipeline behavior</h2>
+    <p>Behaviors wrap a handler for cross-cutting work such as logging and validation. The continuation takes the message and cancellation token explicitly, so a behavior can forward or deliberately replace either value.</p>
+    <CodeBlock Title="CreateOrderBehavior.cs" Code="@Behavior" />
+    <CodeBlock Title="AssemblyInfo.cs" Code="@BehaviorRegistration" />
+    <p>Closed behaviors are supported. Open generic behavior definitions are selected and closed per route during generation. Behavior interfaces are deliberately invariant.</p>
+</section>
+
+<section class="doc-section">
+    <h2>Choose lifetimes deliberately</h2>
+    <p>Handlers and behaviors are scoped by default. Override a handler with <code>[HandlerLifetime]</code> or a behavior through its assembly declaration. Singleton handlers must not capture scoped services.</p>
+    <div class="doc-table-wrap">
+        <table class="doc-table"><thead><tr><th scope="col">Lifetime</th><th scope="col">Instance behavior</th></tr></thead><tbody>
+            <tr><td><code>Scoped</code></td><td>One instance per DI scope. This is the default.</td></tr>
+            <tr><td><code>Singleton</code></td><td>One root-provider instance. Dependencies must be singleton-safe.</td></tr>
+            <tr><td><code>Transient</code></td><td>A new instance whenever Medium resolves the handler or behavior.</td></tr>
+        </tbody></table>
+    </div>
+</section>
+
+<section class="doc-section">
+    <h2>Compose handlers across assemblies</h2>
+    <p>Handler libraries export generated manifests. A composition root imports manifests from referenced assemblies, then emits the closed routing and registration it can resolve. This replaces runtime assembly scanning with an explicit build-time composition model.</p>
+    <p>Invalid or incompatible manifests produce <code>CSM017</code>. Rebuild the producer with a compatible Medium generator rather than hand-editing generated manifests.</p>
+</section>
+
+<section class="doc-section">
+    <h2>Analyzer and code fixes</h2>
+    <p><code>MediumDiagnosticAnalyzer</code> owns all 14 current CSM rules. It checks recognized Send, Publish, and Stream uses, duplicate or inaccessible routes, handler and behavior shapes, lifetimes, manifests, and composition declarations. The source generator does not report these rules itself.</p>
+    <div class="fix-grid">
+        <div><strong>Missing handler fix</strong><p>Eligible <code>CSM001</code>, <code>CSM018</code>, and <code>CSM021</code> diagnostics can add a handler skeleton.</p></div>
+        <div><strong>Assembly declaration fix</strong><p>Eligible <code>CSM019</code> and <code>CSM020</code> diagnostics can add the required assembly attribute.</p></div>
+    </div>
+    <p>Neither provider supports Fix All. Invalid routes are excluded from generated dispatch while unrelated valid routes can still generate.</p>
+    <a class="text-link" href="/docs/analyzers#medium">Read every Medium diagnostic <span>→</span></a>
+</section>
+
+<section class="doc-section next-steps">
+    <h2>Moving from MediatR?</h2>
+    <p>Medium supports a mechanical migration for closed request and notification handlers, but it is not a drop-in MediatR compatibility layer.</p>
+    <a class="text-link" href="/docs/medium/migration">Follow the migration guide <span>→</span></a>
+</section>
+
+@code {
+    private const string CompositionRoot = """
+        using CSteroid.Medium;
+
+        [assembly: MediumCompositionRoot]
+        """;
+
+    private const string Messages = """
+        using CSteroid.Medium;
+
+        public sealed record CreateOrder(string Sku) : ICommand<OrderReceipt>;
+        public sealed record OrderReceipt(Guid OrderId, string Sku);
+        public sealed record RecordOrder(Guid OrderId) : ICommand;
+        public sealed record OrderCreated(Guid OrderId) : IMessage;
+        """;
+
+    private const string Handler = """
+        public sealed class CreateOrderHandler
+            : ICommandHandler<CreateOrder, OrderReceipt>
+        {
+            public ValueTask<OrderReceipt> Handle(
+                CreateOrder command,
+                CancellationToken cancellationToken)
+            {
+                var receipt = new OrderReceipt(Guid.NewGuid(), command.Sku);
+                return new ValueTask<OrderReceipt>(receipt);
+            }
+        }
+
+        public sealed class RecordOrderHandler : ICommandHandler<RecordOrder>
+        {
+            public ValueTask Handle(
+                RecordOrder command,
+                CancellationToken cancellationToken)
+            {
+                return default;
+            }
+        }
+        """;
+
+    private const string Send = """
+        var services = new ServiceCollection();
+        services.AddMedium();
+
+        using var provider = services.BuildServiceProvider();
+        using var scope = provider.CreateScope();
+        var medium = scope.ServiceProvider.GetRequiredService<IMedium>();
+
+        var receipt = await medium.Send(new CreateOrder("SKU-123"));
+        await medium.Send(new RecordOrder(receipt.OrderId));
+        await medium.Publish(new OrderCreated(receipt.OrderId));
+        """;
+
+    private const string OrderedHandler = """
+        [MessageHandler(Order = 100)]
+        public sealed class AuditOrderCreatedHandler : IMessageHandler<OrderCreated>
+        {
+            public ValueTask Handle(
+                OrderCreated message,
+                CancellationToken cancellationToken)
+            {
+                // Runs after handlers with lower Order values.
+                return default;
+            }
+        }
+        """;
+
+    private const string Stream = """
+        public sealed record OrderLines(Guid OrderId) : IStreamCommand<OrderLine>;
+        public sealed record OrderLine(string Sku, int Quantity);
+
+        public sealed class OrderLinesHandler
+            : IStreamCommandHandler<OrderLines, OrderLine>
+        {
+            public async IAsyncEnumerable<OrderLine> Handle(
+                OrderLines command,
+                [EnumeratorCancellation] CancellationToken cancellationToken)
+            {
+                yield return new OrderLine("SKU-123", 1);
+                await Task.Delay(10, cancellationToken);
+                yield return new OrderLine("SKU-456", 2);
+            }
+        }
+        """;
+
+    private const string ReadStream = """
+        await foreach (var line in medium.Stream(
+            new OrderLines(receipt.OrderId), cancellationToken))
+        {
+            Console.WriteLine($"{line.Sku}: {line.Quantity}");
+        }
+        """;
+
+    private const string Behavior = """
+        public sealed class CreateOrderBehavior
+            : IPipelineBehavior<CreateOrder, OrderReceipt>
+        {
+            public async ValueTask<OrderReceipt> Handle(
+                CreateOrder message,
+                MediumNext<CreateOrder, OrderReceipt> next,
+                CancellationToken cancellationToken)
+            {
+                if (string.IsNullOrWhiteSpace(message.Sku))
+                    throw new ArgumentException("SKU is required.", nameof(message));
+
+                return await next(message, cancellationToken).ConfigureAwait(false);
+            }
+        }
+        """;
+
+    private const string BehaviorRegistration = """
+        [assembly: MediumCompositionRoot]
+        [assembly: MediumBehavior(
+            typeof(CreateOrderBehavior),
+            Order = 100,
+            Lifetime = ServiceLifetime.Scoped)]
+        """;
+}

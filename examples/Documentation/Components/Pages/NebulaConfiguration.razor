@@ -1,0 +1,131 @@
+@page "/docs/nebula/configuration"
+
+<DocHeader Eyebrow="Nebula"
+           Title="CSS selection and reliability diagnostics"
+           Lead="Control build-time adapter selection, understand evidence precedence, and fix Nebula configuration and Blazor lifecycle warnings."
+           SourcePath="docs/nebula-detection.md" />
+
+<section class="doc-section">
+    <h2>Selection precedence</h2>
+    <p>Explicit configuration wins only when it is valid and supported. Automatic detection runs when the family is absent. Plain is the fallback for undecided automatic detection, never for invalid explicit configuration.</p>
+    <div class="doc-table-wrap">
+        <table class="doc-table">
+            <thead><tr><th scope="col">Input state</th><th scope="col">Selection</th><th scope="col">Diagnostic</th></tr></thead>
+            <tbody>
+                <tr><td>Invalid or unsupported explicit selection</td><td>None</td><td><code>NEB004</code> error</td></tr>
+                <tr><td>Explicit non-Plain family lacks matching stylesheet evidence</td><td>None</td><td><code>NEB004</code> error</td></tr>
+                <tr><td>Explicit family conflicts with unambiguous evidence</td><td>None</td><td><code>NEB004</code> error</td></tr>
+                <tr><td>Supported explicit family, major, and evidence agree</td><td>Explicit adapter</td><td><code>NEB005</code> if full versions differ</td></tr>
+                <tr><td>No explicit family and one supported adapter is detected</td><td>Detected adapter</td><td>No selection diagnostic</td></tr>
+                <tr><td>No framework evidence</td><td>Plain</td><td><code>NEB001</code> info</td></tr>
+                <tr><td>Supported families conflict</td><td>Plain</td><td><code>NEB002</code> warning</td></tr>
+                <tr><td>Version is missing or unsupported</td><td>Plain</td><td><code>NEB003</code> warning</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="doc-section">
+    <h2>Explicit configuration</h2>
+    <p>Set all three properties when host links are ambiguous, assets are bundled, or an Auto solution has Server and Client compilations. The stylesheet path is project-relative and points to the real framework source.</p>
+    <CodeBlock Title="YourApp.csproj" Language="xml" Code="@Explicit" />
+    <p>Supported launch ranges are Bootstrap 5.3, Tailwind 4.0 through 4.3, and Bulma 1.0. For Plain, use version <code>0</code> or omit it for compatibility and omit the stylesheet path.</p>
+</section>
+
+<section class="doc-section">
+    <h2>What detection reads</h2>
+    <p>The build supplies bounded, project-local evidence files. Detection inspects registered host files, the declared stylesheet, root package manifests, and recognized Tailwind, PostCSS, Vite, and Webpack configuration. It performs no network access, Razor evaluation, package execution, or consumer-code execution.</p>
+    <ul>
+        <li>At most 32 files, 2 MiB per file, and 4 MiB in total.</li>
+        <li>Paths are normalized, deduplicated, and sorted ordinally.</li>
+        <li>Independent marker kinds increase confidence. A known filename without a version cannot select by itself.</li>
+        <li>Tailwind's <code>@TailwindImport</code> and <code>@TailwindTheme</code> identify major 4. <code>@TailwindBase</code> identifies unsupported major 3.</li>
+    </ul>
+</section>
+
+<section class="doc-section">
+    <h2>Registration and fluent compatibility</h2>
+    <p>Executable Web and Blazor WebAssembly hosts generate <code>GeneratedNebulaProfile</code> and <code>AddNebula</code>. Class libraries generate neither. Call <code>AddNebula()</code> once in each executable host.</p>
+    <p><code>NEB007</code> registration discovery is syntactic. It recognizes a visible <code>AddNebula</code> invocation with no arguments or one options lambda. Helper methods can hide registration from analysis. The startup registration check remains authoritative.</p>
+    <CodeBlock Title="Generated registration" Code="@Registration" />
+    <p>The compatibility overload validates its final CSS family against the generated profile. A direct mismatch reports <code>NEB008</code>. The code fix is limited to one direct declaration contradicted by explicit or corroborated evidence. It has no Fix All provider.</p>
+</section>
+
+<section class="doc-section">
+    <h2>NEB2002 · async void lifecycle overrides</h2>
+    <p>Blazor cannot await a void-returning lifecycle method. <code>NebulaLifecycleAnalyzer</code> follows semantic override chains, including custom base classes, and maps diagnostics in Razor back to the original <code>.razor</code> source.</p>
+    <div class="code-comparison">
+        <CodeBlock Title="Warning" Language="razor" Code="@BadLifecycle" />
+        <CodeBlock Title="Lifecycle-aware replacement" Language="razor" Code="@GoodLifecycle" />
+    </div>
+    <p>The same rule maps <code>OnParametersSet()</code> to <code>OnParametersSetAsync()</code> and <code>OnAfterRender(bool)</code> to <code>OnAfterRenderAsync(bool)</code>. There is no automatic fix because lifecycle ordering, base calls, and indirect overrides require review.</p>
+</section>
+
+<section class="doc-section">
+    <h2>NEB2006 · DynamicComponent parameter assignment</h2>
+    <Callout Title="Working-tree status" Kind="warning">
+        <p>This analyzer is present in the repository's current uncommitted working tree. This page documents that working tree, not a verified released package.</p>
+    </Callout>
+    <p>The analyzer checks supported inline <code>DynamicComponent</code> dictionaries against inherited public <code>[Parameter]</code> properties. It reports when the possible runtime value cannot be assigned to the target parameter type.</p>
+    <CodeBlock Title="Incompatible Text value" Language="razor" Code="@DynamicComponent" />
+    <p>Only recognized inline shapes are analyzed. Indirect component types or dictionaries, duplicate or nonconstant keys, nested frames, and unrecognized operations suppress analysis rather than guessing. <code>object</code>, <code>dynamic</code>, interfaces, and other subtype-dependent cases can remain unknown. No code fix is offered.</p>
+</section>
+
+<section class="doc-section">
+    <h2>After changing configuration</h2>
+    <p>Run a clean build and restart the host. Hot Reload does not reevaluate MSBuild items or replace an already registered profile. Auto Server and Client projects need identical explicit properties.</p>
+    <CodeBlock Title="Authoritative rebuild" Language="bash" Code="dotnet clean&#10;dotnet build" />
+    <a class="text-link" href="/docs/analyzers#nebula">Open the complete Nebula diagnostic reference <span>→</span></a>
+</section>
+
+@code {
+    private const string TailwindImport = "@import \"tailwindcss\"";
+    private const string TailwindTheme = "@theme";
+    private const string TailwindBase = "@tailwind base";
+
+    private const string Explicit = """
+        <PropertyGroup>
+          <NebulaCssFramework>Tailwind</NebulaCssFramework>
+          <NebulaCssFrameworkVersion>4</NebulaCssFrameworkVersion>
+          <NebulaCssStylesheet>wwwroot/css/app.css</NebulaCssStylesheet>
+        </PropertyGroup>
+        """;
+
+    private const string Registration = """
+        builder.Services.AddNebula();
+
+        // Compatibility overload. Its final family must match the profile.
+        builder.Services.AddNebula(options => options.Css.UseTailwind());
+        """;
+
+    private const string BadLifecycle = """
+        @code {
+            protected override async void OnInitialized()
+            {
+                await LoadCustomerAsync();
+            }
+        }
+        """;
+
+    private const string GoodLifecycle = """
+        @code {
+            protected override async Task OnInitializedAsync()
+            {
+                await LoadCustomerAsync();
+            }
+        }
+        """;
+
+    private const string DynamicComponent = """
+        <DynamicComponent Type="typeof(NebulaButton)"
+                          Parameters="_parameters" />
+
+        @code {
+            private readonly Dictionary<string, object?> _parameters = new()
+            {
+                // NebulaButton.Text is string?, not MarkupString.
+                ["Text"] = new MarkupString("<b>Save</b>")
+            };
+        }
+        """;
+}

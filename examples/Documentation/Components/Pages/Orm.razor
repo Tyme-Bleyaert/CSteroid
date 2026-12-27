@@ -1,0 +1,111 @@
+@page "/docs/orm"
+
+<DocHeader Eyebrow="Data access"
+           Title="One canonical contract, five ORM targets"
+           Lead="Select one data target per generated model, install its matching generator, and keep persistence output separate from plain models."
+           Package="CSteroid.Orm"
+           SourcePath="src/CSteroid/CSteroid.Orm" />
+
+<section class="doc-section">
+    <h2>Install the base and the matching generator</h2>
+    <p>Use <code>CSteroid</code> or <code>CSteroid.Generator</code> for base model generation, then add the generator package for each ORM flag you use. The all-in-one <code>CSteroid</code> package does not include the ORM generators.</p>
+    <CodeBlock Title="EF Core example" Language="bash" Code="@Install" />
+    <p>ORM generator packages bring <code>CSteroid.Core</code> and <code>CSteroid.Orm</code> in transitively. The package reference must match the selected flag. For example, the Dapper generator does not emit a model marked only for MongoDB.</p>
+</section>
+
+<section class="doc-section">
+    <h2>Select exactly one ORM per generated model</h2>
+    <p>Put <code>[OrmTarget]</code> beside one or more <code>[CanonicalModel]</code> attributes. Set <code>Model</code> to the generated target name when the selection applies to only one of those models.</p>
+    <CodeBlock Title="ICustomerDefinition.cs" Code="@Definition" />
+    <p>This interface produces a plain <code>Customer</code> through the base generator and a <code>CustomerEntity</code> through the EF Core generator. Without <code>Model = "CustomerEntity"</code>, the EF Core selection would apply to every model declared on the interface.</p>
+    <Callout Title="Flags are not composable output options" Kind="warning">
+        <p>Although <code>OrmTarget</code> is a flags enum, a generated model must resolve to no ORM or exactly one ORM. Multiple applicable attributes or bitwise combinations that resolve to more than one distinct ORM are invalid. Repeating the same single target is still a single selection. The base generator reports <code>CSG101</code> for conflicts, and ORM generators accept only an exact single-target match.</p>
+    </Callout>
+</section>
+
+<section class="doc-section">
+    <h2>ORM generators emit complete models</h2>
+    <p>An ORM generator does not decorate a class emitted by the base generator. It emits the complete class, record, or struct from the canonical interface, including inherited properties, exclusions, XML documentation, attributes, and any target-specific constructors.</p>
+    <div class="two-column-list">
+        <div><h3>Base generator ownership</h3><p>The base generator emits targets whose effective selection is <code>OrmTarget.None</code>. It skips every ORM-selected target and owns the <code>CSG101</code> conflict diagnostic.</p></div>
+        <div><h3>ORM generator ownership</h3><p>The matching ORM generator emits the complete target and applies its conventions. ORM models remain partial, and <code>Simple</code> does not seal them.</p></div>
+    </div>
+    <p>In a metadata-library solution, attach the generator to the project that owns the generated persistence type. Use <code>GeneratorConfig.GenerateOnlyNamespaces</code> to claim its exact output namespace and prevent another project from emitting the same model.</p>
+</section>
+
+<section class="doc-section">
+    <h2>Compare emitted conventions</h2>
+    <div class="doc-table-wrap">
+        <table class="doc-table">
+            <thead>
+                <tr><th scope="col">Target and package</th><th scope="col">Model conventions</th><th scope="col">Customization</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><a href="/docs/orm/efcore">EF Core</a><br><code>CSteroid.Generator.EFCore</code></td>
+                    <td>Forwards schema annotations, marks generated-target navigation properties <code>virtual</code>, and adds a public parameterless constructor to classes and records.</td>
+                    <td>Partial model plus a conditional <code>IEntityTypeConfiguration&lt;T&gt;</code> class with a <code>ConfigureEntity</code> partial hook.</td>
+                </tr>
+                <tr>
+                    <td><a href="/docs/orm/dapper">Dapper</a><br><code>CSteroid.Generator.Dapper</code></td>
+                    <td>Forwards <code>[Column]</code> and adds an all-property constructor. Classes and records also receive a public parameterless constructor when properties exist.</td>
+                    <td>Partial model. SQL, type maps, and connection code remain in the application.</td>
+                </tr>
+                <tr>
+                    <td><a href="/docs/orm/cosmosdb">Cosmos DB</a><br><code>CSteroid.Generator.CosmosDB</code></td>
+                    <td>Adds <code>[JsonPropertyName]</code> to every property, uses <code>id</code> for the identifier, and can mark a partition-key property.</td>
+                    <td>Partial model. Container and serializer configuration remain in the application.</td>
+                </tr>
+                <tr>
+                    <td><a href="/docs/orm/mongodb">MongoDB</a><br><code>CSteroid.Generator.MongoDB</code></td>
+                    <td>Adds <code>[BsonElement]</code> to every property and <code>[BsonId]</code> to the identifier.</td>
+                    <td>Partial model and optional forwarding of additional property attributes.</td>
+                </tr>
+                <tr>
+                    <td><a href="/docs/orm/postgresql">PostgreSQL</a><br><code>CSteroid.Generator.PostgreSQL</code></td>
+                    <td>Adds snake-case <code>[Column]</code> names, identity key metadata for <code>Id</code>, and <code>jsonb</code> column typing through <code>[PostgreJsonb]</code>.</td>
+                    <td>Partial model. Provider, context, and migration configuration remain in the application.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="doc-section next-steps">
+    <h2>Choose a target</h2>
+    <div class="next-card-grid">
+        <a href="/docs/orm/efcore"><strong>EF Core</strong><span>Entities, navigations, and fluent configuration.</span></a>
+        <a href="/docs/orm/dapper"><strong>Dapper</strong><span>Column metadata and constructor choices.</span></a>
+        <a href="/docs/orm/cosmosdb"><strong>Cosmos DB</strong><span>JSON names and partition-key metadata.</span></a>
+        <a href="/docs/orm/mongodb"><strong>MongoDB</strong><span>BSON identifiers and element names.</span></a>
+        <a href="/docs/orm/postgresql"><strong>PostgreSQL</strong><span>Snake-case columns, identity keys, and jsonb.</span></a>
+    </div>
+    <a class="text-link" href="/docs/analyzers#models">Review model and ORM diagnostics <span>→</span></a>
+</section>
+
+@code {
+    private const string Install = """
+        dotnet add package CSteroid
+        dotnet add package CSteroid.Generator.EFCore
+        """;
+
+    private const string Definition = """
+        using System.ComponentModel.DataAnnotations.Schema;
+        using CSteroid;
+
+        [CanonicalModel("Customer", CustomNamespace = "Shop.Customers")]
+        [CanonicalModel(
+            "CustomerEntity",
+            CustomNamespace = "Shop.Customers.Persistence")]
+        [OrmTarget(OrmTarget.EFCore, Model = "CustomerEntity")]
+        public interface ICustomerDefinition
+        {
+            int Id { get; set; }
+
+            [Column("display_name")]
+            string DisplayName { get; set; }
+
+            string Email { get; set; }
+        }
+        """;
+}

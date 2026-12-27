@@ -1,0 +1,141 @@
+@page "/docs/nebula/components"
+
+<DocHeader Eyebrow="Nebula"
+           Title="All 17 components"
+           Lead="A consistent behavioral and styling contract for actions, forms, navigation, feedback, disclosure, and overlays."
+           SourcePath="src/CSteroid/CSteroid.Nebula" />
+
+<section class="doc-section">
+    <h2>Component catalog</h2>
+    <p>Every component exposes semantic markup and stable Nebula hooks to the selected CSS adapter. The examples below use the same component API in Plain, Bootstrap, Tailwind, and Bulma applications.</p>
+    <div class="component-doc-grid">
+        @foreach (var component in DocumentationCatalog.NebulaComponents)
+        {
+            <article class="component-doc-card" id="@component.Slug">
+                <div class="component-doc-icon" aria-hidden="true">@component.Name[..1]</div>
+                <h3>@component.Name</h3>
+                <p>@component.Description</p>
+                <code>Nebula@component.Name.Replace(" ", string.Empty)</code>
+            </article>
+        }
+    </div>
+</section>
+
+<section class="doc-section">
+    <h2>Actions and feedback</h2>
+    <p>Buttons retain native behavior and expose variants, sizes, disabled state, and busy state. Alerts, badges, progress, and spinners communicate status without taking over application workflow.</p>
+    <CodeBlock Title="Actions" Language="razor" Code="@Actions" />
+</section>
+
+<section class="doc-section">
+    <h2>Forms use visible labels and two-way binding</h2>
+    <p>Text inputs, text areas, selects, checkboxes, radios, and switches integrate with Blazor binding. Inputs require a meaningful <code>Label</code>. Application validation remains responsible for useful messages and surrounding form structure.</p>
+    <CodeBlock Title="Profile form" Language="razor" Code="@Form" />
+</section>
+
+<section class="doc-section">
+    <h2>Disclosure and modal keep their behavior</h2>
+    <p>Typed content customizes what appears inside the canonical structure. It does not replace the trigger, dialog semantics, focus handling, or keyboard behavior. Modal requires <code>AccessibleName</code>.</p>
+    <CodeBlock Title="Modal with typed close actions" Language="razor" Code="@Modal" />
+    <ul>
+        <li>Focus moves into the dialog and is trapped while it is open.</li>
+        <li>Escape closes when enabled. Backdrop closing is configurable.</li>
+        <li>Focus returns to the opener after closing.</li>
+        <li>Typed close actions remain available when automatic close policies are disabled.</li>
+    </ul>
+</section>
+
+<section class="doc-section">
+    <h2>Tabs and tooltip keyboard behavior</h2>
+    <p>Tabs require a label and valid items. Arrow keys move between tabs, Home and End move to the boundaries, and normal Tab navigation reaches the active panel. Tooltips require descriptive text and appear on both hover and keyboard focus.</p>
+    <CodeBlock Title="Tabs" Language="razor" Code="@Tabs" />
+</section>
+
+<section class="doc-section">
+    <h2>Style individual parts</h2>
+    <p>Use <code>Class</code> on the root and named class parameters on exposed parts. CSS variables, ordinary application selectors, and stable data hooks handle presentation while Nebula retains behavior. Plain, Bootstrap, and Bulma append trimmed custom classes. Tailwind merges conflicting utilities through <code>TailwindMerge.NET</code>.</p>
+    <CodeBlock Title="Part customization" Language="razor" Code="@Customization" />
+    <Callout Title="Accessibility is shared work" Kind="note">
+        <p>Nebula supplies semantics and keyboard behavior. You supply meaningful content, accessible names, sufficient contrast, and safe overrides. Automated scans do not replace manual overlay and screen-reader review.</p>
+    </Callout>
+</section>
+
+<section class="doc-section">
+    <h2>Live source examples</h2>
+    <p>The original gallery source remains in the repository with live examples and parameter tables for every component. It is no longer part of the single-project examples solution.</p>
+    <a class="text-link" href="@DocumentationCatalog.SourceUrl("examples/Nebula/Nebula.Gallery")" target="_blank" rel="noopener noreferrer">Open the Nebula gallery source <span>↗</span></a>
+</section>
+
+@code {
+    private const string Actions = """
+        <NebulaButton Variant="NebulaVariant.Primary"
+                      OnClick="SaveAsync">Save changes</NebulaButton>
+        <NebulaButton Variant="NebulaVariant.Secondary"
+                      Size="NebulaSize.Small">Cancel</NebulaButton>
+        <NebulaButton Variant="NebulaVariant.Info"
+                      Busy="true">Saving</NebulaButton>
+
+        <NebulaProgress Value="65" Label="Upload progress" />
+        <NebulaSpinner Label="Loading customer" />
+        """;
+
+    private const string Form = """
+        <NebulaTextInput @bind-Value="_name"
+                         Label="Customer name"
+                         Placeholder="Ada Lovelace" />
+
+        <NebulaSelect @bind-Value="_theme" Label="Theme">
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+            <option value="system">System</option>
+        </NebulaSelect>
+
+        <NebulaSwitch @bind-Value="_updates"
+                      Label="Product updates" />
+        """;
+
+    private const string Modal = """
+        <NebulaButton OnClick="OpenModal">Edit customer</NebulaButton>
+        <NebulaModal @bind-Open="_open" AccessibleName="Edit customer">
+            <ChildContent Context="dialog">
+                <h3>Edit customer</h3>
+                <p>Update the customer details.</p>
+                <NebulaButton OnClick="dialog.CloseAsync">Done</NebulaButton>
+            </ChildContent>
+        </NebulaModal>
+
+        @code {
+            private bool _open;
+            private void OpenModal() => _open = true;
+        }
+        """;
+
+    private const string Tabs = """
+        <NebulaTabs @bind-SelectedIndex="_selected"
+                    Label="Customer sections"
+                    Items="_items" />
+
+        @code {
+            private int _selected;
+            private readonly IReadOnlyList<NebulaTabItem> _items = new[]
+            {
+                new NebulaTabItem("Profile",
+                    builder => builder.AddContent(0, "Profile details.")),
+                new NebulaTabItem("Billing",
+                    builder => builder.AddContent(0, "Billing history."))
+            };
+        }
+        """;
+
+    private const string Customization = """
+        <NebulaModal @bind-Open="_open"
+                     AccessibleName="Edit customer"
+                     Class="customer-modal"
+                     DialogClass="customer-modal__dialog"
+                     Style="--nebula-modal-radius: 12px">
+            <ChildContent Context="dialog">
+                <button type="button" @onclick="dialog.CloseAsync">Done</button>
+            </ChildContent>
+        </NebulaModal>
+        """;
+}

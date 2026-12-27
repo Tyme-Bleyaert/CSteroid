@@ -76,7 +76,7 @@ In an Auto solution, call `AddNebula()` in both the Server and `.Client` program
 
 See the [usage and support guide](https://github.com/Tyme-Bleyaert/CSteroid/blob/main/docs/nebula-usage.md), [detection troubleshooting](https://github.com/Tyme-Bleyaert/CSteroid/blob/main/docs/nebula-detection.md), [reliability diagnostics](https://github.com/Tyme-Bleyaert/CSteroid/blob/main/docs/nebula-reliability.md), and [accessibility review guide](https://github.com/Tyme-Bleyaert/CSteroid/blob/main/docs/nebula-accessibility.md).
 
-The [Nebula gallery](examples/Nebula/Nebula.Gallery/README.md) is a hostable documentation site with live examples and parameter tables for all 17 components. Its selector switches between Plain, Bootstrap 5, Tailwind 4, and Bulma 1. The README includes local run, Release publish, and hosting instructions.
+The [documentation website](examples/Documentation/) includes Nebula setup, component, configuration, and analyzer guidance.
 
 ## Features
 
@@ -254,8 +254,7 @@ generators), and let each layer project generate the models it owns:
 Each project attaches the generator packages and lists the namespaces it claims.
 Mappings are emitted in the project that owns the destination type, so dependencies
 always point inward (Domain never sees DTO mappings, etc.). Without the filter, every
-referencing project generates every model and builds collide. See
-[`examples/HexagonalDdd/`](examples/HexagonalDdd/) for a full working solution.
+referencing project generates every model and builds collide.
 
 ## Medium
 
@@ -505,7 +504,7 @@ Register the behavior by adding this attribute beneath `MediumCompositionRoot` i
 
 The call to `next` runs the next behavior or the command handler. Forward both the message and the cancellation token.
 
-See [`examples/Medium/`](examples/Medium/) for complete console and ASP.NET Core applications. If you are moving from MediatR, see the [migration guide](docs/medium-migration.md).
+If you are moving from MediatR, see the [migration guide](docs/medium-migration.md).
 
 ### Benchmark
 

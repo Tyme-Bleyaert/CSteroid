@@ -1,0 +1,138 @@
+@page "/docs/orm/efcore"
+
+<DocHeader Eyebrow="ORM targets"
+           Title="EF Core models and configuration"
+           Lead="Generate complete EF Core entity models, navigation-ready properties, and an optional fluent configuration hook from a canonical interface."
+           Package="CSteroid.Generator.EFCore"
+           SourcePath="src/CSteroid/CSteroid.Generator.EFCore" />
+
+<section class="doc-section">
+    <h2>Select the EF Core target</h2>
+    <p>Keep the base model package for plain models and ORM conflict diagnostics, add the EF Core generator, and reference EF Core in the project that compiles the generated configuration.</p>
+    <CodeBlock Title="Package setup" Language="bash" Code="@Install" />
+    <CodeBlock Title="IOrderDefinition.cs" Code="@Definition" />
+    <p><code>ForwardPropertyAttributes = true</code> carries EF Core attributes such as <code>[Precision]</code> to this target. Schema annotations such as <code>[Column]</code> have their own EF Core forwarding path. The project containing this interface must reference every attribute assembly used by the declaration.</p>
+</section>
+
+<section class="doc-section">
+    <h2>What the generator emits</h2>
+    <p>The EF Core generator owns the complete <code>OrderEntity</code> source file. The base generator skips this ORM-selected target.</p>
+    <CodeBlock Title="OrderEntity.g.cs, abbreviated" Code="@GeneratedModel" />
+    <div class="doc-table-wrap">
+        <table class="doc-table">
+            <thead><tr><th scope="col">Convention</th><th scope="col">Emitted behavior</th></tr></thead>
+            <tbody>
+                <tr><td>Properties</td><td>Public getters and setters from the interface and its base interfaces, subject to normal exclusions.</td></tr>
+                <tr><td>Navigations</td><td>A property whose type or supported collection element matches another generated target is marked <code>virtual</code>.</td></tr>
+                <tr><td>Construction</td><td>Classes and records receive an explicit public parameterless constructor. Structs do not.</td></tr>
+                <tr><td>Annotations</td><td>Schema annotations are forwarded. DataAnnotations follow <code>ValidationType.DataAnnotations</code>, and other property attributes require <code>ForwardPropertyAttributes</code>.</td></tr>
+                <tr><td>Extensibility</td><td>The generated model is partial and remains unsealed, including when <code>Simple</code> is selected.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="doc-section">
+    <h2>Configure the entity through the partial hook</h2>
+    <p>When both <code>IEntityTypeConfiguration&lt;T&gt;</code> and <code>EntityTypeBuilder&lt;T&gt;</code> resolve in the consumer compilation, the generator also emits <code>OrderEntityConfiguration</code> in <code>CSteroid.Generated.EFCore</code>. Its <code>Configure</code> method calls a static partial <code>ConfigureEntity</code> hook.</p>
+    <CodeBlock Title="OrderEntityConfiguration.cs" Code="@ConfigurationHook" />
+    <p>Register the generated configuration with your <code>DbContext</code>. Keys, indexes, conversions, relationships, and other fluent settings remain in your persistent partial class.</p>
+    <CodeBlock Title="ShopDbContext.cs" Code="@Usage" />
+    <Callout Title="Configuration output is conditional" Kind="note">
+        <p>If the EF Core configuration types do not resolve, the model is still generated but the configuration stub is omitted. The generator does not create a <code>DbContext</code>, migrations, or a database provider selection.</p>
+    </Callout>
+</section>
+
+<section class="doc-section">
+    <h2>Compiler integration</h2>
+    <p><code>CSteroidEFCoreGenerator</code> implements <code>IIncrementalGenerator</code>. This package has no project-specific <code>DiagnosticAnalyzer</code> or <code>CodeFixProvider</code>. Conflicting ORM selections are reported by the base model generator as <a href="/docs/analyzers#models"><code>CSG101</code></a>; configuration and unexpected generator failures use the shared diagnostics below.</p>
+    <DiagnosticsTable Product="Shared generators" />
+</section>
+
+@code {
+    private const string Install = """
+        dotnet add package CSteroid
+        dotnet add package CSteroid.Generator.EFCore
+        dotnet add package Microsoft.EntityFrameworkCore
+        """;
+
+    private const string Definition = """
+        using System.ComponentModel.DataAnnotations.Schema;
+        using CSteroid;
+        using Microsoft.EntityFrameworkCore;
+
+        [CanonicalModel(
+            "OrderEntity",
+            CustomNamespace = "Shop.Persistence",
+            ForwardPropertyAttributes = true)]
+        [OrmTarget(OrmTarget.EFCore)]
+        public interface IOrderDefinition
+        {
+            int Id { get; set; }
+
+            [Column("order_number")]
+            string OrderNumber { get; set; }
+
+            [Precision(18, 2)]
+            decimal Total { get; set; }
+        }
+        """;
+
+    private const string GeneratedModel = """
+        using System.ComponentModel.DataAnnotations.Schema;
+
+        namespace Shop.Persistence
+        {
+            public partial class OrderEntity
+            {
+                public int Id { get; set; }
+
+                [Column("order_number")]
+                public string OrderNumber { get; set; }
+
+                [global::Microsoft.EntityFrameworkCore.Precision(18, 2)]
+                public decimal Total { get; set; }
+
+                public OrderEntity() { }
+            }
+        }
+        """;
+
+    private const string ConfigurationHook = """
+        using Microsoft.EntityFrameworkCore.Metadata.Builders;
+        using Shop.Persistence;
+
+        namespace CSteroid.Generated.EFCore
+        {
+            public partial class OrderEntityConfiguration
+            {
+                static partial void ConfigureEntity(EntityTypeBuilder<OrderEntity> builder)
+                {
+                    builder.HasKey(x => x.Id);
+                    builder.HasIndex(x => x.OrderNumber).IsUnique();
+                }
+            }
+        }
+        """;
+
+    private const string Usage = """
+        using CSteroid.Generated.EFCore;
+        using Microsoft.EntityFrameworkCore;
+        using Shop.Persistence;
+
+        public sealed class ShopDbContext : DbContext
+        {
+            public ShopDbContext(DbContextOptions<ShopDbContext> options)
+                : base(options)
+            {
+            }
+
+            public DbSet<OrderEntity> Orders => Set<OrderEntity>();
+
+            protected override void OnModelCreating(ModelBuilder modelBuilder)
+            {
+                modelBuilder.ApplyConfiguration(new OrderEntityConfiguration());
+            }
+        }
+        """;
+}

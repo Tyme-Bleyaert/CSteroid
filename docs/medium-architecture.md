@@ -364,9 +364,6 @@ src/CSteroid/
     Diagnostics.cs                          descriptors; analyzer reporting only
 
   CSteroid.Generator.Medium.Tests/    net10.0 xUnit
-
-examples/Medium/Sample.WebApi/
-examples/Medium/Sample.Application/   cross-assembly handler library
 ```
 
 There is no separate analyzer package, generator package, extensions package,

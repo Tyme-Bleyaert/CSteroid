@@ -42,7 +42,6 @@ jobs:
           cache-dependency-path: |
             src/CSteroid/CSteroid.Nebula/package-lock.json
             src/CSteroid/CSteroid.Nebula.BrowserBenchmarks/package-lock.json
-            examples/Nebula/Nebula.Spike/package-lock.json
 
       - name: Install Nebula catalog dependencies
         working-directory: src/CSteroid/CSteroid.Nebula
@@ -93,9 +92,6 @@ jobs:
       - name: Verify Native AOT profiles
         run: node src/CSteroid/CSteroid.Nebula/scripts/verify-native-aot.mjs --package artifacts/nebula-m2/packages/CSteroid.Nebula.1.0.0-m2.nupkg --package-version 1.0.0-m2 --rid linux-x64
 
-      - name: Verify Nebula M2 real consumers
-        run: node examples/Nebula/verify-m2-consumers.mjs
-
       - name: Restore examples
         run: dotnet restore examples/Examples.slnx
 
@@ -105,77 +101,10 @@ jobs:
       - name: Test
         run: dotnet test src/CSteroid/CSteroid.slnx -c Release --no-build --verbosity normal
 
-      - name: Install browser checks
-        working-directory: examples/Nebula/Nebula.Spike
-        run: npm ci --no-audit --no-fund
-
-      - name: Install browsers
-        working-directory: examples/Nebula/Nebula.Spike
-        run: npx playwright install --with-deps chromium firefox webkit
+      - name: Install Chromium
+        working-directory: src/CSteroid/CSteroid.Nebula.BrowserBenchmarks
+        run: npx playwright install --with-deps chromium
 
       - name: Verify trimmed WebAssembly publish in Chromium
         working-directory: src/CSteroid/CSteroid.Nebula.BrowserBenchmarks
         run: npm run verify:publish
-
-      - name: Verify Nebula net10 in real browsers
-        working-directory: examples/Nebula/Nebula.Spike
-        run: npm run verify:browser
-
-      - name: Verify Nebula net8 in real browsers
-        working-directory: examples/Nebula/Nebula.Spike
-        run: NEBULA_TFM=net8.0 npm run verify:browser
-
-      - name: Upload Nebula browser evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: nebula-m2-browser
-          path: artifacts/nebula-m2-browser/
-          if-no-files-found: ignore
-
-  visual-regression:
-    runs-on: windows-latest
-    timeout-minutes: 20
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-
-      - name: Setup .NET
-        uses: actions/setup-dotnet@v6
-        with:
-          dotnet-version: 10.0.x
-
-      - name: Setup Node
-        uses: actions/setup-node@v6
-        with:
-          node-version: 24
-          cache: npm
-          cache-dependency-path: examples/Nebula/Nebula.Spike/package-lock.json
-
-      - name: Install gallery dependencies
-        working-directory: examples/Nebula/Nebula.Spike
-        run: npm ci --no-audit --no-fund
-
-      - name: Install Chromium
-        working-directory: examples/Nebula/Nebula.Spike
-        run: npx playwright install chromium
-
-      - name: Restore examples
-        run: dotnet restore examples/Examples.slnx
-
-      - name: Verify gallery visual baselines
-        working-directory: examples/Nebula/Nebula.Spike
-        env:
-          NEBULA_BROWSER: chromium
-        run: npm run verify:browser -- --visual
-
-      - name: Upload visual failure evidence
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: nebula-visual-failure
-          path: artifacts/nebula-m2-browser/net10.0/
-          if-no-files-found: ignore

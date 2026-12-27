@@ -1,0 +1,319 @@
+@page "/"
+@layout Layout.HomeLayout
+
+<PageTitle>CSteroid · Interface-first .NET tooling</PageTitle>
+<HeadContent>
+    <meta name="description" content="Generate models, mappings, validation, mediator dispatch, and Blazor components from clear C# contracts with CSteroid." />
+</HeadContent>
+
+<section class="home-hero">
+    <div class="hero-orb hero-orb-one" aria-hidden="true"></div>
+    <div class="hero-orb hero-orb-two" aria-hidden="true"></div>
+    <div class="home-container hero-grid">
+        <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> Open source .NET toolkit</div>
+            <h1>Define the contract.<br /><span>Generate the rest.</span></h1>
+            <p>CSteroid turns interface-first definitions into the models, mappings, validation, and integrations your application needs. Less repetitive code. More room for the work that matters.</p>
+            <div class="hero-actions">
+                <a class="button button-primary" href="/docs/getting-started">Start building <span aria-hidden="true">→</span></a>
+                <a class="button button-secondary" href="#products">Explore the toolkit</a>
+            </div>
+            <div class="hero-meta" aria-label="Project highlights">
+                <span><strong>C# 9+</strong> generated output</span>
+                <span><strong>Roslyn</strong> incremental generators</span>
+                <span><strong>MIT</strong> licensed code</span>
+            </div>
+        </div>
+        <div class="hero-visual" aria-label="Interface-first generation example">
+            <div class="hero-code-window">
+                <div class="window-bar">
+                    <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                    <span>IUserDefinition.cs</span>
+                    <span class="window-badge">SOURCE</span>
+                </div>
+                <pre class="hero-code"><code><span class="code-purple">[CanonicalModel(<span class="code-green">"User"</span>,
+    MappingTypes = MappingTypes.ExtensionMethod)]</span>
+<span class="code-purple">[CanonicalModel(<span class="code-green">"UserDto"</span>,
+    MappingTypes = MappingTypes.ExtensionMethod,
+    ValidationType = ValidationType.Custom | ValidationType.Async)]</span>
+<span class="code-blue">public interface</span> <span class="code-yellow">IUserDefinition</span>
+{
+    <span class="code-blue">public int</span> Id { <span class="code-blue">get</span>; <span class="code-blue">set</span>; }
+
+    [<span class="code-yellow">Required</span>]
+    [<span class="code-yellow">MaxLength</span>(<span class="code-orange">100</span>)]
+    <span class="code-blue">public string</span> Name { <span class="code-blue">get</span>; <span class="code-blue">set</span>; }
+
+    [<span class="code-yellow">EmailAddress</span>]
+    <span class="code-blue">public string</span> Email { <span class="code-blue">get</span>; <span class="code-blue">set</span>; }
+}</code></pre>
+            </div>
+            <div class="generated-output">
+                <div class="generated-output-heading"><span class="generated-pulse"></span> Generated at build time</div>
+                <div class="generated-files">
+                    <span><i aria-hidden="true">C#</i> User.g.cs</span>
+                    <span><i aria-hidden="true">C#</i> UserDto.g.cs</span>
+                    <span><i aria-hidden="true">↗</i> CSteroidMappings.g.cs</span>
+                    <span><i aria-hidden="true">✓</i> UserDtoValidator.g.cs</span>
+                </div>
+            </div>
+            <div class="hero-orbit" aria-hidden="true"></div>
+        </div>
+    </div>
+</section>
+
+<section class="trust-strip">
+    <div class="home-container trust-strip-inner">
+        <span>One definition in</span>
+        <div><strong>Models</strong><span>Mapping</span><strong>Validation</strong><span>Mediator</span><strong>Blazor UI</strong><span>ORM targets</span></div>
+        <span>Repeatable output out</span>
+    </div>
+</section>
+
+<section class="home-section products-section" id="products">
+    <div class="home-container">
+        <div class="section-heading centered-heading">
+            <span class="section-kicker">The toolkit</span>
+            <h2>Small packages. Big leverage.</h2>
+            <p>Use the complete stack or choose only the generators your project needs. Every package has a focused job and a shared contract-first philosophy.</p>
+        </div>
+        <div class="product-grid">
+            <a class="product-card" href="/docs/models">
+                <span class="product-icon icon-models" aria-hidden="true">{ }</span>
+                <h3>Models</h3>
+                <p>Turn one annotated interface into consistent classes, records, or structs.</p>
+                <span class="product-link">Meet the model generator <span>→</span></span>
+            </a>
+            <a class="product-card" href="/docs/mapping">
+                <span class="product-icon icon-mapping" aria-hidden="true">⇄</span>
+                <h3>Mapping</h3>
+                <p>Generate explicit, customizable mappings, casts, DI mappers, and LINQ projections.</p>
+                <span class="product-link">Map without repetition <span>→</span></span>
+            </a>
+            <a class="product-card" href="/docs/validation">
+                <span class="product-icon icon-validation" aria-hidden="true">✓</span>
+                <h3>Validation</h3>
+                <p>Combine DataAnnotations with fluent, asynchronous, and nested rules.</p>
+                <span class="product-link">Validate with confidence <span>→</span></span>
+            </a>
+            <a class="product-card" href="/docs/nebula">
+                <span class="product-icon icon-nebula" aria-hidden="true">✦</span>
+                <h3>Nebula</h3>
+                <p>Accessible Blazor components that adapt to your CSS framework, not the other way around.</p>
+                <span class="product-link">Explore components <span>→</span></span>
+            </a>
+            <a class="product-card" href="/docs/medium">
+                <span class="product-icon icon-medium" aria-hidden="true">M</span>
+                <h3>Medium</h3>
+                <p>A typed mediator with generated dispatch and dependency-injection registration.</p>
+                <span class="product-link">Send your first command <span>→</span></span>
+            </a>
+            <a class="product-card" href="/docs/orm">
+                <span class="product-icon icon-orm" aria-hidden="true">▦</span>
+                <h3>ORM targets</h3>
+                <p>Shape complete models for EF Core, Dapper, Cosmos DB, MongoDB, or PostgreSQL.</p>
+                <span class="product-link">Choose your target <span>→</span></span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="home-section feature-section">
+    <div class="home-container feature-grid">
+        <div class="feature-copy">
+            <span class="section-kicker">Interface-first model generation</span>
+            <h2>Your interface is the single source of truth.</h2>
+            <p>Declare each target beside the properties it shares. CSteroid discovers inherited properties, preserves XML documentation, and emits deterministic source on every build.</p>
+            <ul class="feature-list">
+                <li><span>01</span><div><strong>Define once</strong><p>Multiple targets share one canonical contract.</p></div></li>
+                <li><span>02</span><div><strong>Generate what you own</strong><p>Namespace filters keep layered solutions collision-free.</p></div></li>
+                <li><span>03</span><div><strong>Extend safely</strong><p>Partial hooks keep custom behavior out of generated files.</p></div></li>
+            </ul>
+            <a class="text-link" href="/docs/architecture">See how generation works <span>→</span></a>
+        </div>
+        <CodeBlock Title="Order.Definition.cs" Code="@DefinitionCode" />
+    </div>
+</section>
+
+<section class="home-section spotlight-section" id="mapper">
+    <div class="home-container spotlight-grid">
+        <div class="spotlight-code">
+            <CodeBlock Title="Mapping.cs" Code="@MappingCode" />
+            <div class="code-caption"><span>Extension methods</span><span>Nested models</span><span>Build-time output</span></div>
+        </div>
+        <div class="spotlight-copy">
+            <span class="section-kicker">Mapping</span>
+            <h2>From one shape to another. Without the boilerplate.</h2>
+            <p>Generate direct assignments and nested mappings at compile time. Choose extension methods, static methods, casts, dependency injection, or queryable projections.</p>
+            <p>Need control? Customize the generated mapper through <code>ConfigureMapping</code>. Need the leanest path? Mark a source <code>Simple</code> and skip overridable plumbing.</p>
+            <a class="text-link" href="/docs/mapping">Read the mapping guide <span>→</span></a>
+        </div>
+    </div>
+</section>
+
+<section class="home-section spotlight-section validation-spotlight" id="validation">
+    <div class="home-container spotlight-grid">
+        <div class="spotlight-copy">
+            <span class="section-kicker">Validation + Blazor</span>
+            <h2>Rules that travel from contract to form.</h2>
+            <p>Seed validators from DataAnnotations, add fluent sync or async rules, and validate nested objects and collections. The Blazor adapter connects results to <code>EditContext</code> without hiding async completion.</p>
+            <div class="mini-feature-row">
+                <div><strong>Whole-model</strong><span>Cross-property rules stay correct.</span></div>
+                <div><strong>Async-safe</strong><span>Only the latest run updates messages.</span></div>
+            </div>
+            <a class="text-link" href="/docs/validation">Explore validation <span>→</span></a>
+        </div>
+        <CodeBlock Title="UserDtoValidator.cs" Code="@ValidationCode" />
+    </div>
+</section>
+
+<section class="home-section nebula-section" id="nebula">
+    <div class="home-container nebula-panel">
+        <div class="nebula-copy">
+            <span class="section-kicker light-kicker">Nebula for Blazor</span>
+            <h2>One component API.<br />Your design system.</h2>
+            <p>Seventeen accessible components with one behavioral contract across Plain CSS, Bootstrap 5, Tailwind 4, and Bulma 1. Select one adapter at build time and keep your own visual language.</p>
+            <div class="adapter-list" aria-label="Supported CSS frameworks">
+                <span>Plain</span><span>Bootstrap 5</span><span>Tailwind 4</span><span>Bulma 1</span>
+            </div>
+            <a class="button button-light" href="/docs/nebula">Discover Nebula <span>→</span></a>
+        </div>
+        <div class="nebula-demo" aria-label="Nebula component illustration">
+            <div class="demo-toolbar"><span class="demo-logo">N</span><span>Account settings</span><span class="demo-avatar">TB</span></div>
+            <div class="demo-body">
+                <div class="demo-label">PROFILE</div>
+                <h3>Make it yours.</h3>
+                <p>A consistent component contract, styled your way.</p>
+                <div class="demo-field"><span>Display name</span><div>Tyme Bleyaert</div></div>
+                <div class="demo-field"><span>Framework</span><div>Nebula Plain <span>⌄</span></div></div>
+                <div class="demo-toggle-row"><span>Product updates<small>Occasional news, never noise.</small></span><span class="demo-toggle"><i></i></span></div>
+                <button type="button" tabindex="-1">Save changes</button>
+            </div>
+            <div class="demo-toast"><span>✓</span><div><strong>Looking good</strong><small>Accessible by default.</small></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="home-section spotlight-section" id="medium">
+    <div class="home-container spotlight-grid">
+        <div class="medium-flow-wrap">
+            <div class="medium-flow">
+                <div class="flow-node"><span>01</span><strong>ICommand&lt;T&gt;</strong><small>Your message</small></div>
+                <div class="flow-arrow" aria-hidden="true">→</div>
+                <div class="flow-node flow-node-accent"><span>02</span><strong>IMedium</strong><small>Generated dispatch</small></div>
+                <div class="flow-arrow" aria-hidden="true">→</div>
+                <div class="flow-node"><span>03</span><strong>Handler</strong><small>Your behavior</small></div>
+            </div>
+            <CodeBlock Title="Program.cs" Code="@MediumCode" />
+        </div>
+        <div class="spotlight-copy">
+            <span class="section-kicker">Medium</span>
+            <h2>Mediator dispatch, resolved before runtime.</h2>
+            <p>Send commands, publish messages, stream results, and compose pipeline behaviors. Medium discovers closed routes and emits registration code without runtime assembly scanning.</p>
+            <p>The analyzer validates routes while you write. Targeted IDE fixes can add missing handlers and assembly declarations.</p>
+            <a class="text-link" href="/docs/medium">Meet Medium <span>→</span></a>
+        </div>
+    </div>
+</section>
+
+<section class="home-section orm-section">
+    <div class="home-container">
+        <div class="section-heading split-heading">
+            <div><span class="section-kicker">ORM generators</span><h2>One model contract. Five data targets.</h2></div>
+            <a class="text-link" href="/docs/orm">Compare all targets <span>→</span></a>
+        </div>
+        <div class="orm-grid">
+            <a href="/docs/orm/efcore"><span>EF</span><strong>EF Core</strong><small>Navigation + configuration</small></a>
+            <a href="/docs/orm/dapper"><span>D</span><strong>Dapper</strong><small>Materialization-ready models</small></a>
+            <a href="/docs/orm/cosmosdb"><span>C</span><strong>Cosmos DB</strong><small>JSON + partition keys</small></a>
+            <a href="/docs/orm/mongodb"><span>M</span><strong>MongoDB</strong><small>BSON serialization</small></a>
+            <a href="/docs/orm/postgresql"><span>P</span><strong>PostgreSQL</strong><small>Relational schema annotations</small></a>
+        </div>
+    </div>
+</section>
+
+<section class="home-section analyzer-banner-section">
+    <div class="home-container analyzer-banner">
+        <div class="analyzer-symbol" aria-hidden="true">{ ! }</div>
+        <div><span class="section-kicker">Compiler confidence</span><h2>Problems surface where you write code.</h2><p>Explore every CSG, CSM, and NEB diagnostic, the generators and analyzers behind them, and the available IDE fixes.</p></div>
+        <a class="button button-secondary" href="/docs/analyzers">Diagnostic reference <span>→</span></a>
+    </div>
+</section>
+
+<section class="home-cta">
+    <div class="home-container">
+        <img src="brand-mark.png" width="70" height="57" alt="" />
+        <h2>Write less plumbing.<br />Build more product.</h2>
+        <p>Start with one interface. Let Roslyn take it from there.</p>
+        <div class="hero-actions centered-actions">
+            <a class="button button-primary" href="/docs/getting-started">Get started <span>→</span></a>
+            <a class="button button-secondary" href="@DocumentationCatalog.GitHubUrl" target="_blank" rel="noopener noreferrer">Star on GitHub ↗</a>
+        </div>
+    </div>
+</section>
+
+@code {
+    private const string DefinitionCode = """
+        [CanonicalModel("Order", CustomNamespace = "Shop.Domain")]
+        [CanonicalModel("OrderDto", CustomNamespace = "Shop.Contracts")]
+        public interface IOrderDefinition
+        {
+            int Id { get; set; }
+            string Product { get; set; }
+            decimal UnitPrice { get; set; }
+
+            [ExcludeFromGeneration("OrderDto")]
+            string InternalReference { get; set; }
+        }
+        """;
+
+    private const string MappingCode = """
+        // Generated from the canonical definition
+        UserDto dto = user.MapToUserDto();
+        User entity = dto.MapToUser();
+
+        // Shared properties are assigned at build time
+        string displayName = dto.Name;
+        string email = entity.Email;
+        """;
+
+    private const string ValidationCode = """
+        using CSteroid.Generated.Models;
+
+        namespace CSteroid.Generated.Validation
+        {
+            internal partial class UserDtoValidator
+            {
+                static partial void ConfigureValidation(
+                    ValidationConfiguration<UserDto> config)
+                {
+                    config.AddRules(rules =>
+                    {
+                        rules.For(x => x.Email)
+                             .NotEmpty()
+                             .MustAsync(IsAvailableAsync, "Email is in use.");
+                    });
+                }
+
+                private static Task<bool> IsAvailableAsync(
+                    string email,
+                    CancellationToken cancellationToken)
+                {
+                    return Task.FromResult(
+                        !email.EndsWith("@taken.example", StringComparison.Ordinal));
+                }
+            }
+        }
+        """;
+
+    private const string MediumCode = """
+        [assembly: MediumCompositionRoot]
+
+        var services = new ServiceCollection();
+        services.AddMedium();
+
+        var medium = provider.GetRequiredService<IMedium>();
+        var receipt = await medium.Send(
+            new CreateOrder("SKU-123"));
+        """;
+}

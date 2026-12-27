@@ -1,0 +1,150 @@
+@page "/docs/getting-started"
+
+<DocHeader Eyebrow="Start here"
+           Title="From interface to implementation"
+           Lead="Install CSteroid, define one canonical interface, and generate your first models, mappings, and validators."
+           Package="CSteroid"
+           SourcePath="README.md" />
+
+<section class="doc-section">
+    <h2>Before you start</h2>
+    <p>You need a .NET SDK and C# 9 or later in the consuming project. Core and the model generators target <code>netstandard2.0</code>. Generated models work across modern .NET and .NET Framework consumers that support the required language version.</p>
+    <p>The optional Blazor adapter and Nebula target .NET 8 and .NET 10. This documentation website itself runs on .NET 10.</p>
+</section>
+
+<section class="doc-section">
+    <div class="step-heading"><span>1</span><h2>Choose your packages</h2></div>
+    <p>The all-in-one package includes Core and the base model, mapping, and validation generators. ORM generators, Medium, Nebula, and the Blazor adapter remain separate.</p>
+    <CodeBlock Title="All-in-one" Language="bash" Code="dotnet add package CSteroid" />
+    <p>For finer control, install only the pieces you use. Generator packages bring <code>CSteroid.Core</code> in transitively.</p>
+    <CodeBlock Title="Individual packages" Language="bash" Code="@Packages" />
+</section>
+
+<section class="doc-section">
+    <div class="step-heading"><span>2</span><h2>Define a canonical model</h2></div>
+    <p>Add one <code>[CanonicalModel]</code> for every target you want. Targets declared on the same interface can map to one another. Properties from base interfaces are included, and XML documentation is preserved.</p>
+    <CodeBlock Title="IUserModelDefinition.cs" Code="@Definition" />
+</section>
+
+<section class="doc-section">
+    <div class="step-heading"><span>3</span><h2>Build and use the output</h2></div>
+    <p>Roslyn emits the source during compilation. You do not need to check generated files into source control. In Visual Studio, inspect them under <strong>Dependencies → Analyzers</strong> for the relevant generator.</p>
+    <CodeBlock Title="Build" Language="bash" Code="dotnet build" />
+    <CodeBlock Title="Use the generated types" Code="@Usage" />
+    <Callout Title="Do not edit generated files" Kind="warning">
+        <p>Generated files start with <code>// &lt;auto-generated /&gt;</code> and are replaced on every build. Add behavior in your own partial classes or through the generated configuration hooks.</p>
+    </Callout>
+</section>
+
+<section class="doc-section">
+    <div class="step-heading"><span>4</span><h2>Extend the generated types</h2></div>
+    <p>Use a partial model for computed behavior. Use <code>ConfigureValidation</code> for custom rules and <code>ConfigureMapping</code> for a mapping override. The mapping hook is intentionally unavailable for non-overridable <code>Simple</code> mappings.</p>
+    <CodeBlock Title="User.Behavior.cs" Code="@PartialModel" />
+    <CodeBlock Title="UserDtoValidator.cs" Code="@PartialValidator" />
+</section>
+
+<section class="doc-section">
+    <h2>Generate across project boundaries</h2>
+    <p>In a layered solution, place canonical interfaces in a metadata library that references only <code>CSteroid.Core</code>. Attach the generator packages to each consuming project and declare exactly which model namespaces that project owns.</p>
+    <CodeBlock Title="AssemblyInfo.cs" Code="@NamespaceConfig" />
+    <p>Models and validators are emitted only for claimed namespaces. Mappings point inward to locally owned destination types. This prevents duplicate <code>CS0436</code> definitions and keeps Domain code independent of Application DTOs.</p>
+    <Callout Title="Configuration diagnostics" Kind="note">
+        <p><code>CSG102</code> warns when a claimed namespace matches no target. <code>CSG103</code> tells you when a layered metadata library has no namespace filter. See the <a href="/docs/analyzers#shared-generators">shared diagnostic reference</a>.</p>
+    </Callout>
+</section>
+
+<section class="doc-section next-steps">
+    <h2>Where to go next</h2>
+    <div class="next-card-grid">
+        <a href="/docs/models"><strong>Shape your models</strong><span>Classes, records, structs, exclusions, and naming.</span></a>
+        <a href="/docs/mapping"><strong>Choose mapping entry points</strong><span>Methods, casts, DI, and projections.</span></a>
+        <a href="/docs/validation"><strong>Add real validation</strong><span>Fluent, async, nested, and Blazor forms.</span></a>
+        <a href="/docs/nebula"><strong>Build the interface</strong><span>Accessible components in your CSS system.</span></a>
+    </div>
+</section>
+
+@code {
+    private const string Packages = """
+        dotnet add package CSteroid.Core
+        dotnet add package CSteroid.Generator
+        dotnet add package CSteroid.Generator.Mapping
+        dotnet add package CSteroid.Generator.Validation
+        """;
+
+    private const string Definition = """
+        using System.ComponentModel.DataAnnotations;
+        using CSteroid;
+
+        [CanonicalModel("User", MappingTypes = MappingTypes.ExtensionMethod)]
+        [CanonicalModel(
+            "UserDto",
+            MappingTypes = MappingTypes.ExtensionMethod,
+            ValidationType = ValidationType.Custom | ValidationType.Async)]
+        public interface IUserModelDefinition
+        {
+            int Id { get; set; }
+
+            [Required]
+            [MaxLength(100)]
+            string Name { get; set; }
+
+            [EmailAddress]
+            string Email { get; set; }
+
+            [ExcludeFromGeneration("UserDto")]
+            string SocialSecurityNumber { get; set; }
+        }
+        """;
+
+    private const string Usage = """
+        var user = new User
+        {
+            Id = 1,
+            Name = "Ada Lovelace",
+            Email = "ada@example.com"
+        };
+
+        UserDto dto = user.MapToUserDto();
+
+        var validator = new UserDtoValidator();
+        var result = await validator.ValidateAsync(dto);
+        """;
+
+    private const string PartialModel = """
+        namespace CSteroid.Generated.Models
+        {
+            public partial class User
+            {
+                public string DisplayName => $"{Name} ({Email})";
+            }
+        }
+        """;
+
+    private const string PartialValidator = """
+        using CSteroid.Generated.Models;
+
+        namespace CSteroid.Generated.Validation
+        {
+            internal partial class UserDtoValidator
+            {
+                static partial void ConfigureValidation(
+                    ValidationConfiguration<UserDto> config)
+                {
+                    config.AddRules(rules => rules
+                        .For(x => x.Name)
+                        .NotEmpty());
+                }
+            }
+        }
+        """;
+
+    private const string NamespaceConfig = """
+        using CSteroid;
+
+        [assembly: GeneratorConfig(
+            GenerateOnlyNamespaces = new[]
+            {
+                "MyApp.User.Application.Dtos"
+            })]
+        """;
+}

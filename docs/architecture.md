@@ -205,10 +205,7 @@ Configuration diagnostics (`CSteroid.Generator.Shared/ConfigDiagnostics.cs`):
 
 Layering rules beyond what the compiler enforces (e.g. "Domain must not depend
 on Application") are consumer policy: enforce them with architecture tests such
-as ArchUnitNET, not in the generator. See `examples/HexagonalDdd/README.md`.
-
-See `examples/HexagonalDdd/` for a full metadata-lib solution with per-layer
-projects.
+as ArchUnitNET, not in the generator.
 
 ## Testing details
 

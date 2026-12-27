@@ -1,0 +1,10 @@
+<aside class="callout callout-@Kind">
+    <strong>@Title</strong>
+    <div>@ChildContent</div>
+</aside>
+
+@code {
+    [Parameter, EditorRequired] public string Title { get; set; } = string.Empty;
+    [Parameter] public string Kind { get; set; } = "note";
+    [Parameter, EditorRequired] public RenderFragment ChildContent { get; set; } = default!;
+}

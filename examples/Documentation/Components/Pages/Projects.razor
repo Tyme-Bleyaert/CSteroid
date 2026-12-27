@@ -1,0 +1,41 @@
+@page "/docs/projects"
+
+<DocHeader Eyebrow="Reference"
+           Title="Project explorer"
+           Lead="All 25 non-test projects under src/CSteroid, grouped by what consumers install and what maintainers build." />
+
+<section class="doc-section">
+    <h2>Choose packages before projects</h2>
+    <p>Most consumers need only the <a href="/docs/packages">package reference</a>. This inventory helps contributors trace package contents, compiler integration, and repository support code. Test projects are excluded.</p>
+    <p>The eight model generator projects ship as analyzer packages. Medium and Nebula instead bundle their nonpackable generator and code-fix projects into <code>CSteroid.Medium</code> and <code>CSteroid.Nebula</code>. Shared compiler code is bundled rather than installed as a separate package.</p>
+</section>
+
+<section class="doc-section" id="runtime-packages">
+    <h2>Runtime packages</h2>
+    <p>These projects provide the all-in-one package, public runtime contracts, framework adapters, and the Medium and Nebula package owners.</p>
+    <ProjectTable Category="Runtime packages" />
+</section>
+
+<section class="doc-section" id="model-generators">
+    <h2>Model generators</h2>
+    <p>Install the base, mapping, or validation generator for interface-first generation. Add each ORM generator that your models select.</p>
+    <ProjectTable Category="Model generators" />
+</section>
+
+<section class="doc-section" id="medium-nebula">
+    <h2>Medium &amp; Nebula</h2>
+    <p>These nonpackable projects contain compiler and IDE payloads that ship inside the Medium and Nebula packages.</p>
+    <ProjectTable Category="Medium & Nebula" />
+</section>
+
+<section class="doc-section" id="build-test-support">
+    <h2>Build &amp; test support</h2>
+    <p>These projects support generator implementations, MSBuild integration, and tests. Consumers do not install them directly.</p>
+    <ProjectTable Category="Build & test support" />
+</section>
+
+<section class="doc-section" id="benchmarks">
+    <h2>Benchmarks</h2>
+    <p>Benchmark projects measure mapping, validation, Medium, and Nebula behavior. They are not product packages.</p>
+    <ProjectTable Category="Benchmarks" />
+</section>

@@ -1,0 +1,152 @@
+@page "/docs/medium/migration"
+
+<DocHeader Eyebrow="Medium"
+           Title="Migrate from MediatR"
+           Lead="Translate closed requests, notifications, handlers, and behaviors to Medium while redesigning unsupported dispatch features explicitly."
+           SourcePath="docs/medium-migration.md" />
+
+<Callout Title="Not a compatibility layer" Kind="warning">
+    <p>Medium supports a mechanical migration for common closed handlers. It does not reproduce every MediatR dispatch or processing feature. Keep unsupported slices on MediatR during a staged migration or redesign them for Medium's exact-route model.</p>
+</Callout>
+
+<section class="doc-section">
+    <h2>Translate the contracts</h2>
+    <div class="doc-table-wrap">
+        <table class="doc-table">
+            <thead><tr><th scope="col">MediatR</th><th scope="col">Medium</th><th scope="col">Change</th></tr></thead>
+            <tbody>
+                <tr><td><code>IRequest&lt;T&gt;</code></td><td><code>ICommand&lt;T&gt;</code></td><td>Keep the response type.</td></tr>
+                <tr><td><code>IRequest&lt;Unit&gt;</code></td><td><code>ICommand</code></td><td>Remove <code>Unit</code> and its return value.</td></tr>
+                <tr><td><code>INotification</code></td><td><code>IMessage</code></td><td>Publication now targets message handlers.</td></tr>
+                <tr><td><code>IRequestHandler&lt;T, TResponse&gt;</code></td><td><code>ICommandHandler&lt;T, TResponse&gt;</code></td><td>Return <code>ValueTask&lt;TResponse&gt;</code>.</td></tr>
+                <tr><td><code>IRequestHandler&lt;T&gt;</code></td><td><code>ICommandHandler&lt;T&gt;</code></td><td>Return <code>ValueTask</code>.</td></tr>
+                <tr><td><code>INotificationHandler&lt;T&gt;</code></td><td><code>IMessageHandler&lt;T&gt;</code></td><td>Return <code>ValueTask</code>.</td></tr>
+                <tr><td><code>IMediator</code></td><td><code>IMedium</code></td><td>Or inject <code>ISender</code>, <code>IStreamSender</code>, or <code>IPublisher</code>.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="doc-section">
+    <h2>Messages before and after</h2>
+    <div class="code-comparison">
+        <CodeBlock Title="Before · MediatR" Code="@BeforeMessages" />
+        <CodeBlock Title="After · Medium" Code="@AfterMessages" />
+    </div>
+</section>
+
+<section class="doc-section">
+    <h2>Handlers use ValueTask</h2>
+    <p>The closed handler shape remains familiar. Change the interface and return type. Non-response handlers return <code>default</code> instead of <code>Unit.Value</code>. Genuinely asynchronous handlers use <code>async ValueTask</code> or <code>async ValueTask&lt;T&gt;</code>.</p>
+    <div class="code-comparison">
+        <CodeBlock Title="Before" Code="@BeforeHandler" />
+        <CodeBlock Title="After" Code="@AfterHandler" />
+    </div>
+</section>
+
+<section class="doc-section">
+    <h2>Replace scanning with a composition root</h2>
+    <p>Keep ordinary application services in ordinary DI registration. Replace MediatR assembly scanning and individual behavior registration with the Medium assembly declarations and one generated <code>AddMedium()</code> call.</p>
+    <CodeBlock Title="AssemblyInfo.cs" Code="@AssemblyDeclarations" />
+    <div class="code-comparison">
+        <CodeBlock Title="Before" Code="@BeforeRegistration" />
+        <CodeBlock Title="After" Code="@AfterRegistration" />
+    </div>
+</section>
+
+<section class="doc-section">
+    <h2>Update pipeline continuations</h2>
+    <p>MediatR's parameterless <code>next()</code> becomes <code>next(message, cancellationToken)</code>. Medium has no parameterless continuation overload. Forward both arguments unless replacing one is the behavior's explicit purpose.</p>
+    <div class="code-comparison">
+        <CodeBlock Title="Before" Code="@BeforeBehavior" />
+        <CodeBlock Title="After" Code="@AfterBehavior" />
+    </div>
+</section>
+
+<section class="doc-section">
+    <h2>Let the analyzer find missed routes</h2>
+    <p>Build after each migrated slice. <code>CSM001</code> identifies an unresolved Send route, <code>CSM018</code> an unresolved Publish route, and <code>CSM021</code> an unresolved Stream route. Eligible cases offer a handler code fix. <code>CSM019</code> identifies a missing composition root.</p>
+    <a class="text-link" href="/docs/analyzers#medium">Open the Medium diagnostic reference <span>→</span></a>
+</section>
+
+@code {
+    private const string BeforeMessages = """
+        public sealed record CreateOrder(string Sku) : IRequest<OrderReceipt>;
+        public sealed record RecordOrder(Guid OrderId) : IRequest<Unit>;
+        public sealed record OrderCreated(Guid OrderId) : INotification;
+        """;
+
+    private const string AfterMessages = """
+        public sealed record CreateOrder(string Sku) : ICommand<OrderReceipt>;
+        public sealed record RecordOrder(Guid OrderId) : ICommand;
+        public sealed record OrderCreated(Guid OrderId) : IMessage;
+        """;
+
+    private const string BeforeHandler = """
+        public sealed class CreateOrderHandler
+            : IRequestHandler<CreateOrder, OrderReceipt>
+        {
+            public Task<OrderReceipt> Handle(
+                CreateOrder request,
+                CancellationToken cancellationToken)
+            {
+                return Task.FromResult(
+                    new OrderReceipt(Guid.NewGuid(), request.Sku));
+            }
+        }
+        """;
+
+    private const string AfterHandler = """
+        public sealed class CreateOrderHandler
+            : ICommandHandler<CreateOrder, OrderReceipt>
+        {
+            public ValueTask<OrderReceipt> Handle(
+                CreateOrder command,
+                CancellationToken cancellationToken)
+            {
+                return new ValueTask<OrderReceipt>(
+                    new OrderReceipt(Guid.NewGuid(), command.Sku));
+            }
+        }
+        """;
+
+    private const string AssemblyDeclarations = """
+        using CSteroid.Medium;
+
+        [assembly: MediumCompositionRoot]
+        [assembly: MediumBehavior(typeof(CreateOrderBehavior), Order = 100)]
+        """;
+
+    private const string BeforeRegistration = """
+        services.AddMediatR(configuration =>
+            configuration.RegisterServicesFromAssembly(
+                typeof(OrderWorkflow).Assembly));
+        services.AddTransient<
+            IPipelineBehavior<CreateOrder, OrderReceipt>,
+            CreateOrderBehavior>();
+        """;
+
+    private const string AfterRegistration = """
+        services.AddMedium();
+        """;
+
+    private const string BeforeBehavior = """
+        public async Task<OrderReceipt> Handle(
+            CreateOrder request,
+            RequestHandlerDelegate<OrderReceipt> next,
+            CancellationToken cancellationToken)
+        {
+            return await next().ConfigureAwait(false);
+        }
+        """;
+
+    private const string AfterBehavior = """
+        public async ValueTask<OrderReceipt> Handle(
+            CreateOrder message,
+            MediumNext<CreateOrder, OrderReceipt> next,
+            CancellationToken cancellationToken)
+        {
+            return await next(message, cancellationToken).ConfigureAwait(false);
+        }
+        """;
+}

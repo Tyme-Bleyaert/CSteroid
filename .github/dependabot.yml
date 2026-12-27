@@ -7,7 +7,7 @@ updates:
     open-pull-requests-limit: 5
 
   - package-ecosystem: "nuget"
-    directory: "/examples/HexagonalDdd"
+    directory: "/examples/Documentation"
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5

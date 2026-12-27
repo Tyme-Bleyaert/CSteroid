@@ -59,21 +59,6 @@ On 2026-12-08, two .NET 10 `win-x64` Native AOT Minimal API consumers published 
 
 This uses the supported ASP.NET Core Minimal API Native AOT host. It proves generated registration, dependency injection, profile selection, and class resolution only. It does not claim Blazor component rendering, interactivity, JavaScript, or static-asset hosting under Native AOT. Blazor WebAssembly AOT is a separate Mono/WebAssembly feature and is not covered by this test.
 
-## Visual regression
-
-The .NET 10 Chromium gallery has twelve reviewed Windows baselines. Plain, Bootstrap 5, Tailwind 4, and Bulma 1 each cover desktop, mobile, and an open modal. Screenshots disable animations, wait for fonts and two animation frames, and require zero changed pixels. Baselines live in `examples/Nebula/Nebula.Spike/baselines/win32/net10.0/`; failure screenshots and diffs are written under `artifacts/nebula-m2-browser/`.
-
-Local baseline captures and separate exact comparisons passed for all four profiles. The Windows CI job runs the same comparison, but its hosted-runner result is not yet verified. These baselines detect rendering changes within one browser and operating system. They do not replace cross-browser functional checks or manual accessibility review.
-
-Run the comparison from `examples/Nebula/Nebula.Spike`.
-
-```
-npm ci --no-audit --no-fund
-npx playwright install chromium
-npm run verify:browser -- --visual
-```
-
-After an intentional and reviewed visual change, update the baselines with `npm run verify:browser -- --visual --update-visual`. Review every changed image before accepting it.
 
 ## Reproduce
 

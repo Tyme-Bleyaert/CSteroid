@@ -1,0 +1,14 @@
+# Local-only Dockge and reverse-proxy configuration
+/Dockerfile
+/.dockerignore
+/compose.yaml
+/compose.*.yaml
+/.env
+/Caddyfile
+/README.md
+/Properties/launchSettings.json
+
+# Generated build and IDE state
+/bin/
+/obj/
+*.user
