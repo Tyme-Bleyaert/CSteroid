@@ -93,10 +93,10 @@ jobs:
         run: node src/CSteroid/CSteroid.Nebula/scripts/verify-native-aot.mjs --package artifacts/nebula-m2/packages/CSteroid.Nebula.1.0.0-m2.nupkg --package-version 1.0.0-m2 --rid linux-x64
 
       - name: Restore examples
-        run: dotnet restore examples/Examples.slnx
+        run: dotnet restore documentation-webapp/Examples.slnx
 
       - name: Build examples
-        run: dotnet build examples/Examples.slnx -c Release --no-restore -p:ContinuousIntegrationBuild=true
+        run: dotnet build documentation-webapp/Examples.slnx -c Release --no-restore -p:ContinuousIntegrationBuild=true
 
       - name: Test
         run: dotnet test src/CSteroid/CSteroid.slnx -c Release --no-build --verbosity normal
