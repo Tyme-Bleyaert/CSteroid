@@ -1,0 +1,33 @@
+@page "/error"
+@using Microsoft.AspNetCore.Http
+
+<SeoHead Title="Something went wrong · CSteroid"
+         Description="An unexpected error occurred while serving this CSteroid documentation page."
+         NoIndex="true"
+         NoFollow="true" />
+
+<section class="not-found-panel">
+    <div class="not-found-code" aria-hidden="true">500</div>
+    <span class="section-kicker">Unexpected error</span>
+    <h1>Something went wrong.</h1>
+    <p>An unexpected error occurred while rendering this page. Try returning to the documentation home or opening the quickstart.</p>
+    <div class="hero-actions">
+        <a class="button button-primary" href="/">Documentation home</a>
+        <a class="button button-secondary" href="/docs/getting-started">Open the quickstart</a>
+    </div>
+    <a class="text-link" href="/search">Search all guides and diagnostics <span>→</span></a>
+</section>
+
+@code {
+    [CascadingParameter]
+    private HttpContext? HttpContext { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        if (HttpContext is not null && !HttpContext.Response.HasStarted)
+        {
+            HttpContext.Response.StatusCode = StatusCodes.Status500InternalServerError;
+            HttpContext.Response.Headers.CacheControl = "no-store, no-cache";
+        }
+    }
+}

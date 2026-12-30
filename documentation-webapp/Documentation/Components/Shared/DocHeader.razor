@@ -1,10 +1,7 @@
-<PageTitle>@Title · CSteroid</PageTitle>
-<HeadContent>
-    <meta name="description" content="@Lead" />
-</HeadContent>
+<SeoHead Title="@($"{Title} · CSteroid")" Description="@Lead" Type="article" BreadcrumbTitle="@Title" />
 
 <header class="doc-header">
-    <div class="doc-breadcrumb"><a href="/">CSteroid</a><span aria-hidden="true">/</span><span>@Eyebrow</span></div>
+    <nav class="doc-breadcrumb" aria-label="Breadcrumb"><a href="/">CSteroid</a><span aria-hidden="true">/</span><span>@Eyebrow</span></nav>
     <h1>@Title</h1>
     <p class="doc-lead">@Lead</p>
     @if (!string.IsNullOrWhiteSpace(Package))

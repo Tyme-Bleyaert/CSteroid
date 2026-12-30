@@ -27,6 +27,7 @@ namespace CSteroid.Documentation.Content
     public static class DocumentationCatalog
     {
         public const string GitHubUrl = "https://github.com/Tyme-Bleyaert/CSteroid";
+        public const string SiteBaseUrl = "https://csteroid.dev";
 
         public static string SourceUrl(string path)
         {

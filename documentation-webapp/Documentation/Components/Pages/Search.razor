@@ -1,13 +1,11 @@
 @page "/search"
 
-<PageTitle>@PageTitleText</PageTitle>
-<HeadContent>
-    <meta name="description" content="Search CSteroid guides, project documentation, analyzer diagnostics, and compiler integration notes." />
-    <meta name="robots" content="noindex,follow" />
-</HeadContent>
+<SeoHead Title="@PageTitleText"
+         Description="Search CSteroid guides, project documentation, analyzer diagnostics, and compiler integration notes."
+         NoIndex="true" />
 
 <header class="doc-header search-header">
-    <div class="doc-breadcrumb"><a href="/">CSteroid</a><span aria-hidden="true">/</span><span>Search</span></div>
+    <nav class="doc-breadcrumb" aria-label="Breadcrumb"><a href="/">CSteroid</a><span aria-hidden="true">/</span><span>Search</span></nav>
     <h1>Search the documentation</h1>
     <p class="doc-lead">Find a product guide, public API, project, diagnostic ID, or compiler integration detail.</p>
 </header>
@@ -19,7 +17,8 @@
             <input id="documentation-query"
                    type="search"
                    name="q"
-                   value="@Query"
+                   value="@NormalizedQuery"
+                   maxlength="@MaxQueryLength"
                    placeholder="Try mapping, NEB008, or EF Core"
                    autocomplete="off" />
             <button class="button button-primary" type="submit">Search</button>
@@ -75,12 +74,24 @@
 </section>
 
 @code {
+    private const int MaxQueryLength = 120;
+    private const int MaxQueryTerms = 12;
+
     private IReadOnlyList<SearchResult> _results = Array.Empty<SearchResult>();
 
     [SupplyParameterFromQuery(Name = "q")]
     public string? Query { get; set; }
 
-    private string NormalizedQuery => Query?.Trim() ?? string.Empty;
+    private string NormalizedQuery
+    {
+        get
+        {
+            var trimmed = Query?.Trim() ?? string.Empty;
+            return trimmed.Length > MaxQueryLength
+                ? trimmed.Substring(0, MaxQueryLength).TrimEnd()
+                : trimmed;
+        }
+    }
 
     private string PageTitleText => string.IsNullOrEmpty(NormalizedQuery)
         ? "Search · CSteroid"
@@ -97,12 +108,23 @@
 
     private static IEnumerable<SearchResult> FindResults(string query)
     {
+        var terms = query
+            .Split(' ', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .Take(MaxQueryTerms)
+            .ToArray();
+
+        if (terms.Length == 0)
+        {
+            return Array.Empty<SearchResult>();
+        }
+
         var pages = DocumentationCatalog.SearchEntries
-            .Where(entry => Matches(query, entry.Title, entry.Category, entry.Description, entry.Keywords))
+            .Where(entry => Matches(terms, entry.Title, entry.Category, entry.Description, entry.Keywords))
             .Select(entry => new SearchResult(entry.Title, "Guide", entry.Category, entry.Description, entry.Url));
 
         var diagnostics = DocumentationCatalog.Diagnostics
-            .Where(entry => Matches(query, entry.Id, entry.Product, entry.Title, entry.Explanation, entry.Origin, entry.Fix))
+            .Where(entry => Matches(terms, entry.Id, entry.Product, entry.Title, entry.Explanation, entry.Origin, entry.Fix))
             .Select(entry => new SearchResult(
                 $"{entry.Id} · {entry.Title}",
                 "Diagnostic",
@@ -111,7 +133,7 @@
                 $"/docs/analyzers#{entry.AnchorId}"));
 
         var projects = DocumentationCatalog.Projects
-            .Where(entry => Matches(query, entry.Name, entry.Category, entry.Target, entry.Description, entry.Analyzer))
+            .Where(entry => Matches(terms, entry.Name, entry.Category, entry.Target, entry.Description, entry.Analyzer))
             .Select(entry => new SearchResult(
                 entry.Name,
                 "Project",
@@ -122,11 +144,27 @@
         return pages.Concat(diagnostics).Concat(projects);
     }
 
-    private static bool Matches(string query, params string[] values)
+    private static bool Matches(string[] terms, params string[] values)
     {
-        var searchableText = string.Join(" ", values);
-        var terms = query.Split(' ', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
-        return terms.All(term => searchableText.Contains(term, StringComparison.OrdinalIgnoreCase));
+        foreach (var term in terms)
+        {
+            var matched = false;
+            foreach (var value in values)
+            {
+                if (!string.IsNullOrEmpty(value) && value.Contains(term, StringComparison.OrdinalIgnoreCase))
+                {
+                    matched = true;
+                    break;
+                }
+            }
+
+            if (!matched)
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     private sealed record SearchResult(string Title, string Kind, string Category, string Description, string Url);

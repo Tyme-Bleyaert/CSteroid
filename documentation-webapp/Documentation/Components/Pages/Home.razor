@@ -1,10 +1,9 @@
 @page "/"
 @layout Layout.HomeLayout
 
-<PageTitle>CSteroid · Interface-first .NET tooling</PageTitle>
-<HeadContent>
-    <meta name="description" content="Generate models, mappings, validation, mediator dispatch, and Blazor components from clear C# contracts with CSteroid." />
-</HeadContent>
+<SeoHead Title="CSteroid · Interface-first .NET tooling"
+         Description="Generate models, mappings, validation, mediator dispatch, and Blazor components from clear C# contracts with CSteroid."
+         IncludeWebsiteSchema="true" />
 
 <section class="home-hero">
     <div class="hero-orb hero-orb-one" aria-hidden="true"></div>
@@ -242,7 +241,8 @@
 
 <section class="home-cta">
     <div class="home-container">
-        <img src="brand-mark.png" width="70" height="57" alt="" />
+        <img class="brand-mark-light" src="@Assets["brand-mark.svg"]" width="70" height="57" alt="" loading="lazy" decoding="async" />
+        <img class="brand-mark-dark" src="@Assets["brand-mark-dark.svg"]" width="70" height="57" alt="" loading="lazy" decoding="async" />
         <h2>Write less plumbing.<br />Build more product.</h2>
         <p>Start with one interface. Let Roslyn take it from there.</p>
         <div class="hero-actions centered-actions">

@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /search?
+Disallow: /healthz
+Disallow: /error
+
+Sitemap: https://csteroid.dev/sitemap.xml
