@@ -1,0 +1,38 @@
+@namespace CSteroid.Nebula
+@inherits NebulaBooleanInput
+
+@{
+    var state = State;
+    var stateText = NebulaStateText.Format(state);
+    var rootClasses = GetRootClasses(state);
+    var labelClasses = GetLabelClasses(state);
+    var inputClasses = GetInputClasses(state);
+    var ariaInvalid = (state & NebulaState.Invalid) != 0 ? "true" : "false";
+}
+
+<div @attributes="AdditionalAttributes"
+     class="@rootClasses"
+     style="@Style"
+     data-nebula-component="switch"
+     data-nebula-part="root"
+     data-nebula-state="@stateText">
+    <input id="@InputId"
+           type="checkbox"
+           role="switch"
+           class="@inputClasses"
+           checked="@CurrentValue"
+           disabled="@Disabled"
+           aria-invalid="@ariaInvalid"
+           aria-describedby="@DescribedBy"
+           data-nebula-component="switch"
+           data-nebula-part="input"
+           data-nebula-state="@stateText"
+           @onchange="HandleChange" />
+    <label for="@InputId"
+           class="@labelClasses"
+           data-nebula-component="switch"
+           data-nebula-part="label"
+           data-nebula-state="@stateText">
+        @Label
+    </label>
+</div>

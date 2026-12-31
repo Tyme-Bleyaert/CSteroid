@@ -1,0 +1,114 @@
+@inject INebulaProfile Profile
+
+@if (Renderer == BrowserGateRenderer.MudBlazor)
+{
+    <MudThemeProvider />
+}
+
+<main data-renderer="@Renderer" data-nebula-framework="@Profile.Framework">
+    <div class="benchmark-controls">
+        <button id="measure-renders" type="button" @onclick="MeasureRender">Measure render</button>
+        <button id="change-text" type="button" @onclick="ChangeText">Change text</button>
+        <button id="toggle-disabled" type="button" @onclick="ToggleDisabled">Toggle disabled</button>
+        <button id="change-parent-state" type="button" @onclick="ChangeParentState">Change parent state</button>
+        <output id="benchmark-revision">@Revision</output>
+        <output id="benchmark-parent-state" data-parent-revision="@ParentRevision">@ParentRevision</output>
+    </div>
+    <div id="benchmark-grid" data-benchmark-grid="" data-revision="@Revision">
+        @if (Renderer == BrowserGateRenderer.Component)
+        {
+            for (var index = 0; index < _rows.Length; index++)
+            {
+                var row = _rows[index];
+                <NebulaButton Variant="@row.Variant"
+                              Size="@row.Size"
+                              Class="benchmark-item"
+                              Text="@row.Text"
+                              Disabled="@row.Disabled" />
+            }
+        }
+        else if (Renderer == BrowserGateRenderer.Inline)
+        {
+            for (var index = 0; index < _rows.Length; index++)
+            {
+                var row = _rows[index];
+                <button type="button"
+                        class="@row.Classes"
+                        style="@((string?)null)"
+                        disabled="@row.Disabled"
+                        aria-busy="false"
+                        data-nebula-component="button"
+                        data-nebula-part="root"
+                        data-nebula-state="@(row.Disabled ? "disabled" : "none")">
+                    @row.Text
+                </button>
+            }
+        }
+        else if (Renderer == BrowserGateRenderer.Helper)
+        {
+            for (var index = 0; index < _rows.Length; index++)
+            {
+                BenchmarkButtonRenderer.Render(__builder, _rows[index]);
+            }
+        }
+        else if (Renderer == BrowserGateRenderer.Static)
+        {
+            for (var index = 0; index < _rows.Length; index++)
+            {
+                BenchmarkButtonRenderer.RenderStatic(__builder, _rows[index].Markup);
+            }
+        }
+        else if (Renderer == BrowserGateRenderer.MudBlazor)
+        {
+            for (var index = 0; index < _rows.Length; index++)
+            {
+                var row = _rows[index];
+                <MudButton Variant="Variant.Filled"
+                           Color="Color.Primary"
+                           ButtonType="ButtonType.Button"
+                           Class="benchmark-item"
+                           Disabled="@row.Disabled">
+                    @row.Text
+                </MudButton>
+            }
+        }
+    </div>
+</main>
+
+@code {
+    private BenchmarkRow[] _rows = Array.Empty<BenchmarkRow>();
+
+    [Parameter]
+    public BrowserGateRenderer Renderer { get; set; }
+
+    public int Revision { get; private set; }
+
+    public int ParentRevision { get; private set; }
+
+    protected override void OnInitialized()
+    {
+        _rows = BenchmarkData.GetRows(Profile);
+    }
+
+    private void MeasureRender()
+    {
+        Revision++;
+    }
+
+    private void ChangeText()
+    {
+        _rows[0] = BenchmarkData.WithText(Profile, _rows[0], "Item 0 updated");
+        Revision++;
+    }
+
+    private void ToggleDisabled()
+    {
+        _rows[1] = BenchmarkData.ToggleDisabled(Profile, _rows[1]);
+        Revision++;
+    }
+
+    private void ChangeParentState()
+    {
+        ParentRevision++;
+    }
+}

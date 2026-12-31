@@ -1,0 +1,119 @@
+@page "/docs/packages"
+
+<DocHeader Eyebrow="Reference"
+           Title="Package reference"
+           Lead="Install the runtime and generator packages you need. Compiler payloads flow with the packages, not as application assemblies." />
+
+<section class="doc-section">
+    <h2>Install packages</h2>
+    <p>Install <code>CSteroid</code> for Core and the base model, mapping, and validation generators. Add an ORM generator for each ORM target used by your interfaces. Medium and Nebula are separate products.</p>
+    <div class="doc-table-wrap">
+        <table class="doc-table">
+            <thead>
+                <tr>
+                    <th scope="col">Package</th>
+                    <th scope="col">Install command</th>
+                    <th scope="col">Contents and purpose</th>
+                    <th scope="col">Guide</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>CSteroid</code></td>
+                    <td><code>dotnet add package CSteroid</code></td>
+                    <td>Core plus the base model, mapping, and validation generators. ORM generators are separate.</td>
+                    <td><a href="/docs/getting-started">Quickstart</a></td>
+                </tr>
+                <tr>
+                    <td><code>CSteroid.Core</code></td>
+                    <td><code>dotnet add package CSteroid.Core</code></td>
+                    <td>Attributes, enums, mapper contracts, and the validation rule engine.</td>
+                    <td><a href="/docs/api">Attributes and enums</a></td>
+                </tr>
+                <tr>
+                    <td><code>CSteroid.Generator</code></td>
+                    <td><code>dotnet add package CSteroid.Generator</code></td>
+                    <td>Base model generation from <code>CanonicalModel</code> interfaces.</td>
+                    <td><a href="/docs/models">Models</a></td>
+                </tr>
+                <tr>
+                    <td><code>CSteroid.Generator.Mapping</code></td>
+                    <td><code>dotnet add package CSteroid.Generator.Mapping</code></td>
+                    <td>Mapping methods, casts, mapper classes, DI registrations, and projection expressions.</td>
+                    <td><a href="/docs/mapping">Mapping</a></td>
+                </tr>
+                <tr>
+                    <td><code>CSteroid.Generator.Validation</code></td>
+                    <td><code>dotnet add package CSteroid.Generator.Validation</code></td>
+                    <td>Synchronous, asynchronous, and nested fluent validators.</td>
+                    <td><a href="/docs/validation">Validation</a></td>
+                </tr>
+                <tr>
+                    <td><code>CSteroid.BlazorValidator</code></td>
+                    <td><code>dotnet add package CSteroid.BlazorValidator</code></td>
+                    <td>Blazor <code>EditContext</code> integration for CSteroid validation.</td>
+                    <td><a href="/docs/blazor-validation">Blazor validation</a></td>
+                </tr>
+                <tr>
+                    <td><code>CSteroid.Orm</code></td>
+                    <td><code>dotnet add package CSteroid.Orm</code></td>
+                    <td><code>OrmTarget</code> and <code>OrmTargetAttribute</code>. ORM generator packages reference it transitively.</td>
+                    <td><a href="/docs/orm">ORM targets</a></td>
+                </tr>
+                <tr>
+                    <td><code>CSteroid.Generator.EFCore</code></td>
+                    <td><code>dotnet add package CSteroid.Generator.EFCore</code></td>
+                    <td>Complete models for <code>[OrmTarget(OrmTarget.EFCore)]</code>.</td>
+                    <td><a href="/docs/orm/efcore">EF Core</a></td>
+                </tr>
+                <tr>
+                    <td><code>CSteroid.Generator.Dapper</code></td>
+                    <td><code>dotnet add package CSteroid.Generator.Dapper</code></td>
+                    <td>Complete models for <code>[OrmTarget(OrmTarget.Dapper)]</code>.</td>
+                    <td><a href="/docs/orm/dapper">Dapper</a></td>
+                </tr>
+                <tr>
+                    <td><code>CSteroid.Generator.CosmosDB</code></td>
+                    <td><code>dotnet add package CSteroid.Generator.CosmosDB</code></td>
+                    <td>Complete models for <code>[OrmTarget(OrmTarget.CosmosDB)]</code>.</td>
+                    <td><a href="/docs/orm/cosmosdb">Cosmos DB</a></td>
+                </tr>
+                <tr>
+                    <td><code>CSteroid.Generator.MongoDB</code></td>
+                    <td><code>dotnet add package CSteroid.Generator.MongoDB</code></td>
+                    <td>Complete models for <code>[OrmTarget(OrmTarget.MongoDB)]</code>.</td>
+                    <td><a href="/docs/orm/mongodb">MongoDB</a></td>
+                </tr>
+                <tr>
+                    <td><code>CSteroid.Generator.PostgreSQL</code></td>
+                    <td><code>dotnet add package CSteroid.Generator.PostgreSQL</code></td>
+                    <td>Complete models for <code>[OrmTarget(OrmTarget.PostgreSQL)]</code>.</td>
+                    <td><a href="/docs/orm/postgresql">PostgreSQL</a></td>
+                </tr>
+                <tr>
+                    <td><code>CSteroid.Medium</code></td>
+                    <td><code>dotnet add package CSteroid.Medium</code></td>
+                    <td>Typed mediator runtime, source generator, diagnostic analyzer, and code fixes.</td>
+                    <td><a href="/docs/medium">Medium</a></td>
+                </tr>
+                <tr>
+                    <td><code>CSteroid.Nebula</code></td>
+                    <td><code>dotnet add package CSteroid.Nebula</code></td>
+                    <td>Blazor components, CSS adapters, generated registration, analyzers, and the eligible NEB008 code fix.</td>
+                    <td><a href="/docs/nebula">Nebula</a> and <a href="/docs/nebula/configuration">CSS configuration</a></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="doc-section">
+    <h2>How compiler payloads are packed</h2>
+    <p>Model generator packages place their compiler DLLs under <code>analyzers/dotnet/cs</code>. Roslyn loads these assemblies during compilation. They are not ordinary application references.</p>
+    <p><code>CSteroid.Generator.Shared</code> is bundled into each model generator package. It is not a separate NuGet dependency. <code>CSteroid.Core</code> flows transitively from generator packages, and <code>CSteroid.Orm</code> also flows from ORM generator packages.</p>
+    <p><code>CSteroid.Medium</code> bundles its generator, diagnostic analyzer, code fixes, and shared compiler DLL alongside the runtime library. <code>CSteroid.Nebula</code> bundles its generator and code-fix DLLs with the component library and includes build-transitive detection inputs. Do not install their nonpackable compiler projects separately.</p>
+</section>
+
+<Callout Title="Compiler diagnostics" Kind="note">
+    <p>See <a href="/docs/analyzers">Analyzers and diagnostics</a> for rule ownership, repair guidance, and exact code-fix coverage.</p>
+</Callout>

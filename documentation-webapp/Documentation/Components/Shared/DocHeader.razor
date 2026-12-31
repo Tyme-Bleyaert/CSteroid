@@ -1,0 +1,25 @@
+<SeoHead Title="@($"{Title} · CSteroid")" Description="@Lead" Type="article" BreadcrumbTitle="@Title" />
+
+<header class="doc-header">
+    <nav class="doc-breadcrumb" aria-label="Breadcrumb"><a href="/">CSteroid</a><span aria-hidden="true">/</span><span>@Eyebrow</span></nav>
+    <h1>@Title</h1>
+    <p class="doc-lead">@Lead</p>
+    @if (!string.IsNullOrWhiteSpace(Package))
+    {
+        <div class="doc-package">
+            <code>dotnet add package @Package</code>
+            @if (!string.IsNullOrWhiteSpace(SourcePath))
+            {
+                <a href="@DocumentationCatalog.SourceUrl(SourcePath!)" target="_blank" rel="noopener noreferrer">View source ↗</a>
+            }
+        </div>
+    }
+</header>
+
+@code {
+    [Parameter, EditorRequired] public string Eyebrow { get; set; } = string.Empty;
+    [Parameter, EditorRequired] public string Title { get; set; } = string.Empty;
+    [Parameter, EditorRequired] public string Lead { get; set; } = string.Empty;
+    [Parameter] public string? Package { get; set; }
+    [Parameter] public string? SourcePath { get; set; }
+}

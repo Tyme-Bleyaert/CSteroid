@@ -1,0 +1,20 @@
+<div class="project-list">
+    @foreach (var project in DocumentationCatalog.Projects.Where(item => string.IsNullOrEmpty(Category) || item.Category == Category))
+    {
+        <article class="project-row" id="@project.AnchorId">
+            <div class="project-row-main">
+                <div class="project-title-line">
+                    <h3>@project.Name</h3>
+                    <span class="target-chip">@project.Target</span>
+                </div>
+                <p>@project.Description</p>
+                <div class="project-analyzer"><strong>Compiler integration.</strong> @project.Analyzer</div>
+            </div>
+            <a class="project-source" href="@DocumentationCatalog.SourceUrl(project.SourcePath)" target="_blank" rel="noopener noreferrer" aria-label="View @project.Name source">Source ↗</a>
+        </article>
+    }
+</div>
+
+@code {
+    [Parameter] public string? Category { get; set; }
+}

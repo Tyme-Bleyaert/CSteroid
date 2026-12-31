@@ -1,0 +1,236 @@
+@page "/docs/api"
+
+<DocHeader Eyebrow="Reference"
+           Title="Attributes, enums, and runtime contracts"
+           Lead="The public Core and ORM surface used to declare generated models, configure output, map between targets, and execute validation rules."
+           Package="CSteroid.Core"
+           SourcePath="src/CSteroid/CSteroid.Core" />
+
+<section class="doc-section">
+    <h2>CanonicalModelAttribute</h2>
+    <p>Apply one or more <code>[CanonicalModel]</code> attributes to an interface. The required <code>target</code> constructor argument names the generated type. Named properties customize that target independently.</p>
+    <CodeBlock Title="Declaration" Code="@CanonicalDeclaration" />
+    <div class="doc-table-wrap">
+        <table class="doc-table">
+            <thead><tr><th scope="col">Member</th><th scope="col">Type</th><th scope="col">Purpose</th></tr></thead>
+            <tbody>
+                <tr><td><code>Target</code></td><td><code>string</code></td><td>Generated type name.</td></tr>
+                <tr><td><code>ValidationType</code></td><td><code>ValidationType</code></td><td>DataAnnotations forwarding and synchronous or asynchronous validator generation.</td></tr>
+                <tr><td><code>MappingTypes</code></td><td><code>MappingTypes</code></td><td>Mapping entry points for pairs declared on the same interface.</td></tr>
+                <tr><td><code>DeclarationType</code></td><td><code>DeclarationType</code></td><td>Class, record, or struct output.</td></tr>
+                <tr><td><code>Version</code></td><td><code>string?</code></td><td>Public metadata property. Current model generators do not read it.</td></tr>
+                <tr><td><code>ExcludedProperties</code></td><td><code>string[]?</code></td><td>Property names omitted from this target.</td></tr>
+                <tr><td><code>PartitionKey</code></td><td><code>string?</code></td><td>Cosmos DB partition-key property name for the selected target.</td></tr>
+                <tr><td><code>CustomNamespace</code></td><td><code>string?</code></td><td>Generated model namespace. The default is <code>CSteroid.Generated.Models</code>.</td></tr>
+                <tr><td><code>FolderPath</code></td><td><code>string?</code></td><td>Logical folder used in generated hint paths.</td></tr>
+                <tr><td><code>Simple</code></td><td><code>bool</code></td><td>Non-overridable source mapping and sealed eligible non-ORM model output.</td></tr>
+                <tr><td><code>ForwardPropertyAttributes</code></td><td><code>bool</code></td><td>Forward all interface property attributes to this target.</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <a class="text-link" href="/docs/models">Read the model guide <span>→</span></a>
+</section>
+
+<section class="doc-section">
+    <h2>Generation configuration attributes</h2>
+    <div class="api-symbol-list">
+        <article class="api-symbol">
+            <h3><code>GeneratorConfigAttribute</code></h3>
+            <p>Assembly-level, single-use configuration. <code>FileNamingConvention</code> selects default or <code>*.model.cs</code> naming. <code>ValidationProject</code> and <code>MappingProject</code> select logical output namespaces. <code>GenerateOnlyNamespaces</code> limits generation to claimed model namespaces.</p>
+        </article>
+        <article class="api-symbol">
+            <h3><code>ExcludeFromGenerationAttribute</code></h3>
+            <p>Property-level exclusion. The parameterless constructor excludes the property from every target. The <code>params string[]</code> constructor names only the targets that omit it. The selected names are also available through <code>ExcludedModels</code>.</p>
+        </article>
+        <article class="api-symbol">
+            <h3><code>CosmosPartitionKeyAttribute</code></h3>
+            <p>Property metadata used to identify a Cosmos DB partition key. The Cosmos generator can emit it from <code>CanonicalModel.PartitionKey</code>. It does not configure an SDK container.</p>
+        </article>
+        <article class="api-symbol">
+            <h3><code>PostgreJsonbAttribute</code></h3>
+            <p>Property marker that makes the PostgreSQL generator emit a <code>jsonb</code> column type.</p>
+        </article>
+    </div>
+</section>
+
+<section class="doc-section">
+    <h2>Model and generator enums</h2>
+    <div class="doc-table-wrap">
+        <table class="doc-table">
+            <thead><tr><th scope="col">Enum</th><th scope="col">Values</th><th scope="col">Notes</th></tr></thead>
+            <tbody>
+                <tr><td><code>DeclarationType</code></td><td><code>Class</code>, <code>Record</code>, <code>Struct</code></td><td><code>Class = 0</code> is the default.</td></tr>
+                <tr><td><code>FileNamingConvention</code></td><td><code>Default</code>, <code>ModelSuffix</code></td><td>Controls generated hint-file naming.</td></tr>
+                <tr><td><code>MappingTypes</code></td><td><code>None</code>, <code>ExtensionMethod</code>, <code>Static</code>, <code>ImplicitCast</code>, <code>ExplicitCast</code>, <code>DependencyInjection</code>, <code>ProjectionExpression</code></td><td>Flags with values 0, 1, 2, 4, 8, 16, and 32.</td></tr>
+                <tr><td><code>ValidationType</code></td><td><code>None</code>, <code>DataAnnotations</code>, <code>Custom</code>, <code>Async</code></td><td>Flags with values 0, 1, 2, and 4. Combine <code>Custom</code> with <code>Async</code> for asynchronous output.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="doc-section">
+    <h2>Mapping contract</h2>
+    <p>Dependency-injection mapping uses the narrow <code>IMapper&lt;TSource, TDest&gt;</code> contract. Generated registration supplies implementations for requested pairs.</p>
+    <CodeBlock Title="IMapper.cs" Code="@MapperContract" />
+    <p>The other mapping entry points are generated extension methods, static methods, conversion operators, and queryable projections. Their exact availability comes from <code>MappingTypes</code>.</p>
+    <a class="text-link" href="/docs/mapping">Choose mapping output <span>→</span></a>
+</section>
+
+<section class="doc-section">
+    <h2>Validator contracts and results</h2>
+    <p><code>ValidationType.Custom</code> generates a synchronous validator. <code>Custom | Async</code> generates an asynchronous validator. The asynchronous type implements <code>IValidator&lt;T&gt;</code>, but its synchronous <code>Validate</code> method throws by design. Call <code>ValidateAsync</code> for that output.</p>
+    <CodeBlock Title="Validator contracts" Code="@ValidatorContracts" />
+    <div class="doc-table-wrap">
+        <table class="doc-table">
+            <thead><tr><th scope="col">Type</th><th scope="col">Public surface</th><th scope="col">Behavior</th></tr></thead>
+            <tbody>
+                <tr><td><code>ValidationResult</code></td><td><code>Success</code>, <code>IsValid</code>, <code>Failures</code></td><td>Only Error-severity failures make <code>IsValid</code> false. A failure-free run uses the shared success instance.</td></tr>
+                <tr><td><code>ValidationFailure</code></td><td><code>PropertyName</code>, <code>ErrorMessage</code>, <code>ErrorCode</code>, <code>AttemptedValue</code>, <code>Severity</code></td><td>Init-only failure metadata. Severity defaults to Error.</td></tr>
+                <tr><td><code>ValidationSeverity</code></td><td><code>Error</code>, <code>Warning</code>, <code>Info</code></td><td>Distinguishes invalid results from advisory failures.</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <CodeBlock Title="Consuming a result" Code="@ValidationConsumption" />
+</section>
+
+<section class="doc-section">
+    <h2>Compose validation rules</h2>
+    <p><code>ValidationConfiguration&lt;T&gt;.AddRules</code> adds custom rules to generated defaults. <code>ReplaceRules</code> replaces them. Both methods configure an <code>IRuleBuilder&lt;T&gt;</code>.</p>
+    <CodeBlock Title="Rule builder entry points" Code="@RuleBuilderContracts" />
+    <p>Property builders provide presence, text, comparison, predicate, message, error-code, severity, and conditional methods. <code>ForNested</code> and <code>ForEachNested</code> compose reference-type object and collection validators. <code>ForEach</code> applies property rules to collection elements.</p>
+    <p><code>ValidatorRegistry</code> offers process-wide <code>Register&lt;T&gt;</code> and <code>TryResolve&lt;T&gt;</code> methods when an application needs a simple validator registry. Dependency injection remains the usual composition choice.</p>
+    <a class="text-link" href="/docs/validation">Explore all validation rules <span>→</span></a>
+</section>
+
+<section class="doc-section">
+    <h2>ORM selection</h2>
+    <p><code>CSteroid.Orm</code> adds <code>OrmTargetAttribute</code> and the <code>OrmTarget</code> flags enum. The attribute constructor requires a target. Its optional <code>Model</code> property limits the selection to one generated target name.</p>
+    <CodeBlock Title="ORM contracts" Code="@OrmContracts" />
+    <p>Valid values are <code>None</code>, <code>EFCore</code>, <code>Dapper</code>, <code>CosmosDB</code>, <code>MongoDB</code>, and <code>PostgreSQL</code>. Although the enum has flags, each generated model must resolve to no ORM or exactly one ORM.</p>
+    <a class="text-link" href="/docs/orm">Compare all five ORM generators <span>→</span></a>
+</section>
+
+<section class="doc-section next-steps">
+    <h2>Product-specific APIs</h2>
+    <div class="next-card-grid">
+        <a href="/docs/blazor-validation"><strong>Blazor validation</strong><span>CSteroidValidator, EditContext, and awaited submission.</span></a>
+        <a href="/docs/medium"><strong>Medium</strong><span>Commands, messages, handlers, streams, and pipeline behaviors.</span></a>
+        <a href="/docs/nebula/components"><strong>Nebula</strong><span>All 17 component contracts and examples.</span></a>
+        <a href="/docs/analyzers"><strong>Compiler diagnostics</strong><span>Every implemented CSG, CSM, and NEB rule.</span></a>
+    </div>
+</section>
+
+@code {
+    private const string CanonicalDeclaration = """
+        [AttributeUsage(AttributeTargets.Interface, AllowMultiple = true)]
+        public sealed class CanonicalModelAttribute : Attribute
+        {
+            public CanonicalModelAttribute(string target);
+
+            public CanonicalModelAttribute(
+                string target,
+                ValidationType ValidationType = default,
+                MappingTypes MappingTypes = default,
+                DeclarationType DeclarationType = default,
+                string? Version = null,
+                string[]? ExcludedProperties = null,
+                string? PartitionKey = null);
+
+            public string Target { get; set; }
+            public ValidationType ValidationType { get; set; }
+            public MappingTypes MappingTypes { get; set; }
+            public DeclarationType DeclarationType { get; set; }
+            public string? Version { get; set; }
+            public string[]? ExcludedProperties { get; set; }
+            public string? PartitionKey { get; set; }
+            public string? CustomNamespace { get; set; }
+            public string? FolderPath { get; set; }
+            public bool Simple { get; set; }
+            public bool ForwardPropertyAttributes { get; set; }
+        }
+        """;
+
+    private const string MapperContract = """
+        public interface IMapper<TSource, TDest>
+        {
+            TDest Map(TSource source);
+        }
+        """;
+
+    private const string ValidatorContracts = """
+        public interface IValidator<T>
+        {
+            ValidationResult Validate(T instance);
+        }
+
+        public interface IAsyncValidator<T> : IValidator<T>
+        {
+            Task<ValidationResult> ValidateAsync(
+                T instance,
+                CancellationToken cancellationToken = default);
+        }
+        """;
+
+    private const string ValidationConsumption = """
+        ValidationResult result = await validator.ValidateAsync(
+            model,
+            cancellationToken);
+
+        if (!result.IsValid)
+        {
+            foreach (ValidationFailure failure in result.Failures)
+            {
+                Console.WriteLine(
+                    $"{failure.PropertyName}: {failure.ErrorMessage}");
+            }
+        }
+        """;
+
+    private const string RuleBuilderContracts = """
+        public interface IRuleBuilder<T>
+        {
+            IPropertyRuleBuilder<T, TProperty> For<TProperty>(
+                Expression<Func<T, TProperty>> selector);
+
+            IRuleBuilder<T> Must(
+                Func<T, bool> predicate,
+                string errorMessage,
+                string? errorCode = null);
+
+            IRuleBuilder<T> ForNested<TProperty>(
+                Expression<Func<T, TProperty>> selector,
+                Action<IRuleBuilder<TProperty>>? configure = null)
+                where TProperty : class;
+
+            IPropertyRuleBuilder<T, TItem> ForEach<TItem>(
+                Expression<Func<T, IEnumerable<TItem>>> selector);
+
+            IRuleBuilder<T> ForEachNested<TItem>(
+                Expression<Func<T, IEnumerable<TItem>>> selector,
+                Action<IRuleBuilder<TItem>>? configure = null)
+                where TItem : class;
+        }
+        """;
+
+    private const string OrmContracts = """
+        [AttributeUsage(AttributeTargets.Interface, AllowMultiple = true)]
+        public sealed class OrmTargetAttribute : Attribute
+        {
+            public OrmTargetAttribute(OrmTarget target);
+
+            public OrmTarget Target { get; }
+            public string? Model { get; set; }
+        }
+
+        [Flags]
+        public enum OrmTarget
+        {
+            None = 0,
+            EFCore = 1,
+            Dapper = 2,
+            CosmosDB = 4,
+            MongoDB = 8,
+            PostgreSQL = 16
+        }
+        """;
+}

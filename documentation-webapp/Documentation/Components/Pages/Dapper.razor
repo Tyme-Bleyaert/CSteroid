@@ -1,0 +1,123 @@
+@page "/docs/orm/dapper"
+
+<DocHeader Eyebrow="ORM targets"
+           Title="Dapper models with constructor choices"
+           Lead="Generate complete Dapper-targeted models with column metadata, a parameterless constructor, and an all-property constructor."
+           Package="CSteroid.Generator.Dapper"
+           SourcePath="src/CSteroid/CSteroid.Generator.Dapper" />
+
+<section class="doc-section">
+    <h2>Select the Dapper target</h2>
+    <p>Keep the base model package for plain models and ORM conflict diagnostics, add the Dapper generator, and reference Dapper where you execute queries.</p>
+    <CodeBlock Title="Package setup" Language="bash" Code="@Install" />
+    <CodeBlock Title="ICustomerDefinition.cs" Code="@Definition" />
+    <p>The Dapper generator owns the complete <code>CustomerRecord</code> output. It does not generate SQL, connection management, a repository, or a Dapper type map.</p>
+</section>
+
+<section class="doc-section">
+    <h2>What the generator emits</h2>
+    <CodeBlock Title="CustomerRecord.g.cs, abbreviated" Code="@GeneratedModel" />
+    <p>Properties are emitted in ordinal name order. The all-property constructor follows that same order and uses camel-case parameter names. It is emitted only when the model has properties.</p>
+    <div class="doc-table-wrap">
+        <table class="doc-table">
+            <thead><tr><th scope="col">Declaration</th><th scope="col">Constructor behavior</th></tr></thead>
+            <tbody>
+                <tr><td>Class or record with properties</td><td>Public parameterless constructor and public all-property constructor.</td></tr>
+                <tr><td>Struct with properties</td><td>Public all-property constructor, with no explicit parameterless constructor.</td></tr>
+                <tr><td>No properties</td><td>No Dapper-specific constructor is added.</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <p>The Dapper schema pass forwards <code>[Column]</code>, but not other schema annotations. DataAnnotations selected through <code>ValidationType.DataAnnotations</code> are handled separately. The generated type remains partial for application behavior.</p>
+</section>
+
+<section class="doc-section">
+    <h2>Use and extend the model</h2>
+    <p>SQL aliases can align result columns directly with property names. The application still controls the query and materialization rules.</p>
+    <CodeBlock Title="Query with explicit column aliases" Code="@Usage" />
+    <CodeBlock Title="CustomerRecord.Behavior.cs" Code="@PartialModel" />
+    <Callout Title="Column metadata is not a Dapper type map" Kind="warning">
+        <p>The generator emits <code>[Column]</code> as metadata. Do not assume that attribute changes Dapper materialization without corresponding Dapper configuration. The aliases above match property names directly and do not depend on such a type map.</p>
+    </Callout>
+    <p>There is no generated Dapper configuration class or Dapper-specific partial method. Extend the partial model for behavior, or use <code>ForwardPropertyAttributes</code> when another non-CSteroid property attribute must reach the generated target.</p>
+</section>
+
+<section class="doc-section">
+    <h2>Compiler integration</h2>
+    <p><code>CSteroidDapperGenerator</code> implements <code>IIncrementalGenerator</code>. This package has no project-specific <code>DiagnosticAnalyzer</code> or <code>CodeFixProvider</code>. Conflicting ORM selections are reported by the base model generator as <a href="/docs/analyzers#models"><code>CSG101</code></a>; configuration and unexpected generator failures use the shared diagnostics below.</p>
+    <DiagnosticsTable Product="Shared generators" />
+</section>
+
+@code {
+    private const string Install = """
+        dotnet add package CSteroid
+        dotnet add package CSteroid.Generator.Dapper
+        dotnet add package Dapper
+        """;
+
+    private const string Definition = """
+        using System.ComponentModel.DataAnnotations.Schema;
+        using CSteroid;
+
+        [CanonicalModel("CustomerRecord", CustomNamespace = "Shop.Persistence")]
+        [OrmTarget(OrmTarget.Dapper)]
+        public interface ICustomerDefinition
+        {
+            int Id { get; set; }
+
+            [Column("display_name")]
+            string DisplayName { get; set; }
+
+            string Email { get; set; }
+        }
+        """;
+
+    private const string GeneratedModel = """
+        using System.ComponentModel.DataAnnotations.Schema;
+
+        namespace Shop.Persistence
+        {
+            public partial class CustomerRecord
+            {
+                [Column("display_name")]
+                public string DisplayName { get; set; }
+
+                public string Email { get; set; }
+
+                public int Id { get; set; }
+
+                public CustomerRecord() { }
+
+                public CustomerRecord(string displayName, string email, int id)
+                {
+                    DisplayName = displayName;
+                    Email = email;
+                    Id = id;
+                }
+            }
+        }
+        """;
+
+    private const string Usage = """
+        using Dapper;
+        using Shop.Persistence;
+
+        const string sql =
+            "select id as Id, display_name as DisplayName, email as Email " +
+            "from customers where id = @Id;";
+
+        CustomerRecord? customer = await connection.QuerySingleOrDefaultAsync<CustomerRecord>(
+            sql,
+            new { Id = 42 });
+        """;
+
+    private const string PartialModel = """
+        namespace Shop.Persistence
+        {
+            public partial class CustomerRecord
+            {
+                public string DisplayLabel => $"{DisplayName} <{Email}>";
+            }
+        }
+        """;
+}

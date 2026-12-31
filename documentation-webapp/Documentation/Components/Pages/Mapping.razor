@@ -1,0 +1,130 @@
+@page "/docs/mapping"
+
+<DocHeader Eyebrow="Interface-first"
+           Title="Mapping without the repetitive parts"
+           Lead="Generate direct, nested, injectable, and queryable mappings from targets declared on the same canonical interface."
+           Package="CSteroid.Generator.Mapping"
+           SourcePath="src/CSteroid/CSteroid.Generator.Mapping" />
+
+<section class="doc-section">
+    <h2>Choose mapping entry points</h2>
+    <p><code>MappingTypes</code> is a flags enum. Apply it independently to each target so each source exposes only the entry points you want.</p>
+    <CodeBlock Title="Mapping definition" Code="@Definition" />
+    <div class="doc-table-wrap">
+        <table class="doc-table">
+            <thead><tr><th scope="col">Flag</th><th scope="col">Generated entry point</th></tr></thead>
+            <tbody>
+                <tr><td><code>ExtensionMethod</code></td><td><code>source.MapToDestination()</code> in <code>CSteroid.Generated.Mappings</code>.</td></tr>
+                <tr><td><code>Static</code></td><td>Static mapping methods on <code>MappingMethods</code> in <code>CSteroid.Generated.Mappings</code>.</td></tr>
+                <tr><td><code>ImplicitCast</code></td><td>An implicit conversion operator between the two targets.</td></tr>
+                <tr><td><code>ExplicitCast</code></td><td>An explicit conversion operator between the two targets.</td></tr>
+                <tr><td><code>DependencyInjection</code></td><td>An <code>IMapper&lt;TSource, TDestination&gt;</code> implementation and registration.</td></tr>
+                <tr><td><code>ProjectionExpression</code></td><td>A reusable expression and <code>IQueryable&lt;T&gt;.ProjectToDestination()</code>.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="doc-section">
+    <h2>Use generated methods and projections</h2>
+    <CodeBlock Title="Mapping in application code" Code="@Usage" />
+    <p>Projection expressions stay in the queryable pipeline. They are not an in-memory mapping followed by a query. Put <code>ProjectionExpression</code> on the query's source target, which is <code>User</code> in this example. It cannot be combined with <code>DependencyInjection</code> or <code>ExplicitCast</code> on the same pair. The mapping generator reports <code>CSG101</code> for that incompatible combination.</p>
+</section>
+
+<section class="doc-section">
+    <h2>Register mappers with dependency injection</h2>
+    <p>When at least one pair requests DI, the generator emits <code>AddCSteroidMappings()</code>. Request the flag on a pair that does not use <code>ProjectionExpression</code> or <code>ExplicitCast</code>, register it once in the composition root, then inject the narrow mapper contract.</p>
+    <CodeBlock Title="Program.cs" Code="@DependencyInjection" />
+</section>
+
+<section class="doc-section">
+    <h2>Nested objects and collections</h2>
+    <p>Ordinary mappings assign nested generated-target references directly. For collections whose elements are generated targets, they shallow-copy <code>IEnumerable&lt;T&gt;</code>, <code>ICollection&lt;T&gt;</code>, <code>IList&lt;T&gt;</code>, <code>List&lt;T&gt;</code>, arrays, and <code>HashSet&lt;T&gt;</code> without cloning each element. Null nested references and collections remain null.</p>
+    <p>Projection expressions behave differently. They recursively build nested destination objects and collection elements inside the query expression. A cycle in the model graph cannot be expanded forever. The generator detects the cycle, reports <code>CSG100</code>, and includes the cycle path in the warning.</p>
+</section>
+
+<section class="doc-section">
+    <h2>Customize a generated mapper</h2>
+    <p>When a mapper class is generated, implement its <code>ConfigureMapping</code> partial hook in persistent source. The hook replaces the default mapping delegate for entry points that use that mapper.</p>
+    <CodeBlock Title="UserToUserDtoMapper.cs" Code="@Customization" />
+    <Callout Title="When no mapper class is emitted" Kind="note">
+        <p>Cast-only pairs and flag-less reverse pairs inline their initializer because there is no useful mapper hook. <code>Simple</code> sources also skip overridable plumbing unless DI or projection requires a mapper class.</p>
+    </Callout>
+</section>
+
+<section class="doc-section">
+    <h2>Choose Simple for non-overridable hot paths</h2>
+    <p><code>Simple = true</code> applies to a target when it is the mapping <em>source</em>. It removes the custom delegate and override checks, inlines the object initializer into each entry point, and marks generated hot-path methods for aggressive inlining. Flag both targets when you want simple mapping in both directions.</p>
+    <p>This is a design tradeoff, not a global switch. Use it when the mapping will not need customization. Benchmark the real application before making claims about end-to-end performance.</p>
+</section>
+
+<section class="doc-section">
+    <h2>Mapping generator diagnostics</h2>
+    <DiagnosticsTable Product="Mapping" />
+    <DiagnosticsTable Product="Shared generators" />
+</section>
+
+@code {
+    private const string Definition = """
+        [CanonicalModel(
+            "User",
+            MappingTypes = MappingTypes.ExtensionMethod
+                         | MappingTypes.Static
+                         | MappingTypes.ProjectionExpression)]
+        [CanonicalModel(
+            "UserDto",
+            MappingTypes = MappingTypes.ExtensionMethod)]
+        public interface IUserDefinition
+        {
+            int Id { get; set; }
+            string Name { get; set; }
+            Address HomeAddress { get; set; }
+            List<Role> Roles { get; set; }
+        }
+        """;
+
+    private const string Usage = """
+        // Extension methods
+        UserDto dto = user.MapToUserDto();
+        User model = dto.MapToUser();
+
+        // LINQ projection
+        IQueryable<UserDto> query = dbContext.Users.ProjectToUserDto();
+
+        // Static method on MappingMethods
+        UserDto staticMapped = MappingMethods.MapToUserDto(user);
+
+        // Cast operators can be enabled separately
+        // UserDto cast = (UserDto)user;
+        """;
+
+    private const string DependencyInjection = """
+        // Registration is generated when DependencyInjection is requested
+        builder.Services.AddCSteroidMappings();
+
+        public sealed class UserService(IMapper<User, UserDto> mapper)
+        {
+            public UserDto Read(User user) => mapper.Map(user);
+        }
+        """;
+
+    private const string Customization = """
+        using CSteroid.Generated.Models;
+
+        namespace CSteroid.Generated.Mappings
+        {
+            internal sealed partial class UserToUserDtoMapper
+            {
+                static partial void ConfigureMapping(
+                    Action<Func<User, UserDto>?> customMapping)
+                {
+                    customMapping(source => new UserDto
+                    {
+                        Id = source.Id,
+                        Name = source.Name.Trim()
+                    });
+                }
+            }
+        }
+        """;
+}

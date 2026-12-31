@@ -1,0 +1,42 @@
+@namespace Nebula.RenderBenchmarks
+
+@for (var index = 0; index < ItemCount; index++)
+{
+    if (Kind == ButtonRendererKind.Nebula)
+    {
+        <NebulaButton Variant="NebulaVariant.Primary" Class="benchmark-item">
+            Item @index revision @_revision
+        </NebulaButton>
+    }
+    else if (Kind == ButtonRendererKind.Literal)
+    {
+        <LiteralButton Variant="NebulaVariant.Primary" Class="benchmark-item">
+            Item @index revision @_revision
+        </LiteralButton>
+    }
+    else
+    {
+        <button type="button"
+                class="benchmark-item"
+                data-nebula-component="button"
+                data-nebula-part="root"
+                data-nebula-state="none">
+            Item @index revision @_revision
+        </button>
+    }
+}
+
+@code {
+    private const int ItemCount = 100;
+    private int _revision;
+
+    public ButtonRendererKind Kind { get; set; }
+
+    public int Revision => _revision;
+
+    public void Advance()
+    {
+        _revision++;
+        StateHasChanged();
+    }
+}

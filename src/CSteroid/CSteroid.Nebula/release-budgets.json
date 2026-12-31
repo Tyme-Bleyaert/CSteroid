@@ -1,0 +1,18 @@
+{
+  "packageMaxBytes": 160000,
+  "stylesheets": {
+    "wwwroot/css/nebula.plain.css": 13568,
+    "wwwroot/css/nebula.bootstrap5.css": 4828,
+    "wwwroot/css/nebula.tailwind4.css": 23253,
+    "wwwroot/css/nebula.bulma1.css": 8004
+  },
+  "renderAllocations": {
+    "Nebula.RenderBenchmarks.RenderingBenchmarks.Render(Kind: Nebula)": 6648,
+    "Nebula.RenderBenchmarks.RenderingBenchmarks.Render(Kind: Literal)": 6648,
+    "Nebula.RenderBenchmarks.RenderingBenchmarks.Render(Kind: Inline)": 8984
+  },
+  "publishDelta": {
+    "sourceBytes": 820000,
+    "brotliBytes": 250000
+  }
+}

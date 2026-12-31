@@ -1,0 +1,216 @@
+@using System.Text.Json
+@using Microsoft.AspNetCore.Http
+@inject NavigationManager Navigation
+
+<PageTitle>@Title</PageTitle>
+<HeadContent>
+    <meta name="description" content="@Description" />
+    @if (NoIndex)
+    {
+        <meta name="robots" content="@RobotsContent" />
+    }
+    else
+    {
+        <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+        <link rel="canonical" href="@CanonicalUrl" />
+        <meta property="og:locale" content="en_US" />
+        <meta property="og:site_name" content="CSteroid" />
+        <meta property="og:type" content="@Type" />
+        <meta property="og:title" content="@Title" />
+        <meta property="og:description" content="@Description" />
+        <meta property="og:url" content="@CanonicalUrl" />
+        <meta property="og:image" content="@SocialImageUrl" />
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="@SocialImageAlt" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="@Title" />
+        <meta name="twitter:description" content="@Description" />
+        <meta name="twitter:image" content="@SocialImageUrl" />
+        <meta name="twitter:image:alt" content="@SocialImageAlt" />
+        @RenderStructuredData
+    }
+</HeadContent>
+
+@code {
+    private const string SocialImageUrl = DocumentationCatalog.SiteBaseUrl + "/og-image.png";
+    private const string SocialImageAlt = "CSteroid — A big impact in a small package. Interface-first .NET tooling.";
+    private const string AuthorName = "Tyme-Bleyaert";
+    private const string WebsiteId = DocumentationCatalog.SiteBaseUrl + "/#website";
+
+    [CascadingParameter]
+    private HttpContext? HttpContext { get; set; }
+
+    [Parameter, EditorRequired] public string Title { get; set; } = string.Empty;
+    [Parameter, EditorRequired] public string Description { get; set; } = string.Empty;
+    [Parameter] public string Type { get; set; } = "website";
+    [Parameter] public bool NoIndex { get; set; }
+    [Parameter] public bool NoFollow { get; set; }
+    [Parameter] public bool IncludeWebsiteSchema { get; set; }
+    [Parameter] public string? BreadcrumbTitle { get; set; }
+
+    private string RobotsContent => NoFollow ? "noindex,nofollow" : "noindex,follow";
+
+    private string CanonicalPath => NormalizePath(new Uri(Navigation.Uri).AbsolutePath);
+
+    private string CanonicalUrl => DocumentationCatalog.SiteBaseUrl + CanonicalPath;
+
+    protected override void OnParametersSet()
+    {
+        if (NoIndex && HttpContext is not null && !HttpContext.Response.HasStarted)
+        {
+            HttpContext.Response.Headers["X-Robots-Tag"] = NoFollow ? "noindex, nofollow" : "noindex, follow";
+        }
+    }
+
+    private RenderFragment RenderStructuredData => builder =>
+    {
+        var json = BuildStructuredDataJson();
+        if (string.IsNullOrEmpty(json))
+        {
+            return;
+        }
+
+        builder.AddMarkupContent(0, "<script type=\"application/ld+json\">" + json + "</script>");
+    };
+
+    private string BuildStructuredDataJson()
+    {
+        var graph = new List<Dictionary<string, object>>();
+
+        if (IncludeWebsiteSchema)
+        {
+            graph.Add(new Dictionary<string, object>
+            {
+                ["@type"] = "WebSite",
+                ["@id"] = WebsiteId,
+                ["name"] = "CSteroid",
+                ["url"] = DocumentationCatalog.SiteBaseUrl + "/",
+                ["description"] = Description,
+                ["inLanguage"] = "en",
+                ["potentialAction"] = new Dictionary<string, object>
+                {
+                    ["@type"] = "SearchAction",
+                    ["target"] = new Dictionary<string, object>
+                    {
+                        ["@type"] = "EntryPoint",
+                        ["urlTemplate"] = DocumentationCatalog.SiteBaseUrl + "/search?q={search_term_string}"
+                    },
+                    ["query-input"] = "required name=search_term_string"
+                }
+            });
+
+            graph.Add(new Dictionary<string, object>
+            {
+                ["@type"] = "SoftwareSourceCode",
+                ["name"] = "CSteroid",
+                ["description"] = Description,
+                ["url"] = DocumentationCatalog.SiteBaseUrl + "/",
+                ["codeRepository"] = DocumentationCatalog.GitHubUrl,
+                ["programmingLanguage"] = "C#",
+                ["runtimePlatform"] = ".NET",
+                ["license"] = "https://opensource.org/licenses/MIT",
+                ["image"] = SocialImageUrl,
+                ["author"] = new Dictionary<string, object>
+                {
+                    ["@type"] = "Person",
+                    ["name"] = AuthorName
+                }
+            });
+        }
+        else if (string.Equals(Type, "article", StringComparison.Ordinal))
+        {
+            var headline = string.IsNullOrWhiteSpace(BreadcrumbTitle) ? Title : BreadcrumbTitle;
+
+            graph.Add(new Dictionary<string, object>
+            {
+                ["@type"] = "TechArticle",
+                ["headline"] = headline,
+                ["description"] = Description,
+                ["url"] = CanonicalUrl,
+                ["mainEntityOfPage"] = CanonicalUrl,
+                ["image"] = SocialImageUrl,
+                ["inLanguage"] = "en",
+                ["isPartOf"] = new Dictionary<string, object>
+                {
+                    ["@id"] = WebsiteId
+                },
+                ["author"] = new Dictionary<string, object>
+                {
+                    ["@type"] = "Person",
+                    ["name"] = AuthorName
+                }
+            });
+
+            graph.Add(BuildBreadcrumbSchema(headline));
+        }
+
+        if (graph.Count == 0)
+        {
+            return string.Empty;
+        }
+
+        var payload = new Dictionary<string, object>
+        {
+            ["@context"] = "https://schema.org",
+            ["@graph"] = graph
+        };
+
+        return JsonSerializer.Serialize(payload);
+    }
+
+    private Dictionary<string, object> BuildBreadcrumbSchema(string currentTitle)
+    {
+        var items = new List<Dictionary<string, object>>
+        {
+            CreateBreadcrumbItem(1, "CSteroid", DocumentationCatalog.SiteBaseUrl + "/")
+        };
+
+        var lastSlash = CanonicalPath.LastIndexOf('/');
+        if (lastSlash > 0)
+        {
+            var parentPath = CanonicalPath.Substring(0, lastSlash);
+            var parentEntry = DocumentationCatalog.SearchEntries
+                .FirstOrDefault(entry => string.Equals(entry.Url, parentPath, StringComparison.Ordinal));
+
+            if (parentEntry is not null)
+            {
+                items.Add(CreateBreadcrumbItem(
+                    items.Count + 1,
+                    parentEntry.Title,
+                    DocumentationCatalog.SiteBaseUrl + parentEntry.Url));
+            }
+        }
+
+        items.Add(CreateBreadcrumbItem(items.Count + 1, currentTitle, CanonicalUrl));
+
+        return new Dictionary<string, object>
+        {
+            ["@type"] = "BreadcrumbList",
+            ["itemListElement"] = items
+        };
+    }
+
+    private static Dictionary<string, object> CreateBreadcrumbItem(int position, string name, string itemUrl)
+    {
+        return new Dictionary<string, object>
+        {
+            ["@type"] = "ListItem",
+            ["position"] = position,
+            ["name"] = name,
+            ["item"] = itemUrl
+        };
+    }
+
+    private static string NormalizePath(string absolutePath)
+    {
+        if (string.IsNullOrEmpty(absolutePath) || absolutePath == "/")
+        {
+            return "/";
+        }
+
+        var trimmed = absolutePath.TrimEnd('/');
+        return string.IsNullOrEmpty(trimmed) ? "/" : trimmed.ToLowerInvariant();
+    }
+}

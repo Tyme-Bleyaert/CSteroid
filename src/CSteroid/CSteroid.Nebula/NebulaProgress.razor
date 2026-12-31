@@ -1,0 +1,20 @@
+@namespace CSteroid.Nebula
+@inherits NebulaStyledComponent
+
+<div @attributes="AdditionalAttributes"
+     role="progressbar"
+     aria-label="@Label"
+     aria-valuemin="0"
+     aria-valuemax="@MaximumText"
+     aria-valuenow="@AriaValueNow"
+     class="@RootClasses"
+     style="@Style"
+     data-nebula-component="progress"
+     data-nebula-part="root"
+     data-nebula-state="@NebulaStateText.Format(State)">
+    <div class="@IndicatorClasses"
+         style="@IndicatorStyle"
+         data-nebula-component="progress"
+         data-nebula-part="indicator"
+         data-nebula-state="@NebulaStateText.Format(State)"></div>
+</div>

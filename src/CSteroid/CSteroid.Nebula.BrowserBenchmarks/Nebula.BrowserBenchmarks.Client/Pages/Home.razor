@@ -1,0 +1,12 @@
+@page "/"
+
+<main class="gate-home">
+    <h1>Nebula browser benchmark gate</h1>
+    <ul>
+        @foreach (var renderer in Enum.GetValues<BrowserGateRenderer>())
+        {
+            <li><a href="/server/@renderer">/server/@renderer</a></li>
+            <li><a href="/wasm/@renderer">/wasm/@renderer</a></li>
+        }
+    </ul>
+</main>

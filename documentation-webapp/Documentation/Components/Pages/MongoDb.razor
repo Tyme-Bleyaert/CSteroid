@@ -1,0 +1,104 @@
+@page "/docs/orm/mongodb"
+
+<DocHeader Eyebrow="ORM targets"
+           Title="MongoDB BSON documents"
+           Lead="Generate complete MongoDB document models with BSON identifier and element attributes from one canonical interface."
+           Package="CSteroid.Generator.MongoDB"
+           SourcePath="src/CSteroid/CSteroid.Generator.MongoDB" />
+
+<section class="doc-section">
+    <h2>Select the MongoDB target</h2>
+    <p>Keep the base model package for plain models and ORM conflict diagnostics, add the MongoDB generator, and reference the MongoDB driver so the emitted BSON attributes and application queries resolve.</p>
+    <CodeBlock Title="Package setup" Language="bash" Code="@Install" />
+    <CodeBlock Title="ICustomerDefinition.cs" Code="@Definition" />
+    <p>The MongoDB generator owns the complete <code>CustomerDocument</code> output. It does not emit a client, database, collection registration, or class-map configuration.</p>
+</section>
+
+<section class="doc-section">
+    <h2>What the generator emits</h2>
+    <CodeBlock Title="CustomerDocument.g.cs, abbreviated" Code="@GeneratedModel" />
+    <ul>
+        <li>Every property receives <code>[BsonElement]</code> with a name formed by lowering the property name's first character.</li>
+        <li>A property named <code>Id</code> also receives <code>[BsonId]</code>. Its element name is still emitted as <code>id</code>.</li>
+        <li>The generated document remains partial. No MongoDB-specific constructor or configuration method is added.</li>
+    </ul>
+</section>
+
+<section class="doc-section">
+    <h2>Use and extend the document</h2>
+    <p>Use the generated type with the normal MongoDB driver API. The application supplies the <code>IMongoDatabase</code> and chooses the collection name.</p>
+    <CodeBlock Title="Insert and retrieve a document" Code="@Usage" />
+    <p>Add behavior in a matching partial declaration. Set <code>ForwardPropertyAttributes = true</code> on the canonical target when additional non-CSteroid serialization attributes must reach its properties. There is no generated MongoDB configuration class or partial configuration hook.</p>
+    <Callout Title="BSON references are consumer dependencies" Kind="note">
+        <p>The generator package does not reference the MongoDB driver for your application. The project compiling the generated model must resolve <code>MongoDB.Bson.Serialization.Attributes</code>.</p>
+    </Callout>
+</section>
+
+<section class="doc-section">
+    <h2>Compiler integration</h2>
+    <p><code>CSteroidMongoDBGenerator</code> implements <code>IIncrementalGenerator</code>. This package has no project-specific <code>DiagnosticAnalyzer</code> or <code>CodeFixProvider</code>. Conflicting ORM selections are reported by the base model generator as <a href="/docs/analyzers#models"><code>CSG101</code></a>; configuration and unexpected generator failures use the shared diagnostics below.</p>
+    <DiagnosticsTable Product="Shared generators" />
+</section>
+
+@code {
+    private const string Install = """
+        dotnet add package CSteroid
+        dotnet add package CSteroid.Generator.MongoDB
+        dotnet add package MongoDB.Driver
+        """;
+
+    private const string Definition = """
+        using CSteroid;
+
+        [CanonicalModel("CustomerDocument", CustomNamespace = "Shop.Persistence")]
+        [OrmTarget(OrmTarget.MongoDB)]
+        public interface ICustomerDefinition
+        {
+            string Id { get; set; }
+            string DisplayName { get; set; }
+            string Email { get; set; }
+        }
+        """;
+
+    private const string GeneratedModel = """
+        using MongoDB.Bson.Serialization.Attributes;
+
+        namespace Shop.Persistence
+        {
+            public partial class CustomerDocument
+            {
+                [BsonElement("displayName")]
+                public string DisplayName { get; set; }
+
+                [BsonElement("email")]
+                public string Email { get; set; }
+
+                [BsonId]
+                [BsonElement("id")]
+                public string Id { get; set; }
+            }
+        }
+        """;
+
+    private const string Usage = """
+        using MongoDB.Driver;
+        using Shop.Persistence;
+
+        var document = new CustomerDocument
+        {
+            Id = "customer-42",
+            DisplayName = "Ada Lovelace",
+            Email = "ada@example.com"
+        };
+
+        IMongoCollection<CustomerDocument> collection =
+            database.GetCollection<CustomerDocument>("customers");
+
+        await collection.InsertOneAsync(document);
+
+        FilterDefinition<CustomerDocument> filter =
+            Builders<CustomerDocument>.Filter.Eq(x => x.Id, document.Id);
+
+        CustomerDocument stored = await collection.Find(filter).SingleAsync();
+        """;
+}

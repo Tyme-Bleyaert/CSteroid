@@ -1,0 +1,133 @@
+@page "/docs/models"
+
+<DocHeader Eyebrow="Interface-first"
+           Title="Models from a canonical contract"
+           Lead="Generate consistent classes, records, and structs from annotated interfaces while keeping custom behavior in your own source files."
+           Package="CSteroid.Generator"
+           SourcePath="src/CSteroid/CSteroid.Generator" />
+
+<section class="doc-section">
+    <h2>Declare every target on one interface</h2>
+    <p>Each <code>[CanonicalModel]</code> instance describes one generated type. Set <code>DeclarationType</code> to <code>Class</code>, <code>Record</code>, or <code>Struct</code>. Class is the default.</p>
+    <CodeBlock Title="Model definition" Code="@ModelDefinition" />
+    <p>The generated model includes public properties from the interface and all of its base interfaces. Properties are emitted in alphabetical order for deterministic source.</p>
+</section>
+
+<section class="doc-section">
+    <h2>Control each target independently</h2>
+    <div class="doc-table-wrap">
+        <table class="doc-table">
+            <thead><tr><th scope="col">Setting</th><th scope="col">What it controls</th></tr></thead>
+            <tbody>
+                <tr><td><code>Target</code></td><td>The generated type name. This is the attribute's required constructor argument.</td></tr>
+                <tr><td><code>CustomNamespace</code></td><td>The output namespace. The default is <code>CSteroid.Generated.Models</code>.</td></tr>
+                <tr><td><code>DeclarationType</code></td><td>Class, record, or struct output.</td></tr>
+                <tr><td><code>ExcludedProperties</code></td><td>Property names to omit from this target.</td></tr>
+                <tr><td><code>FolderPath</code></td><td>The generated hint-file folder, not a runtime folder in your repository.</td></tr>
+                <tr><td><code>ForwardPropertyAttributes</code></td><td>Forward every property attribute, including ORM-specific or custom attributes, to this target.</td></tr>
+                <tr><td><code>Simple</code></td><td>Select non-overridable mapping output and seal eligible non-ORM model classes.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="doc-section">
+    <h2>Exclude a property from one target or many</h2>
+    <p>Use <code>ExcludedProperties</code> for a target-level list, or put <code>[ExcludeFromGeneration]</code> on the interface property. With no model names, the property-level attribute excludes the property everywhere.</p>
+    <CodeBlock Title="Property exclusions" Code="@Exclusions" />
+</section>
+
+<section class="doc-section">
+    <h2>Forward the right attributes</h2>
+    <p>DataAnnotations and schema annotations such as <code>[Required]</code>, <code>[MaxLength]</code>, <code>[Key]</code>, and <code>[Column]</code> are forwarded automatically where the selected generation mode uses them. Other attributes require an explicit per-target opt-in.</p>
+    <CodeBlock Title="ORM-specific attribute forwarding" Code="@Forwarding" />
+    <Callout Title="Keep DTO dependencies clean" Kind="warning">
+        <p>Enable <code>ForwardPropertyAttributes</code> only on a target whose project references every forwarded attribute assembly. An EF Core entity can carry <code>[Precision]</code>. A sibling DTO does not need an EF Core reference.</p>
+    </Callout>
+</section>
+
+<section class="doc-section">
+    <h2>Extend models without editing output</h2>
+    <p>Most generated models are partial so you can add computed properties and behavior. The generated file remains disposable compiler output.</p>
+    <CodeBlock Title="Order.Behavior.cs" Code="@PartialModel" />
+    <p><code>Simple = true</code> changes this contract. Eligible non-ORM classes become sealed. A target declared once with no cast operators can be emitted as a closed <code>public sealed class</code>, without <code>partial</code>. Duplicate declarations or cast operators require partial output to merge generated parts. Structs are never given the <code>sealed</code> keyword, and ORM classes remain unsealed for proxy scenarios.</p>
+</section>
+
+<section class="doc-section">
+    <h2>Configure naming and ownership</h2>
+    <p><code>GeneratorConfig</code> applies to the assembly. <code>ModelSuffix</code> changes generated filenames to the <code>*.model.cs</code> convention. <code>ValidationProject</code> and <code>MappingProject</code> separate those outputs into logical namespaces. <code>GenerateOnlyNamespaces</code> controls which models a project owns.</p>
+    <CodeBlock Title="AssemblyInfo.cs" Code="@Configuration" />
+</section>
+
+<section class="doc-section">
+    <h2>Model generator diagnostics</h2>
+    <p>The base generator is an incremental source generator, not a separate <code>DiagnosticAnalyzer</code>. It reports conflicting ORM selections and uses the shared configuration and error-boundary diagnostics.</p>
+    <DiagnosticsTable Product="Models" />
+    <DiagnosticsTable Product="Shared generators" />
+</section>
+
+@code {
+    private const string ModelDefinition = """
+        [CanonicalModel("Customer")]
+        [CanonicalModel(
+            "CustomerSnapshot",
+            DeclarationType = DeclarationType.Record,
+            CustomNamespace = "Shop.Customers.History")]
+        [CanonicalModel(
+            "CustomerKey",
+            DeclarationType = DeclarationType.Struct,
+            ExcludedProperties = new[] { "Name", "Email" })]
+        public interface ICustomerDefinition : IEntityDefinition
+        {
+            int Id { get; set; }
+            string Name { get; set; }
+            string Email { get; set; }
+        }
+        """;
+
+    private const string Exclusions = """
+        [CanonicalModel(
+            "CustomerDto",
+            ExcludedProperties = new[] { "InternalNotes" })]
+        public interface ICustomerDefinition
+        {
+            int Id { get; set; }
+
+            [ExcludeFromGeneration("CustomerDto", "CustomerSnapshot")]
+            string InternalNotes { get; set; }
+
+            [ExcludeFromGeneration]
+            string SecurityStamp { get; set; }
+        }
+        """;
+
+    private const string Forwarding = """
+        [CanonicalModel("OrderEntity", ForwardPropertyAttributes = true)]
+        [CanonicalModel("OrderDto")]
+        public interface IOrderDefinition
+        {
+            [Microsoft.EntityFrameworkCore.Precision(18, 2)]
+            decimal Total { get; set; }
+        }
+        """;
+
+    private const string PartialModel = """
+        namespace CSteroid.Generated.Models
+        {
+            public partial class Order
+            {
+                public decimal Total => Quantity * UnitPrice;
+            }
+        }
+        """;
+
+    private const string Configuration = """
+        using CSteroid;
+
+        [assembly: GeneratorConfig(
+            FileNamingConvention = FileNamingConvention.ModelSuffix,
+            ValidationProject = "MyApp.Validation",
+            MappingProject = "MyApp.Mappings",
+            GenerateOnlyNamespaces = new[] { "MyApp.Domain.Models" })]
+        """;
+}

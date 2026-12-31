@@ -1,0 +1,100 @@
+@page "/docs/orm/cosmosdb"
+
+<DocHeader Eyebrow="ORM targets"
+           Title="Cosmos DB JSON documents"
+           Lead="Generate complete document models with System.Text.Json names, an id convention, and explicit partition-key metadata."
+           Package="CSteroid.Generator.CosmosDB"
+           SourcePath="src/CSteroid/CSteroid.Generator.CosmosDB" />
+
+<section class="doc-section">
+    <h2>Select the Cosmos DB target</h2>
+    <p>Keep the base model package for plain models and ORM conflict diagnostics, then add the Cosmos DB generator. Set <code>PartitionKey</code> on the canonical target to identify the partition-key property by name.</p>
+    <CodeBlock Title="Package setup" Language="bash" Code="@Install" />
+    <CodeBlock Title="ICatalogDefinition.cs" Code="@Definition" />
+    <p>The Cosmos DB generator owns the complete <code>CatalogDocument</code> output. The <code>PartitionKey</code> setting adds a marker attribute; it does not create or configure a container.</p>
+</section>
+
+<section class="doc-section">
+    <h2>What the generator emits</h2>
+    <CodeBlock Title="CatalogDocument.g.cs, abbreviated" Code="@GeneratedModel" />
+    <ul>
+        <li>Every generated property receives <code>[JsonPropertyName]</code>.</li>
+        <li>The identifier property uses the JSON name <code>id</code>. A property named <code>Id</code> is the conventional identifier. Ordinary property names are converted by lowering their first character.</li>
+        <li>The property named by <code>PartitionKey</code> also receives <code>[global::CSteroid.CosmosPartitionKey]</code>.</li>
+        <li>The generated document remains partial and has no Cosmos-specific constructor or configuration method.</li>
+    </ul>
+</section>
+
+<section class="doc-section">
+    <h2>Use and extend the document</h2>
+    <p>The emitted attributes work directly with <code>System.Text.Json</code>. Serialization produces the names <code>id</code>, <code>category</code>, and <code>displayName</code> for this example.</p>
+    <CodeBlock Title="Serialize and deserialize" Code="@Usage" />
+    <p>Add application behavior in a matching partial declaration. There is no generated Cosmos DB configuration class or partial configuration hook. <code>ForwardPropertyAttributes</code> remains available for additional non-CSteroid property attributes.</p>
+    <Callout Title="SDK and container setup remain application concerns" Kind="note">
+        <p><code>CosmosPartitionKeyAttribute</code> is metadata only. Container creation, partition-key paths, <code>CosmosClient</code> setup, and SDK serializer configuration are not generated. If your Cosmos client does not use <code>System.Text.Json</code> by default, configure a serializer that honors these attributes.</p>
+    </Callout>
+</section>
+
+<section class="doc-section">
+    <h2>Compiler integration</h2>
+    <p><code>CSteroidCosmosDBGenerator</code> implements <code>IIncrementalGenerator</code>. This package has no project-specific <code>DiagnosticAnalyzer</code> or <code>CodeFixProvider</code>. Conflicting ORM selections are reported by the base model generator as <a href="/docs/analyzers#models"><code>CSG101</code></a>; configuration and unexpected generator failures use the shared diagnostics below.</p>
+    <DiagnosticsTable Product="Shared generators" />
+</section>
+
+@code {
+    private const string Install = """
+        dotnet add package CSteroid
+        dotnet add package CSteroid.Generator.CosmosDB
+        """;
+
+    private const string Definition = """
+        using CSteroid;
+
+        [CanonicalModel(
+            "CatalogDocument",
+            CustomNamespace = "Shop.Persistence",
+            PartitionKey = "Category")]
+        [OrmTarget(OrmTarget.CosmosDB)]
+        public interface ICatalogDefinition
+        {
+            string Id { get; set; }
+            string Category { get; set; }
+            string DisplayName { get; set; }
+        }
+        """;
+
+    private const string GeneratedModel = """
+        using System.Text.Json.Serialization;
+
+        namespace Shop.Persistence
+        {
+            public partial class CatalogDocument
+            {
+                [JsonPropertyName("category")]
+                [global::CSteroid.CosmosPartitionKey]
+                public string Category { get; set; }
+
+                [JsonPropertyName("displayName")]
+                public string DisplayName { get; set; }
+
+                [JsonPropertyName("id")]
+                public string Id { get; set; }
+            }
+        }
+        """;
+
+    private const string Usage = """
+        using System.Text.Json;
+        using Shop.Persistence;
+
+        var document = new CatalogDocument
+        {
+            Id = "catalog-42",
+            Category = "books",
+            DisplayName = "Book catalog"
+        };
+
+        string json = JsonSerializer.Serialize(document);
+        CatalogDocument? restored = JsonSerializer.Deserialize<CatalogDocument>(json);
+        """;
+}

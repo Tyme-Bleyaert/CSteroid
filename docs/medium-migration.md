@@ -5,35 +5,14 @@ notification/message handlers. It is not a drop-in MediatR compatibility layer:
 unsupported dispatch and processing features must be redesigned or left on
 MediatR during a staged migration.
 
-The runnable counterpart to this guide is a matched pair of console projects:
-
-- [`Migration.Before`](../examples/Medium/Migration.Before/) uses MediatR
-  12.5.0, `AddMediatR`, and a closed pipeline behavior.
-- [`Migration.After`](../examples/Medium/Migration.After/) uses the
-  Medium runtime, source generator/analyzer, and generated DI registration.
-
-Both demonstrate a response request, a non-response request, two notification
-handlers, constructor-injected mediator/sender/publisher interfaces, a closed
-logging/validation behavior with scoped state, and real DI scopes. Running either
-project executes the same order workflow and prints the resulting receipt and call
-sequence.
-
-```bash
-dotnet run --project examples/Medium/Migration.Before/Migration.Before.csproj -c Release
-dotnet run --project examples/Medium/Migration.After/Migration.After.csproj -c Release
-```
-
-These projects are usage examples, not test harnesses. Behavioral assertions live
-in the generator test project.
+The examples below use one order workflow. They cover a response request, a
+non-response request, notification handlers, constructor-injected interfaces,
+a closed logging and validation behavior with scoped state, and real DI scopes.
 
 ## Messages and handlers
 
-The sample declarations are in
-[`Migration.Before/VerticalSlice.cs`](../examples/Medium/Migration.Before/VerticalSlice.cs)
-and
-[`Migration.After/VerticalSlice.cs`](../examples/Medium/Migration.After/VerticalSlice.cs).
-The before sample deliberately uses `IRequest<Unit>` so the removal of `Unit` is
-visible.
+The declarations below show the contract changes. The MediatR version uses
+`IRequest<Unit>` so the removal of `Unit` is visible.
 
 **Before: MediatR**
 
@@ -65,7 +44,7 @@ public sealed class CreateOrderHandler : IRequestHandler<CreateOrder, OrderRecei
         CreateOrder request,
         CancellationToken cancellationToken)
     {
-        // Scoped state logging omitted here; see VerticalSlice.cs.
+        // Scoped state logging omitted for brevity.
         return Task.FromResult(new OrderReceipt(Guid.NewGuid(), request.Sku));
     }
 }
@@ -80,14 +59,14 @@ public sealed class CreateOrderHandler : ICommandHandler<CreateOrder, OrderRecei
         CreateOrder command,
         CancellationToken cancellationToken)
     {
-        // Scoped state logging omitted here; see VerticalSlice.cs.
+        // Scoped state logging omitted for brevity.
         return new ValueTask<OrderReceipt>(new OrderReceipt(Guid.NewGuid(), command.Sku));
     }
 }
 ```
 
-The complete files retain their scoped-state dependencies. The omitted logging
-above is only to keep the guide focused on the contract change.
+Scoped-state dependencies are omitted only to keep the guide focused on the
+contract change.
 
 The non-response migration removes both the response generic argument and the
 `Unit` result:
@@ -121,12 +100,11 @@ public sealed class RecordOrderHandler : ICommandHandler<RecordOrder>
 For genuinely asynchronous work, change `async Task`/`async Task<T>` to
 `async ValueTask`/`async ValueTask<T>`. Do not add `Unit.Value` or a response cast.
 `INotificationHandler<OrderCreated>` similarly becomes
-`IMessageHandler<OrderCreated>`; the sample's `FirstOrderCreatedHandler` and
-`SecondOrderCreatedHandler` show the `Task`-to-`ValueTask` change.
+`IMessageHandler<OrderCreated>`, with `Task` changed to `ValueTask`.
 
 ## Pipeline behavior
 
-Both samples use one behavior closed over `CreateOrder` and `OrderReceipt`. It
+This example uses one behavior closed over `CreateOrder` and `OrderReceipt`. It
 validates the SKU and records calls immediately before and after the handler.
 This is a closed behavior in the source and in DI; Medium also supports
 assembly-declared open generic behavior definitions, which it selects and closes
@@ -174,7 +152,7 @@ public async ValueTask<OrderReceipt> Handle(
 using CSteroid.Medium;
 
 [assembly: MediumCompositionRoot]
-[assembly: MediumBehavior(typeof(Migration.After.CreateOrderBehavior), Order = 100)]
+[assembly: MediumBehavior(typeof(CreateOrderBehavior), Order = 100)]
 ```
 
 The continuation accepts the message and token so behaviors can forward or
@@ -208,14 +186,14 @@ services.AddScoped<OrderWorkflow>();
 services.AddMedium();
 ```
 
-`Migration.After.csproj` references `CSteroid.Medium` normally and references
-`CSteroid.Generator.Medium` and `CSteroid.Generator.Shared` as analyzers,
-matching `Sample.Application` and `Sample.WebApi`. The composition-root assembly
-owns generated routing and registration. Referenced handler libraries are
- imported through their generated manifests rather than runtime assembly scans.
+The application project references `CSteroid.Medium` normally and references
+`CSteroid.Generator.Medium` and `CSteroid.Generator.Shared` as analyzers. The
+composition-root assembly owns generated routing and registration. Referenced
+handler libraries are imported through their generated manifests rather than
+runtime assembly scans.
 
-Inject the narrowest interface the consumer needs. The sample deliberately takes
-all three to show the mechanical rename:
+Inject the narrowest interface the consumer needs. This example takes all three
+to show the mechanical rename:
 
 **Before**
 
@@ -242,8 +220,8 @@ public OrderWorkflow(
 For the non-response command, the after workflow simply awaits the non-generic
 `ValueTask`; it no longer receives or discards `Unit`.
 
-The scoped mediator resolves concrete handlers from the current scope. Both
-programs enable `ValidateScopes` and share scoped state within one scope.
+The scoped mediator resolves concrete handlers from the current scope, so
+services such as scoped state are shared within that scope.
 
 ## Mechanical mapping
 
@@ -263,7 +241,7 @@ programs enable `ValidateScopes` and share scoped state within one scope.
 | `RequestHandlerDelegate<TResponse>` and `next()` | `MediumNext<TMessage,TResponse>` and `next(message, ct)` | Forward or deliberately replace both message and token. Non-response pipelines use `MediumNext<TMessage>`. |
 | `IStreamPipelineBehavior<TRequest,T>` | `IStreamPipelineBehavior<TMessage,T>` | Change the namespace and use `MediumStreamNext<TMessage,T>`. Forward the message and token to `next(message, ct)`. |
 | `CreateStream(...)` | `Stream(...)` | Rename the call. Inject `IStreamSender` when the consumer only creates streams. |
-| Open-generic `IPipelineBehavior<,>` service registration | `[assembly: MediumBehavior(typeof(MyBehavior<,>))]` | Move selection/registration to an assembly declaration; the generator emits closed registrations. Closed behaviors use `typeof(MyBehavior)`, as in the sample. |
+| Open-generic `IPipelineBehavior<,>` service registration | `[assembly: MediumBehavior(typeof(MyBehavior<,>))]` | Move selection/registration to an assembly declaration; the generator emits closed registrations. Closed behaviors use `typeof(MyBehavior)`, as shown above. |
 | `AddMediatR(...RegisterServicesFromAssembly...)` | `[assembly: MediumCompositionRoot]` plus `services.AddMedium()` | Replace runtime scanning with generated handler and behavior registration in the root assembly. |
 | `IMediator` | `IMedium` | Rename the injected contract and field. |
 | `ISender` / `IPublisher` | `ISender` / `IPublisher` | Change the namespace/package; call shape stays familiar. Medium also has `IStreamSender` for stream-only consumers. |
@@ -320,10 +298,8 @@ request discovery or generic handler definitions.
 Medium publishes sequentially in ascending `MessageHandlerAttribute.Order` order.
 The default is zero. Handlers with equal values run in ordinal order by
 assembly-aware concrete handler identity. Medium awaits one handler before
-resolving and invoking the next. The sample names its handlers
-`FirstOrderCreatedHandler` and `SecondOrderCreatedHandler`; the first yields
-asynchronously, and the success trace shows that the second runs only after the
-first completes.
+resolving and invoking the next. An asynchronous handler completes before the
+next handler runs.
 
 If the first handler throws, generator execution tests verify all of the following:
 
@@ -331,8 +307,8 @@ If the first handler throws, generator execution tests verify all of the followi
 - the second handler is not invoked;
 - publication is fail-fast rather than best-effort or parallel.
 
-MediatR 12.5.0's default publisher also runs the before sample sequentially and
-fails fast. That does not make custom publication strategies portable. Parallel
+MediatR 12.5.0's default publisher also runs sequentially and fails fast. That
+does not make custom publication strategies portable. Parallel
 publishers, custom `INotificationPublisher` implementations, and
 `Task.WhenAll`-style fan-out have no v1 equivalent and require an explicit design
 decision.
@@ -361,8 +337,8 @@ subscriber separately.
 - **Generic handlers and object Send:** closed message and handler types are
   required; there is no object-based Send compatibility surface.
 
-These are semantic boundaries, not mechanical rename steps. No migration-effort
-percentage can be inferred from this sample.
+These are semantic boundaries, not mechanical rename steps. Assess the required
+redesign for each affected application feature.
 
 ## Unit tests after migration
 
@@ -401,4 +377,4 @@ The before test differs only by mocking `MediatR.IMediator` instead of
 names. Configure handler-independent consumer tests with `ValueTask` or
 `ValueTask<T>` results after migration. Direct handler tests and narrow mocks do
 not need a composition root; integration tests that exercise generated routing
-should use `AddMedium` and real scopes as the console samples do.
+should use `AddMedium` and real scopes with a real service provider.

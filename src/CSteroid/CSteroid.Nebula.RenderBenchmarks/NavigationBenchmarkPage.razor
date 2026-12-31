@@ -1,0 +1,64 @@
+@namespace Nebula.RenderBenchmarks
+
+@if (Kind != NavigationRendererKind.Empty)
+{
+    for (var index = 0; index < Rows.Count; index++)
+    {
+        var row = Rows[index];
+        if (Kind == NavigationRendererKind.TailwindComponent)
+        {
+            <NebulaNavigationLink Href="@row.Href"
+                                  Text="@row.Text"
+                                  Variant="@row.Variant"
+                                  Size="@row.Size"
+                                  Class="@row.CustomClass" />
+        }
+        else if (Kind == NavigationRendererKind.TailwindInline)
+        {
+            <a href="@row.Href"
+               class="@row.TailwindClasses"
+               data-nebula-component="navigation-link"
+               data-nebula-part="root"
+               data-nebula-state="none">@row.Text</a>
+        }
+        else if (Kind == NavigationRendererKind.TailwindHelper)
+        {
+            NebulaRenderers.RenderNavigationLink(
+                __builder,
+                0,
+                Profile,
+                row.Href,
+                row.Text,
+                row.Variant,
+                row.Size,
+                row.CustomClass);
+        }
+        else if (Kind == NavigationRendererKind.TailwindStatic)
+        {
+            NebulaRenderers.RenderStaticNavigationLink(__builder, 0, row.TailwindMarkup);
+        }
+        else if (Kind == NavigationRendererKind.MudBlazor)
+        {
+            <MudButton Href="@row.Href" Variant="Variant.Filled" Color="Color.Primary">@row.Text</MudButton>
+        }
+    }
+}
+
+@code {
+    [Inject]
+    private INebulaProfile Profile { get; set; } = default!;
+
+    [Parameter]
+    public NavigationRendererKind Kind { get; set; }
+
+    [Parameter]
+    public IReadOnlyList<NavigationBenchmarkRow> Rows { get; set; } = Array.Empty<NavigationBenchmarkRow>();
+
+    public int StateVersion { get; private set; }
+
+    public void RenderAgain()
+    {
+        StateVersion++;
+        StateHasChanged();
+    }
+}

@@ -1,0 +1,42 @@
+@namespace CSteroid.Nebula
+@inherits NebulaInputBase<string?>
+
+@{
+    var state = State;
+    var stateText = NebulaStateText.Format(state);
+    var rootClasses = GetRootClasses(state);
+    var labelClasses = GetLabelClasses(state);
+    var inputClasses = GetInputClasses(state);
+    var ariaInvalid = (state & NebulaState.Invalid) != 0 ? "true" : "false";
+}
+
+<div @attributes="AdditionalAttributes"
+     class="@rootClasses"
+     style="@Style"
+     data-nebula-component="select"
+     data-nebula-part="root"
+     data-nebula-state="@stateText">
+    <label for="@InputId"
+           class="@labelClasses"
+           data-nebula-component="select"
+           data-nebula-part="label"
+           data-nebula-state="@stateText">
+        @Label
+    </label>
+    <select id="@InputId"
+            class="@inputClasses"
+            value="@CurrentValueAsString"
+            disabled="@Disabled"
+            aria-invalid="@ariaInvalid"
+            aria-describedby="@DescribedBy"
+            data-nebula-component="select"
+            data-nebula-part="input"
+            data-nebula-state="@stateText"
+            @onchange="HandleChange">
+        @if (Placeholder is not null)
+        {
+            <option value="" disabled>@Placeholder</option>
+        }
+        @ChildContent
+    </select>
+</div>

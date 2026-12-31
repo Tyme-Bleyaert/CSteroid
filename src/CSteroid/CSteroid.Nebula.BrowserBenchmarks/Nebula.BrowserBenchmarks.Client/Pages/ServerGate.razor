@@ -1,0 +1,19 @@
+@page "/server/{Renderer}"
+@rendermode @(new InteractiveServerRenderMode(prerender: false))
+
+<BrowserGate Renderer="_renderer" />
+
+@code {
+    private BrowserGateRenderer _renderer;
+
+    [Parameter]
+    public string? Renderer { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        if (!Enum.TryParse<BrowserGateRenderer>(Renderer, ignoreCase: true, out _renderer))
+        {
+            throw new InvalidOperationException($"Unknown benchmark renderer '{Renderer}'.");
+        }
+    }
+}

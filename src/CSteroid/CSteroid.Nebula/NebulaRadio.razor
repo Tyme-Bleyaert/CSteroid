@@ -1,0 +1,39 @@
+@namespace CSteroid.Nebula
+@inherits NebulaInputBase<string?>
+
+@{
+    var state = State;
+    var stateText = NebulaStateText.Format(state);
+    var rootClasses = GetRootClasses(state);
+    var labelClasses = GetLabelClasses(state);
+    var inputClasses = GetInputClasses(state);
+    var ariaInvalid = (state & NebulaState.Invalid) != 0 ? "true" : "false";
+}
+
+<div @attributes="AdditionalAttributes"
+     class="@rootClasses"
+     style="@Style"
+     data-nebula-component="radio"
+     data-nebula-part="root"
+     data-nebula-state="@stateText">
+    <input id="@InputId"
+           type="radio"
+           name="@Name"
+           class="@inputClasses"
+           value="@Option"
+           checked="@IsChecked"
+           disabled="@Disabled"
+           aria-invalid="@ariaInvalid"
+           aria-describedby="@DescribedBy"
+           data-nebula-component="radio"
+           data-nebula-part="input"
+           data-nebula-state="@stateText"
+           @onchange="HandleChange" />
+    <label for="@InputId"
+           class="@labelClasses"
+           data-nebula-component="radio"
+           data-nebula-part="label"
+           data-nebula-state="@stateText">
+        @Label
+    </label>
+</div>

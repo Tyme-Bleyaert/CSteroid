@@ -1,0 +1,27 @@
+<button id="open-modal" type="button" @onclick="() => _open = true">Edit customer</button>
+<output id="modal-open">@_open</output>
+
+<NebulaModal @bind-Open="_open"
+             AccessibleName="Edit customer"
+             Class="customer-modal"
+             BackdropClass="customer-modal__backdrop"
+             DialogClass="customer-modal__dialog"
+             Style="--nebula-modal-radius: 17px"
+             CloseOnEscape="CloseOnEscape"
+             CloseOnBackdrop="CloseOnBackdrop">
+    <ChildContent Context="dialog">
+        <h2>Edit customer</h2>
+        <button id="modal-done" type="button" autofocus @onclick="dialog.CloseAsync">Done</button>
+        <button id="modal-secondary" type="button">Secondary action</button>
+    </ChildContent>
+</NebulaModal>
+
+@code {
+    private bool _open = true;
+
+    [Parameter]
+    public bool CloseOnEscape { get; set; } = true;
+
+    [Parameter]
+    public bool CloseOnBackdrop { get; set; } = true;
+}

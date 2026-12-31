@@ -1,0 +1,7 @@
+<Project>
+  <Import Project="$(MSBuildThisFileDirectory)CSteroid.Nebula.Detection.props" />
+  <ItemGroup>
+    <Analyzer Remove="$(MSBuildThisFileDirectory)..\analyzers\dotnet\cs\CSteroid.Nebula.Generator.dll" />
+    <Analyzer Include="$(MSBuildThisFileDirectory)..\analyzers\dotnet\cs\CSteroid.Nebula.Generator.dll" />
+  </ItemGroup>
+</Project>

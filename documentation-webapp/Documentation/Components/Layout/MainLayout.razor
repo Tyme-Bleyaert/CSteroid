@@ -1,0 +1,23 @@
+@inherits LayoutComponentBase
+
+<div class="site-shell">
+    <SiteHeader />
+    <details class="mobile-docs-nav">
+        <summary>
+            <span>Browse documentation</span>
+            <span aria-hidden="true">⌄</span>
+        </summary>
+        <DocsNavigation />
+    </details>
+    <div class="docs-shell">
+        <aside class="docs-sidebar">
+            <DocsNavigation />
+        </aside>
+        <main id="main-content" class="docs-main">
+            <article class="docs-article">
+                @Body
+            </article>
+        </main>
+    </div>
+    <SiteFooter />
+</div>

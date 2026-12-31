@@ -1,0 +1,93 @@
+@page "/docs/architecture"
+
+<DocHeader Eyebrow="Start here"
+           Title="How generation works"
+           Lead="A build-time pipeline from Roslyn symbols to deterministic C# source, with explicit ownership for multi-project solutions."
+           SourcePath="docs/architecture.md" />
+
+<section class="doc-section">
+    <h2>The interface-first pipeline</h2>
+    <p>CSteroid generators use Roslyn's <code>IIncrementalGenerator</code> API. They inspect syntax and semantic symbols during compilation. They do not run your application, execute arbitrary consumer code, or require a runtime service.</p>
+    <div class="pipeline-grid">
+        <div><span>01</span><h3>Discover</h3><p>Find interfaces with at least one <code>[CanonicalModel]</code> in source and referenced metadata libraries.</p></div>
+        <div><span>02</span><h3>Model</h3><p>Merge inherited properties, attribute settings, exclusions, mapping pairs, and generator configuration.</p></div>
+        <div><span>03</span><h3>Filter</h3><p>Apply ORM selection and namespace ownership so each project emits only its local output.</p></div>
+        <div><span>04</span><h3>Emit</h3><p>Add deterministic C# files with generated-code metadata and namespace-qualified references.</p></div>
+    </div>
+</section>
+
+<section class="doc-section">
+    <h2>One attribute instance becomes one target</h2>
+    <p>The base generator emits a class, record, or struct for each <code>[CanonicalModel]</code>. The default model namespace is <code>CSteroid.Generated.Models</code>. Set <code>CustomNamespace</code> to choose your own.</p>
+    <CodeBlock Title="Canonical definition" Code="@Definition" />
+    <p>That definition can produce <code>Order</code>, <code>OrderDto</code>, mapping entry points, and the requested validator. Mapping and validation remain separate packages so you only attach the generators you use.</p>
+</section>
+
+<section class="doc-section">
+    <h2>Ownership in metadata-lib mode</h2>
+    <p>Without a filter, every project that discovers a metadata interface generates every target. That is convenient for a monolith but causes duplicate definitions in layered solutions. <code>GenerateOnlyNamespaces</code> turns generation into an explicit ownership declaration.</p>
+    <div class="architecture-layers">
+        <div class="architecture-layer"><span>Metadata</span><strong>Canonical interfaces</strong><small>References Core. No generators.</small></div>
+        <div class="layer-branches" aria-hidden="true">↓</div>
+        <div class="layer-grid">
+            <div class="architecture-layer"><span>Domain</span><strong>Domain models</strong><small>Claims Domain namespaces.</small></div>
+            <div class="architecture-layer"><span>Application</span><strong>DTOs + mappings</strong><small>Claims Application namespaces.</small></div>
+            <div class="architecture-layer"><span>Infrastructure</span><strong>ORM models</strong><small>Claims persistence namespaces.</small></div>
+        </div>
+    </div>
+    <CodeBlock Title="Per-project ownership" Code="@Ownership" />
+    <ul>
+        <li>Models and validators require a local claimed model namespace.</li>
+        <li>Cast operators require a local source model because C# operators live inside the source type.</li>
+        <li>Extension methods, mapper classes, projections, and DI registrations require a local destination and a resolvable source.</li>
+        <li>In-source interfaces win when a source and metadata interface have the same metadata name.</li>
+    </ul>
+</section>
+
+<section class="doc-section">
+    <h2>Mapping ownership follows dependencies</h2>
+    <p>Destination ownership makes mappings point inward. A Domain project cannot emit a mapping toward an Application type it cannot reference. The Application project, which can resolve both types, owns that mapping instead.</p>
+    <Callout Title="Architecture rules remain application policy" Kind="note">
+        <p>The generator enforces what C# can compile. It does not decide whether Domain may depend on Application. Enforce broader layering rules with architecture tests such as ArchUnitNET.</p>
+    </Callout>
+</section>
+
+<section class="doc-section">
+    <h2>Deterministic and customizable output</h2>
+    <div class="two-column-list">
+        <div><h3>Stable by construction</h3><p>Generated pairs and model targets are sorted with ordinal comparisons. Generated types carry <code>[GeneratedCode]</code> metadata. Fully qualified references prevent consumer namespaces from shadowing dependencies.</p></div>
+        <div><h3>Partial by design</h3><p>Models, mappers, validators, and EF Core configuration expose deliberate partial customization points. The exception is a closed <code>Simple</code> model that has no merge requirement.</p></div>
+    </div>
+    <p>Do not modify generated files. Put custom behavior in persistent source files beside your interfaces or application code.</p>
+</section>
+
+<section class="doc-section">
+    <h2>Compiler failures are visible</h2>
+    <p>Configuration diagnostics report stale namespace claims and missing filters. The shared error boundary converts an unexpected generator exception into <code>CSG999</code> instead of silently losing output. Mapping reports cycles as <code>CSG100</code>, and conflicting ORM selections as <code>CSG101</code>.</p>
+    <a class="text-link" href="/docs/analyzers">Open the complete diagnostic reference <span>→</span></a>
+</section>
+
+@code {
+    private const string Definition = """
+        [CanonicalModel("Order", CustomNamespace = "Shop.Order.Domain")]
+        [CanonicalModel(
+            "OrderDto",
+            CustomNamespace = "Shop.Order.Application",
+            MappingTypes = MappingTypes.ExtensionMethod)]
+        public interface IOrderDefinition
+        {
+            int Id { get; set; }
+            string Product { get; set; }
+            decimal UnitPrice { get; set; }
+        }
+        """;
+
+    private const string Ownership = """
+        // Shop.Order.Application.csproj composition
+        [assembly: GeneratorConfig(
+            GenerateOnlyNamespaces = new[]
+            {
+                "Shop.Order.Application"
+            })]
+        """;
+}

@@ -1,0 +1,21 @@
+@using Microsoft.AspNetCore.Components.Web
+
+<div class="diagnostics-list">
+    @foreach (var diagnostic in DocumentationCatalog.Diagnostics.Where(item => string.IsNullOrEmpty(Product) || item.Product == Product))
+    {
+        <section class="diagnostic-card" id="@diagnostic.AnchorId">
+            <div class="diagnostic-heading">
+                <a class="diagnostic-id" href="@($"/docs/analyzers#{diagnostic.AnchorId}")">@diagnostic.Id</a>
+                <span class="severity severity-@diagnostic.Severity.ToLowerInvariant()">@diagnostic.Severity</span>
+                <span class="diagnostic-origin">@diagnostic.Origin</span>
+            </div>
+            <h3>@diagnostic.Title</h3>
+            <p>@diagnostic.Explanation</p>
+            <p class="diagnostic-fix"><strong>How to resolve it.</strong> @diagnostic.Fix</p>
+        </section>
+    }
+</div>
+
+@code {
+    [Parameter] public string? Product { get; set; }
+}

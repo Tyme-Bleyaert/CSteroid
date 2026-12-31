@@ -205,10 +205,7 @@ Configuration diagnostics (`CSteroid.Generator.Shared/ConfigDiagnostics.cs`):
 
 Layering rules beyond what the compiler enforces (e.g. "Domain must not depend
 on Application") are consumer policy: enforce them with architecture tests such
-as ArchUnitNET, not in the generator. See `examples/HexagonalDdd/README.md`.
-
-See `examples/HexagonalDdd/` for a full metadata-lib solution with per-layer
-projects.
+as ArchUnitNET, not in the generator.
 
 ## Testing details
 
@@ -230,27 +227,6 @@ tests use bUnit and controlled validators rather than rendering a separate sampl
   machine-written code. Namespace-qualified references in generated code use the
   `global::` prefix so consumer-side namespaces cannot shadow them.
 
-## CodeGraph index
-
-A local CodeGraph SQLite index lives at
-`src/CSteroid/.codegraph/codegraph.db`. It indexes symbols and cross-file
-relationships into `nodes`, `edges`, and `files` so agents and tools can
-inspect the codebase without scanning every source file first.
-
-Example query:
-
-```bash
-sqlite3 src/CSteroid/.codegraph/codegraph.db \
-  "select name, qualified_name, file_path, start_line from nodes where name = 'CSteroidGenerator';"
-```
-
-If `sqlite3` is unavailable, Python's standard `sqlite3` module can query the
-same database.
-
-Do not commit, hand-edit, or treat the database as authoritative project
-documentation. `src/CSteroid/.codegraph/.gitignore` excludes the database and
-other transient CodeGraph files; regenerate or update the index after source
-changes with the CodeGraph tooling.
 
 ## Security considerations
 

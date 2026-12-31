@@ -1,0 +1,156 @@
+@page "/docs/validation"
+
+<DocHeader Eyebrow="Interface-first"
+           Title="Validation that starts at the contract"
+           Lead="Turn DataAnnotations into cached fluent rules, then add custom, asynchronous, conditional, and nested validation where your domain needs it."
+           Package="CSteroid.Generator.Validation"
+           SourcePath="src/CSteroid/CSteroid.Generator.Validation" />
+
+<section class="doc-section">
+    <h2>Select synchronous or asynchronous output</h2>
+    <p><code>ValidationType.Custom</code> generates a fluent validator. Add <code>Async</code> for <code>IAsyncValidator&lt;T&gt;</code> and asynchronous rules. Add <code>DataAnnotations</code> when you also want validation attributes forwarded to the generated model.</p>
+    <CodeBlock Title="Validation definition" Code="@Definition" />
+    <div class="doc-table-wrap">
+        <table class="doc-table">
+            <thead><tr><th scope="col">Flags</th><th scope="col">Result</th></tr></thead>
+            <tbody>
+                <tr><td><code>DataAnnotations</code></td><td>Copy validation attributes to the generated model.</td></tr>
+                <tr><td><code>Custom</code></td><td>Generate a synchronous validator and seed default rules from annotations.</td></tr>
+                <tr><td><code>Custom | Async</code></td><td>Generate an asynchronous validator with <code>MustAsync</code> support.</td></tr>
+                <tr><td><code>DataAnnotations | Custom</code></td><td>Forward attributes and generate the fluent validator.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="doc-section">
+    <h2>Add custom rules in the partial hook</h2>
+    <p>The generator creates an internal partial <code>&lt;Target&gt;Validator</code>. Implement <code>ConfigureValidation</code> in your own file. Rules are composed with the defaults derived from annotations.</p>
+    <CodeBlock Title="UserDtoValidator.cs" Code="@CustomRules" />
+</section>
+
+<section class="doc-section">
+    <h2>Fluent rule surface</h2>
+    <div class="rule-groups">
+        <div><h3>Presence and text</h3><p><code>NotNull</code>, <code>NotEmpty</code>, <code>MinLength</code>, <code>MaxLength</code>, <code>Length</code>, <code>Matches</code>, and <code>EmailAddress</code>.</p></div>
+        <div><h3>Comparison</h3><p><code>Equal</code>, <code>NotEqual</code>, <code>GreaterThan</code>, <code>GreaterThanOrEqualTo</code>, <code>LessThan</code>, <code>LessThanOrEqualTo</code>, and <code>InclusiveBetween</code>.</p></div>
+        <div><h3>Custom predicates</h3><p><code>Must</code> and <code>MustAsync</code> accept either the property value or the whole model and property value for cross-property rules.</p></div>
+        <div><h3>Metadata and conditions</h3><p><code>WithMessage</code>, <code>WithErrorCode</code>, <code>WithSeverity</code>, <code>When</code>, <code>Unless</code>, and <code>And</code>.</p></div>
+    </div>
+    <CodeBlock Title="Conditional cross-property rule" Code="@ConditionalRule" />
+</section>
+
+<section class="doc-section">
+    <h2>Validate nested objects and collections</h2>
+    <p>Generated validators automatically wire nested validation for property types that have a generated validator. Use <code>ForNested</code> and <code>ForEachNested</code> when configuring rules manually. <code>ForEach</code> applies property rules to each collection element.</p>
+    <CodeBlock Title="Nested validation" Code="@NestedRules" />
+    <p>Structural property paths identify the failing owner, including indexed collection elements. The Blazor adapter translates those paths into field messages.</p>
+</section>
+
+<section class="doc-section">
+    <h2>Interpret results and severity</h2>
+    <p><code>Validate</code> and <code>ValidateAsync</code> return a <code>ValidationResult</code>. Failures carry the property path, message, optional error code, and <code>Error</code>, <code>Warning</code>, or <code>Info</code> severity. A successful run uses a shared success result rather than allocating a new result.</p>
+    <CodeBlock Title="Consume validation" Code="@Consume" />
+</section>
+
+<section class="doc-section">
+    <h2>Rules are built once</h2>
+    <p>The generated validator builds its rule chain and compiled expression selectors in a static constructor, then caches them. Validation calls execute that cached chain instead of reconstructing expressions for every model.</p>
+    <Callout Title="Async completion in Blazor" Kind="note">
+        <p>Do not rely on <code>OnValidSubmit</code> or the immediate result of <code>EditContext.Validate()</code> as an async gate. Use the <a href="/docs/blazor-validation">CSteroidValidator submission pattern</a>.</p>
+    </Callout>
+</section>
+
+<section class="doc-section">
+    <h2>Compiler integration</h2>
+    <p>The validation package contains an incremental generator. It has no project-specific <code>DiagnosticAnalyzer</code> or code fix. Shared discovery still reports configuration and unexpected generator failures.</p>
+    <DiagnosticsTable Product="Shared generators" />
+</section>
+
+@code {
+    private const string Definition = """
+        using System.ComponentModel.DataAnnotations;
+        using CSteroid;
+
+        [CanonicalModel(
+            "UserDto",
+            ValidationType = ValidationType.DataAnnotations
+                           | ValidationType.Custom
+                           | ValidationType.Async)]
+        public interface IUserDefinition
+        {
+            [Required]
+            [MaxLength(100)]
+            string Name { get; set; }
+
+            [EmailAddress]
+            string Email { get; set; }
+        }
+        """;
+
+    private const string CustomRules = """
+        using CSteroid.Generated.Models;
+
+        namespace CSteroid.Generated.Validation
+        {
+            internal partial class UserDtoValidator
+            {
+                static partial void ConfigureValidation(
+                    ValidationConfiguration<UserDto> config)
+                {
+                    config.AddRules(rules =>
+                    {
+                        rules.For(x => x.Email)
+                             .NotEmpty()
+                             .MustAsync(IsAvailableAsync, "Email is already in use.");
+                    });
+                }
+
+                private static async Task<bool> IsAvailableAsync(
+                    string email,
+                    CancellationToken cancellationToken)
+                {
+                    await Task.Delay(10, cancellationToken);
+                    return !email.EndsWith("@taken.example", StringComparison.Ordinal);
+                }
+            }
+        }
+        """;
+
+    private const string ConditionalRule = """
+        config.AddRules(rules =>
+        {
+            rules.For(x => x.ConfirmPassword)
+                 .Must((model, confirmation) => confirmation == model.Password,
+                       "Passwords do not match.")
+                 .When(model => model.RequiresPassword)
+                 .WithErrorCode("password.mismatch");
+        });
+        """;
+
+    private const string NestedRules = """
+        config.AddRules(rules =>
+        {
+            rules.ForNested(x => x.Address, address =>
+                address.For(x => x.PostalCode).NotEmpty());
+
+            rules.ForEachNested(x => x.Lines, line =>
+                line.For(x => x.Quantity).GreaterThan(0));
+
+            rules.ForEach(x => x.Tags).NotEmpty();
+        });
+        """;
+
+    private const string Consume = """
+        var result = await validator.ValidateAsync(model, cancellationToken);
+
+        if (!result.IsValid)
+        {
+            foreach (var failure in result.Failures)
+            {
+                Console.WriteLine(
+                    $"{failure.PropertyName}: {failure.ErrorMessage}");
+            }
+        }
+        """;
+}

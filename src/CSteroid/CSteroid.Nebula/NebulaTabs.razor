@@ -1,0 +1,62 @@
+@namespace CSteroid.Nebula
+@inherits NebulaStyledComponent
+
+<div @attributes="AdditionalAttributes"
+     class="@RootClasses"
+     style="@Style"
+     data-nebula-component="tabs"
+     data-nebula-part="root"
+     data-nebula-state="none">
+    <div @ref="_tabList"
+         role="tablist"
+         aria-label="@Label"
+         class="@ListClasses"
+         data-nebula-component="tabs"
+         data-nebula-part="list"
+         data-nebula-state="none"
+         @onkeydown="HandleKeyDownAsync">
+        @for (var index = 0; index < Items.Count; index++)
+        {
+            var tabIndex = index;
+            var item = Items[tabIndex];
+            var selected = tabIndex == _selectedIndex;
+            var tabState = TabState(item, selected);
+            <button @key="item"
+                    @ref="_tabElements[tabIndex]"
+                    id="@TabId(tabIndex)"
+                    type="button"
+                    role="tab"
+                    class="@TabClasses(tabIndex, item, selected)"
+                    disabled="@item.Disabled"
+                    tabindex="@(selected ? "0" : "-1")"
+                    aria-selected="@(selected ? "true" : "false")"
+                    aria-controls="@PanelId(tabIndex)"
+                    data-nebula-component="tabs"
+                    data-nebula-part="tab"
+                    data-nebula-state="@NebulaStateText.Format(tabState)"
+                    @onclick="@SelectCallback(tabIndex)">
+                @item.Title
+            </button>
+        }
+    </div>
+    @{
+        var panelClasses = PanelClasses;
+    }
+    @for (var index = 0; index < Items.Count; index++)
+    {
+        var tabIndex = index;
+        var item = Items[tabIndex];
+        <div @key="item"
+             id="@PanelId(tabIndex)"
+             role="tabpanel"
+             aria-labelledby="@TabId(tabIndex)"
+             tabindex="0"
+             hidden="@(tabIndex != _selectedIndex)"
+             class="@panelClasses"
+             data-nebula-component="tabs"
+             data-nebula-part="panel"
+             data-nebula-state="none">
+            @item.Content
+        </div>
+    }
+</div>

@@ -1,0 +1,30 @@
+@inject NavigationManager Navigation
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="/" />
+    <link rel="icon" href="data:," />
+    <NebulaStyles />
+    @if (IsMudBlazor)
+    {
+        <link rel="stylesheet" href="_content/MudBlazor/MudBlazor.min.css" />
+    }
+    <link rel="stylesheet" href='@Assets["app.css"]' />
+    <title>Nebula browser benchmark</title>
+</head>
+<body>
+    <Routes />
+    <script src="_framework/blazor.web.js"></script>
+    @if (IsMudBlazor)
+    {
+        <script src="_content/MudBlazor/MudBlazor.min.js"></script>
+    }
+</body>
+</html>
+
+@code {
+    private bool IsMudBlazor => Navigation.Uri.Contains("/MudBlazor", StringComparison.OrdinalIgnoreCase);
+}

@@ -1,0 +1,17 @@
+{
+  "name": "csteroid-nebula-assets",
+  "private": true,
+  "scripts": {
+    "build:css": "node ./scripts/build-catalog.mjs",
+    "check:css": "node ./scripts/build-catalog.mjs --check",
+    "check:release": "node ./scripts/check-release-budgets.mjs",
+    "measure:publish": "node ./scripts/measure-publish-size.mjs",
+    "test:catalog": "node ./scripts/test-catalog.mjs",
+    "test:release": "node --test ./scripts/test-release-budgets.mjs",
+    "verify:aot": "node ./scripts/verify-native-aot.mjs"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "tailwindcss": "4.3.5"
+  }
+}

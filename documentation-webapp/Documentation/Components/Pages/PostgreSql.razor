@@ -1,0 +1,115 @@
+@page "/docs/orm/postgresql"
+
+<DocHeader Eyebrow="ORM targets"
+           Title="PostgreSQL column conventions"
+           Lead="Generate complete PostgreSQL-targeted models with snake-case columns, identity key metadata, and opt-in jsonb typing."
+           Package="CSteroid.Generator.PostgreSQL"
+           SourcePath="src/CSteroid/CSteroid.Generator.PostgreSQL" />
+
+<section class="doc-section">
+    <h2>Select the PostgreSQL target</h2>
+    <p>Keep the base model package for plain models and ORM conflict diagnostics, then add the PostgreSQL generator. Add the data-access libraries used by your application separately.</p>
+    <CodeBlock Title="Package setup for EF Core with Npgsql" Language="bash" Code="@Install" />
+    <CodeBlock Title="IProductDefinition.cs" Code="@Definition" />
+    <p>The PostgreSQL generator owns the complete <code>ProductRecord</code> output. <code>[PostgreJsonb]</code> is a CSteroid input annotation that becomes column type metadata on the generated property.</p>
+</section>
+
+<section class="doc-section">
+    <h2>What the generator emits</h2>
+    <CodeBlock Title="ProductRecord.g.cs, abbreviated" Code="@GeneratedModel" />
+    <ul>
+        <li>Every property receives <code>[Column]</code>. The default name is the property name converted to snake case.</li>
+        <li>An explicit <code>[Column("name")]</code> on the interface supplies the emitted column name instead. Other named column arguments are preserved, except for <code>TypeName</code>. A source <code>TypeName</code> argument is omitted; use <code>[PostgreJsonb]</code> to emit <code>TypeName = "jsonb"</code>.</li>
+        <li>A property named <code>Id</code> receives <code>[Key]</code> and <code>[DatabaseGenerated(DatabaseGeneratedOption.Identity)]</code>.</li>
+        <li><code>[PostgreJsonb]</code> produces <code>TypeName = "jsonb"</code> on the generated column.</li>
+        <li>The generated model remains partial. No PostgreSQL-specific constructor, context, configuration class, or partial configuration method is added.</li>
+    </ul>
+</section>
+
+<section class="doc-section">
+    <h2>Use and extend the model</h2>
+    <p>The emitted annotations are standard DataAnnotations and schema metadata. One way to consume them is with EF Core and Npgsql, configured in your application.</p>
+    <CodeBlock Title="CatalogDbContext and registration" Code="@Usage" />
+    <p>Use the <code>DbSet</code> through the normal EF Core API. Add computed behavior to a matching partial <code>ProductRecord</code>, and keep fluent provider configuration, connection management, and migrations in application code.</p>
+    <Callout Title="One generator still owns the model" Kind="warning">
+        <p>Using this model with EF Core does not require <code>OrmTarget.EFCore</code>. Keep only <code>OrmTarget.PostgreSQL</code> on <code>ProductRecord</code>. Selecting both flags would produce <code>CSG101</code> and neither ORM generator would emit the conflicting target.</p>
+    </Callout>
+</section>
+
+<section class="doc-section">
+    <h2>Compiler integration</h2>
+    <p><code>CSteroidPostgreSQLGenerator</code> implements <code>IIncrementalGenerator</code>. This package has no project-specific <code>DiagnosticAnalyzer</code> or <code>CodeFixProvider</code>. Conflicting ORM selections are reported by the base model generator as <a href="/docs/analyzers#models"><code>CSG101</code></a>; configuration and unexpected generator failures use the shared diagnostics below.</p>
+    <DiagnosticsTable Product="Shared generators" />
+</section>
+
+@code {
+    private const string Install = """
+        dotnet add package CSteroid
+        dotnet add package CSteroid.Generator.PostgreSQL
+        dotnet add package Npgsql.EntityFrameworkCore.PostgreSQL
+        """;
+
+    private const string Definition = """
+        using System.ComponentModel.DataAnnotations.Schema;
+        using CSteroid;
+
+        [CanonicalModel("ProductRecord", CustomNamespace = "Shop.Persistence")]
+        [OrmTarget(OrmTarget.PostgreSQL)]
+        public interface IProductDefinition
+        {
+            int Id { get; set; }
+
+            [Column("display_name")]
+            string DisplayName { get; set; }
+
+            [PostgreJsonb]
+            string Metadata { get; set; }
+        }
+        """;
+
+    private const string GeneratedModel = """
+        using System.ComponentModel.DataAnnotations;
+        using System.ComponentModel.DataAnnotations.Schema;
+
+        namespace Shop.Persistence
+        {
+            public partial class ProductRecord
+            {
+                [Column("display_name")]
+                public string DisplayName { get; set; }
+
+                [Key]
+                [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+                [Column("id")]
+                public int Id { get; set; }
+
+                [Column("metadata", TypeName = "jsonb")]
+                public string Metadata { get; set; }
+            }
+        }
+        """;
+
+    private const string Usage = """
+        using Microsoft.EntityFrameworkCore;
+        using Microsoft.Extensions.DependencyInjection;
+        using Shop.Persistence;
+
+        public sealed class CatalogDbContext : DbContext
+        {
+            public CatalogDbContext(DbContextOptions<CatalogDbContext> options)
+                : base(options)
+            {
+            }
+
+            public DbSet<ProductRecord> Products => Set<ProductRecord>();
+        }
+
+        public static void ConfigureServices(
+            IServiceCollection services,
+            string connectionString)
+        {
+            services.AddDbContext<CatalogDbContext>(options =>
+                options.UseNpgsql(connectionString));
+        }
+        """;
+}
